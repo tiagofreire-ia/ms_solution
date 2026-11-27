@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 840" width="1320" height="840" style="background:#ffffff;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,sans-serif;">
+  <defs>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d70b8"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <!-- Fundo Branco Limpo com Borda Sutil -->
+  <rect width="1320" height="840" fill="#ffffff"/>
+  <rect x="12" y="12" width="1296" height="816" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Cabeçalho Superior + Caixa Legend (Estilo Ref 2) -->
+  <g>
+    <!-- Caixa Legend no Canto Superior Esquerdo -->
+    <rect x="28" y="24" width="245" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4" filter="url(#softShadow)"/>
+    <text x="150" y="43" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Legend &amp; Notação</text>
+    <line x1="40" y1="50" x2="260" y2="50" stroke="#e2e8f0" stroke-width="1"/>
+
+    <circle cx="48" cy="66" r="8" fill="#059669"/>
+    <text x="48" y="70" text-anchor="middle" fill="#ffffff" font-size="9">🔒</text>
+    <text x="64" y="70" fill="#334155" font-size="11" font-weight="600">Segurança / Login Único / VAPID</text>
+
+    <circle cx="48" cy="88" r="8" fill="#0284c7"/>
+    <text x="48" y="92" text-anchor="middle" fill="#ffffff" font-size="9">⚡</text>
+    <text x="64" y="92" fill="#334155" font-size="11" font-weight="600">Offline-First (0ms) + Sync MySQL 4s</text>
+
+    <polygon points="48,103 56,117 40,117" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+    <text x="48" y="115" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="900">!</text>
+    <text x="64" y="115" fill="#334155" font-size="11" font-weight="600">Isolamento Domínio vs Subdomínio</text>
+
+    <!-- Título Central do Diagrama -->
+    <text x="670" y="42" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="800" letter-spacing="1.4">DIAGRAMA 01 • C4 MODEL (NÍVEL 1 — CONTEXTO DO ECOSSISTEMA)</text>
+    <text x="670" y="66" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="900">Arquitetura de Contexto: Área Pública (Conversão) vs. Área do Dono (Operação)</text>
+    <line x1="430" y1="75" x2="910" y2="75" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="670" y="92" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="600">MS Soluções em Segurança Integrada (Brasília e DF) • Separação por Atores, Canais, Núcleo e Serviços Externos</text>
+
+    <!-- Caixa de Propósito da Arquitetura & Resultados Pretendidos (Canto Superior Direito) -->
+    <rect x="955" y="24" width="335" height="106" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" filter="url(#softShadow)"/>
+    <text x="970" y="43" fill="#0f172a" font-size="11.5" font-weight="800">🎯 Propósito &amp; Resultados Pretendidos</text>
+    <line x1="968" y1="50" x2="1276" y2="50" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="970" y="68" fill="#334155" font-size="10.5"><tspan font-weight="800">Propósito:</tspan> Separar captação pública de clientes da gestão privada do dono.</text>
+    <text x="970" y="88" fill="#0f766e" font-size="10.5"><tspan font-weight="800">Resultado 1:</tspan> Conversão imediata no WhatsApp sem login para clientes</text>
+    <text x="970" y="106" fill="#0f766e" font-size="10.5"><tspan font-weight="800">Resultado 2:</tspan> Controle operacional 100% centralizado no celular do dono</text>
+    <text x="970" y="122" fill="#64748b" font-size="9.5" font-weight="700">MS Soluções • SemVer v1.4.0 • SpecKit Docs-as-Code</text>
+  </g>
+
+  <!-- Corpo do Diagrama -->
+  <g>
+    
+    <!-- COLUNA ESQUERDA SUPERIOR: Visitante / Cliente Público (Estilo "Free user" Ref 1) -->
+    <rect x="32" y="150" width="380" height="295" rx="8" fill="#cfe4ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="48" y="175" fill="#1e293b" font-size="15" font-weight="800">Cliente / Síndico (Área Pública)</text>
+    <text x="48" y="192" fill="#475569" font-size="11" font-weight="600">Domínio Principal: landingpage.com.br (/landing)</text>
+
+    
+    <g transform="translate(50, 206)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="128" height="106" rx="8" fill="#4791ff"/>
+      <!-- Tela do Monitor -->
+      <rect x="28" y="16" width="72" height="46" rx="6" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+      <line x1="28" y1="52" x2="100" y2="52" stroke="#ffffff" stroke-width="2"/>
+      <!-- Suporte/Base -->
+      <path d="M 56 62 L 50 74 L 78 74 L 72 62" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="44" y1="74" x2="84" y2="74" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="64" y="95" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Landing Page Web</text>
+    </g>
+  
+    
+    <g transform="translate(196, 214)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="195" height="42" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="10" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="18" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="101.5" y="18" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Portfólio CFTV &amp; Portaria</text>
+      <text x="101.5" y="35" text-anchor="middle" fill="#1e293b" fill-opacity="0.82" font-size="10.5" font-weight="500">Vitrine SEO + Dual-Theme</text>
+    </g>
+  
+    
+    <g transform="translate(196, 266)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="195" height="42" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="10" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="18" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="101.5" y="18" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Mapa de Cobertura RAs DF</text>
+      <text x="101.5" y="35" text-anchor="middle" fill="#1e293b" fill-opacity="0.82" font-size="10.5" font-weight="500">Asa Sul, Águas Claras, Lagos</text>
+    </g>
+  
+
+    
+    <g transform="translate(50, 322)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="128" height="114" rx="8" fill="#4791ff"/>
+      <!-- Corpo do Celular -->
+      <rect x="43" y="13" width="42" height="72" rx="7" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+      <line x1="58" y1="20" x2="70" y2="20" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="43" y1="26" x2="85" y2="26" stroke="#ffffff" stroke-width="1.8"/>
+      <line x1="43" y1="73" x2="85" y2="73" stroke="#ffffff" stroke-width="1.8"/>
+      <circle cx="64" cy="79" r="2.3" fill="#ffffff"/>
+      <text x="64" y="103" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Mobile Browser</text>
+    </g>
+  
+    
+    <g transform="translate(196, 342)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="195" height="68" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="14" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="39" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="101.5" y="31" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Solicitação via WhatsApp</text>
+      <text x="101.5" y="48" text-anchor="middle" fill="#1e293b" fill-opacity="0.82" font-size="10.5" font-weight="500">Apenas consulta e orçamento</text>
+    </g>
+  
+
+    <!-- COLUNA ESQUERDA INFERIOR: Dono / Administrador (Estilo "Paid user" Ref 1) -->
+    <rect x="32" y="468" width="380" height="335" rx="8" fill="#d5fbf6" stroke="#5eead4" stroke-width="1.5"/>
+    <text x="48" y="493" fill="#0f172a" font-size="15" font-weight="800">Dono / Administrador (Área Autenticada)</text>
+    <text x="48" y="510" fill="#0f766e" font-size="11" font-weight="600">Subdomínio Privado: app.landingpage.com.br (/app)</text>
+
+    
+    <g transform="translate(50, 526)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="128" height="106" rx="8" fill="#00bfa5"/>
+      <!-- Tela do Monitor -->
+      <rect x="28" y="16" width="72" height="46" rx="6" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+      <line x1="28" y1="52" x2="100" y2="52" stroke="#ffffff" stroke-width="2"/>
+      <!-- Suporte/Base -->
+      <path d="M 56 62 L 50 74 L 78 74 L 72 62" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+      <line x1="44" y1="74" x2="84" y2="74" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+      <text x="64" y="95" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">Dashboard Web</text>
+    </g>
+  
+    
+    <g transform="translate(196, 526)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="195" height="48" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="10" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="24" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="101.5" y="21" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Gestão de Agenda &amp; KPIs</text>
+      <text x="101.5" y="38" text-anchor="middle" fill="#1e293b" fill-opacity="0.82" font-size="10.5" font-weight="500">Login Único Admin (ms2026)</text>
+    </g>
+  
+    
+    <g transform="translate(196, 584)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="195" height="48" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="10" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="24" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="101.5" y="21" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Emissor de Backup PDF</text>
+      <text x="101.5" y="38" text-anchor="middle" fill="#1e293b" fill-opacity="0.82" font-size="10.5" font-weight="500">Relatório executivo completo</text>
+    </g>
+  
+
+    
+    <g transform="translate(50, 660)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="128" height="114" rx="8" fill="#00bfa5"/>
+      <!-- Corpo do Celular -->
+      <rect x="43" y="13" width="42" height="72" rx="7" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+      <line x1="58" y1="20" x2="70" y2="20" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="43" y1="26" x2="85" y2="26" stroke="#ffffff" stroke-width="1.8"/>
+      <line x1="43" y1="73" x2="85" y2="73" stroke="#ffffff" stroke-width="1.8"/>
+      <circle cx="64" cy="79" r="2.3" fill="#ffffff"/>
+      <text x="64" y="103" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">WebApp Instalado</text>
+    </g>
+  
+    
+    <g transform="translate(196, 672)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="195" height="84" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="18" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="48" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="101.5" y="39" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">Card PNG &amp; Nota OS PDF</text>
+      <text x="101.5" y="56" text-anchor="middle" fill="#1e293b" fill-opacity="0.82" font-size="10.5" font-weight="500">Alarme 15m + Push + Offline</text>
+    </g>
+  
+
+    <!-- Chave / Conector Central Estilo Ref 1 -->
+    <path d="M 412 295 L 485 295 Q 505 295 505 315 L 505 450 Q 505 470 525 470 L 585 470" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrowDark)"/>
+    <path d="M 412 635 L 485 635 Q 505 635 505 615 L 505 490 Q 505 470 525 470" fill="none" stroke="#334155" stroke-width="2"/>
+
+    <!-- BLOCO CENTRAL AMARELO/ÂMBAR: Ecossistema Core MS Soluções (Estilo "Multimedia elements" Ref 1) -->
+    <g filter="url(#softShadow)">
+      <rect x="592" y="235" width="235" height="475" rx="8" fill="#ffcb74" stroke="#f59e0b" stroke-width="2"/>
+      <text x="709" y="395" text-anchor="middle" fill="#1e293b" font-size="16" font-weight="900">Ecossistema Core</text>
+      <text x="709" y="418" text-anchor="middle" fill="#1e293b" font-size="15" font-weight="800">MS Soluções</text>
+      <text x="709" y="444" text-anchor="middle" fill="#78350f" font-size="11.5" font-weight="700">(Hospedagem Hostinger)</text>
+      <text x="709" y="472" text-anchor="middle" fill="#451a03" font-size="11" font-weight="600">• Zero-Build Static PWA</text>
+      <text x="709" y="492" text-anchor="middle" fill="#451a03" font-size="11" font-weight="600">• Gateway PHP PDO (api.php)</text>
+      <text x="709" y="512" text-anchor="middle" fill="#451a03" font-size="11" font-weight="600">• Cache Offline LocalStorage</text>
+      <text x="709" y="532" text-anchor="middle" fill="#451a03" font-size="11" font-weight="600">• Banco MySQL (Auto-DDL)</text>
+    </g>
+
+    <!-- COLUNA DIREITA: Sistemas Externos, Storage e Integrações (Com portas conectoras à esquerda Estilo Ref 1) -->
+    
+    <g transform="translate(845, 240)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="235" height="62" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="13" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="35" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="121.5" y="28" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">WhatsApp API (wa.me)</text>
+      <text x="121.5" y="45" text-anchor="middle" fill="#0f172a" fill-opacity="0.82" font-size="10.5" font-weight="500">Captação + Avisos 1-Toque</text>
+    </g>
+  
+    
+    <g transform="translate(845, 320)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="235" height="62" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="13" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="35" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="121.5" y="28" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Web Push VAPID (FCM/APNs)</text>
+      <text x="121.5" y="45" text-anchor="middle" fill="#0f172a" fill-opacity="0.82" font-size="10.5" font-weight="500">Alertas na tela bloqueada</text>
+    </g>
+  
+    
+    <g transform="translate(845, 400)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="235" height="62" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="13" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="35" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="121.5" y="28" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Motor Client-Side PDF/PNG</text>
+      <text x="121.5" y="45" text-anchor="middle" fill="#0f172a" fill-opacity="0.82" font-size="10.5" font-weight="500">HTML5 Canvas 2D + jsPDF</text>
+    </g>
+  
+    
+    <g transform="translate(845, 480)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="235" height="62" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="13" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="35" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="121.5" y="28" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Banco MySQL Hostinger</text>
+      <text x="121.5" y="45" text-anchor="middle" fill="#0f172a" fill-opacity="0.82" font-size="10.5" font-weight="500">3 Tabelas InnoDB utf8mb4</text>
+    </g>
+  
+    
+    <g transform="translate(845, 560)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="235" height="62" rx="5" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="13" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="35" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="121.5" y="28" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Web Audio Synthesizer</text>
+      <text x="121.5" y="45" text-anchor="middle" fill="#0f172a" fill-opacity="0.82" font-size="10.5" font-weight="500">Alarmes sonoros nativos</text>
+    </g>
+  
+    
+    <g transform="translate(845, 640)" filter="url(#softShadow)">
+      <rect x="0" y="0" width="235" height="62" rx="5" fill="#cbd5e1" stroke="#ffffff" stroke-width="1.5"/>
+      <!-- Duas portas conectoras à esquerda (Estilo Ref 1 e UML Ref 3) -->
+      <rect x="-16" y="13" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <rect x="-16" y="35" width="26" height="14" rx="3" fill="#a3adb8" stroke="#ffffff" stroke-width="1.5"/>
+      <text x="121.5" y="28" text-anchor="middle" fill="#475569" font-size="12" font-weight="700">E-mail / Pagamentos [Planejado]</text>
+      <text x="121.5" y="45" text-anchor="middle" fill="#475569" fill-opacity="0.82" font-size="10.5" font-weight="500">Evolução futura opcional</text>
+    </g>
+  
+
+    <!-- ANOTAÇÕES ARQUITETURAIS À DIREITA -->
+    
+    <g filter="url(#softShadow)">
+      <polygon points="1102,240 1278,240 1292,254 1292,455 1102,455" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+      <polygon points="1278,240 1278,254 1292,254" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
+      <text x="1114" y="260" fill="#854d0e" font-size="11" font-weight="800">📌 Anotação de Segurança</text>
+      <text x="1114" y="277" fill="#713f12" font-size="10.5" font-weight="500">• Clientes públicos NÃO</text><text x="1114" y="292" fill="#713f12" font-size="10.5" font-weight="500">  possuem acesso de escrita</text><text x="1114" y="307" fill="#713f12" font-size="10.5" font-weight="500">  no banco de dados.</text><text x="1114" y="322" fill="#713f12" font-size="10.5" font-weight="500">• Apenas o Dono autenticado</text><text x="1114" y="337" fill="#713f12" font-size="10.5" font-weight="500">  em app.dominio.com.br</text><text x="1114" y="352" fill="#713f12" font-size="10.5" font-weight="500">  lança agendamentos.</text><text x="1114" y="367" fill="#713f12" font-size="10.5" font-weight="500">• Senha única admin</text><text x="1114" y="382" fill="#713f12" font-size="10.5" font-weight="500">  configurável no painel.</text>
+    </g>
+  
+
+    
+    <g filter="url(#softShadow)">
+      <polygon points="1102,480 1278,480 1292,494 1292,702 1102,702" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+      <polygon points="1278,480 1278,494 1292,494" fill="#fde047" stroke="#16a34a" stroke-width="1.2"/>
+      <text x="1114" y="500" fill="#854d0e" font-size="11" font-weight="800">🗂️ Organização &amp; Stack</text>
+      <text x="1114" y="517" fill="#713f12" font-size="10.5" font-weight="500">• /landing: HTML5 + Tailwind</text><text x="1114" y="532" fill="#713f12" font-size="10.5" font-weight="500">  (Vitrine Institucional)</text><text x="1114" y="547" fill="#713f12" font-size="10.5" font-weight="500">• /app: PWA Instalável +</text><text x="1114" y="562" fill="#713f12" font-size="10.5" font-weight="500">  8 Módulos JS + api.php</text><text x="1114" y="577" fill="#713f12" font-size="10.5" font-weight="500">• Sem Node.js em produção:</text><text x="1114" y="592" fill="#713f12" font-size="10.5" font-weight="500">  roda 100% em hospedagem</text><text x="1114" y="607" fill="#713f12" font-size="10.5" font-weight="500">  compartilhada Hostinger.</text>
+    </g>
+  
+  
+  </g>
+</svg>

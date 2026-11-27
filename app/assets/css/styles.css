@@ -1,0 +1,197 @@
+/* assets/css/styles.css */
+/* Estilos do WebApp Administrativo PWA — MS Soluções em Segurança (Dark & Light Mode) */
+
+html, body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: #060d16;
+  color: #f1f5f9;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.10) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* ========================================================================= */
+/* MODO CLARO (LIGHT MODE) — ALTO CONTRASTE WCAG AA                          */
+/* ========================================================================= */
+html:not(.dark),
+html:not(.dark) body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html:not(.dark) body {
+  background-image:
+    radial-gradient(circle at 10% 10%, rgba(6, 182, 212, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 90% 10%, rgba(16, 185, 129, 0.10) 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+}
+
+.glass-header {
+  background: rgba(6, 13, 22, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+html:not(.dark) .glass-header {
+  background: rgba(255, 255, 255, 0.90);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+}
+
+.ms-card {
+  background: linear-gradient(180deg, rgba(14, 26, 42, 0.90) 0%, rgba(9, 18, 30, 0.95) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  box-shadow: 0 20px 45px -18px rgba(0, 0, 0, 0.65);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html:not(.dark) .ms-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 16px 36px -14px rgba(15, 23, 42, 0.08);
+}
+
+.ms-input {
+  background-color: rgba(6, 13, 22, 0.9);
+  border: 1px solid rgba(51, 65, 85, 0.85);
+  color: #f8fafc;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+html:not(.dark) .ms-input {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+.ms-input:focus {
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.18);
+}
+
+.text-gradient-ms {
+  background: linear-gradient(90deg, #22d3ee 0%, #2dd4bf 50%, #34d399 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+html:not(.dark) .text-gradient-ms {
+  background: linear-gradient(90deg, #0891b2 0%, #0d9488 50%, #059669 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Adaptação de utilitários para Modo Claro */
+html:not(.dark) #login-screen {
+  background-color: rgba(241, 245, 249, 0.92) !important;
+}
+
+html:not(.dark) #appointment-modal,
+html:not(.dark) #settings-modal,
+html:not(.dark) #alarm-alert-modal {
+  background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+html:not(.dark) .text-white { color: #0f172a !important; }
+html:not(.dark) .text-slate-200 { color: #1e293b !important; }
+html:not(.dark) .text-slate-300 { color: #334155 !important; }
+html:not(.dark) .text-slate-400 { color: #475569 !important; }
+html:not(.dark) .text-cyan-400 { color: #0891b2 !important; }
+html:not(.dark) .text-cyan-300 { color: #0e7490 !important; }
+html:not(.dark) .text-emerald-400 { color: #059669 !important; }
+html:not(.dark) .text-emerald-300 { color: #047857 !important; }
+html:not(.dark) .text-amber-400,
+html:not(.dark) .text-amber-300 { color: #b45309 !important; }
+html:not(.dark) .text-indigo-400,
+html:not(.dark) .text-indigo-300 { color: #4338ca !important; }
+html:not(.dark) .text-rose-400,
+html:not(.dark) .text-rose-300 { color: #be123c !important; }
+
+html:not(.dark) .bg-slate-900,
+html:not(.dark) .bg-slate-900\/70,
+html:not(.dark) .bg-slate-900\/75,
+html:not(.dark) .bg-slate-900\/80,
+html:not(.dark) .bg-slate-900\/90,
+html:not(.dark) .bg-slate-950\/60,
+html:not(.dark) .bg-slate-950\/90 {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) .bg-slate-800,
+html:not(.dark) .bg-slate-800\/80 {
+  background-color: #e2e8f0 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html:not(.dark) .bg-cyan-950,
+html:not(.dark) .bg-cyan-950\/90 {
+  background-color: #ecfeff !important;
+  border-color: rgba(6, 182, 212, 0.35) !important;
+}
+
+html:not(.dark) .bg-amber-950\/70 {
+  background-color: #fef3c7 !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+
+html:not(.dark) .bg-rose-950\/60,
+html:not(.dark) .bg-rose-950\/70,
+html:not(.dark) .bg-rose-950\/80 {
+  background-color: #ffe4e6 !important;
+  border-color: rgba(244, 63, 94, 0.35) !important;
+}
+
+html:not(.dark) .bg-\[\#040911\] {
+  background-color: #f1f5f9 !important;
+}
+
+html:not(.dark) #app-toast {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border-color: rgba(6, 182, 212, 0.45) !important;
+  box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.18) !important;
+}
+
+html:not(.dark) .border-slate-800,
+html:not(.dark) .border-slate-800\/80,
+html:not(.dark) .border-slate-800\/90,
+html:not(.dark) .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060d16;
+}
+html:not(.dark) ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+}
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #334155;
+}

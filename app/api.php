@@ -1,0 +1,674 @@
+<?php
+// api.php - Backend de Sincronização em Nuvem (MySQL na Hostinger)
+// Projeto: MS Soluções em Segurança — WebApp Administrativo de Agendamento de Serviços
+// Arquitetura: Zero-Build Static PWA + PHP PDO MySQL Gateway (Sem servidor Node/VPS)
+
+date_default_timezone_set('America/Sao_Paulo');
+
+// Headers de CORS e JSON (nunca cachear respostas da API)
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0, post-check=0, pre-check=0');
+header('Pragma: no-cache');
+header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+header('CDN-Cache-Control: no-store');
+header('Surrogate-Control: no-store');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    http_response_code(200);
+    exit;
+}
+
+// ============================================================================
+// CONFIGURAÇÕES DO BANCO DE DADOS MYSQL NA HOSTINGER
+// (Altere para as credenciais do seu banco criado no hPanel da Hostinger)
+// ============================================================================
+$db_host = getenv('MS_DB_HOST') ?: 'localhost';
+$db_name = getenv('MS_DB_NAME') ?: 'u485654756_mssolucoes';
+$db_user = getenv('MS_DB_USER') ?: 'u485654756_mssolucoes';
+$db_pass = getenv('MS_DB_PASS') ?: 'GoldSeries05#';
+$charset = 'utf8mb4';
+
+function getDbConnection($host, $name, $user, $pass, $charset) {
+    $options = [
+        PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES   => false,
+    ];
+    try {
+        $dsn = "mysql:host={$host};dbname={$name};charset={$charset}";
+        return new PDO($dsn, $user, $pass, $options);
+    } catch (Exception $e) {
+        if ($host === 'localhost') {
+            $dsn = "mysql:host=127.0.0.1;port=3306;dbname={$name};charset={$charset}";
+            return new PDO($dsn, $user, $pass, $options);
+        }
+        throw $e;
+    }
+}
+
+try {
+    $pdo = getDbConnection($db_host, $db_name, $db_user, $db_pass, $charset);
+
+    // 1. Auto-criação da tabela principal de Agendamentos de Serviços
+    $pdo->exec("
+    CREATE TABLE IF NOT EXISTS ms_appointments (
+        id VARCHAR(64) NOT NULL PRIMARY KEY,
+        client_name VARCHAR(180) NOT NULL,
+        contact_name VARCHAR(150) DEFAULT '',
+        phone VARCHAR(40) DEFAULT '',
+        region_df VARCHAR(120) DEFAULT '',
+        address VARCHAR(255) DEFAULT '',
+        service_type VARCHAR(120) NOT NULL,
+        date_key VARCHAR(10) NOT NULL,
+        time_slot VARCHAR(10) NOT NULL,
+        duration_min INT NOT NULL DEFAULT 60,
+        technician VARCHAR(120) DEFAULT 'Equipe Técnica MS',
+        price DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+        priority VARCHAR(20) NOT NULL DEFAULT 'normal',
+        status VARCHAR(30) NOT NULL DEFAULT 'scheduled',
+        notes TEXT,
+        payload_json LONGTEXT NOT NULL,
+        updated_at_ms BIGINT NOT NULL DEFAULT 0,
+        is_deleted TINYINT(1) NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_date_status (date_key, status, is_deleted),
+        INDEX idx_region (region_df),
+        INDEX idx_updated_ms (updated_at_ms)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
+    // 2. Auto-criação da tabela de Configurações e Catálogo do Dono (Admin)
+    $pdo->exec("
+    CREATE TABLE IF NOT EXISTS ms_app_settings (
+        setting_key VARCHAR(64) NOT NULL PRIMARY KEY,
+        setting_json LONGTEXT NOT NULL,
+        updated_at_ms BIGINT NOT NULL DEFAULT 0,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
+    // 3. Auto-criação da tabela de Inscrições Web Push (Notificações Nativas no Celular do Dono)
+    $pdo->exec("
+    CREATE TABLE IF NOT EXISTS ms_push_subscriptions (
+        id INT AUTO_INCREMENT PRIMARY KEY,
+        user_key VARCHAR(30) NOT NULL DEFAULT 'admin',
+        endpoint TEXT NOT NULL,
+        p256dh VARCHAR(255) NOT NULL,
+        auth VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_user (user_key)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
+} catch (Exception $e) {
+    http_response_code(500);
+    echo json_encode([
+        'success' => false,
+        'error' => 'Falha na conexão com banco de dados MySQL Hostinger: ' . $e->getMessage()
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// Chaves VAPID Oficiais para Web Push Notifications (RFC 8291 / ES256)
+$vapidPublicKey = 'BI3t77uNirNuHYCOlMzovxugnAWKA-iWfBFnZqKPK5SjID6oHG_LPEtjHvikGkX_pAmKPtjVRfEU6yzqZ4OimvU';
+$vapidPrivateKey = 'NqPBCMQCtGOR127OpNRLeOy8lPpEHMEH5T1AxNpcfKs';
+
+function base64url_encode($data) {
+    return rtrim(strtr(base64_encode($data), '+/', '-_'), '=');
+}
+
+function base64url_decode($data) {
+    return base64_decode(strtr($data, '-_', '+/') . str_repeat('=', (4 - strlen($data) % 4) % 4));
+}
+
+function derToRawSig($der) {
+    if (strlen($der) < 6) return str_repeat("\x00", 64);
+    $offset = 3;
+    $rLen = ord($der[$offset]);
+    $offset++;
+    $r = substr($der, $offset, $rLen);
+    $offset += $rLen + 1;
+    $sLen = ord($der[$offset]);
+    $offset++;
+    $s = substr($der, $offset, $sLen);
+
+    $r = ltrim($r, "\x00");
+    $s = ltrim($s, "\x00");
+    $r = str_pad($r, 32, "\x00", STR_PAD_LEFT);
+    $s = str_pad($s, 32, "\x00", STR_PAD_LEFT);
+    return $r . $s;
+}
+
+function hkdf_expand($prk, $info, $length) {
+    $t = '';
+    $okm = '';
+    for ($i = 1; strlen($okm) < $length; $i++) {
+        $t = hash_hmac('sha256', $t . $info . chr($i), $prk, true);
+        $okm .= $t;
+    }
+    return substr($okm, 0, $length);
+}
+
+function sendWebPush($endpoint, $userPublicKey, $userAuthToken, $payloadJson, $vapidPublicKey, $vapidPrivateKey) {
+    try {
+        $clientPublicKeyBin = base64url_decode($userPublicKey);
+        $clientAuthBin = base64url_decode($userAuthToken);
+        if (strlen($clientPublicKeyBin) !== 65 || strlen($clientAuthBin) !== 16) {
+            return false;
+        }
+
+        $localKey = openssl_pkey_new([
+            'curve_name' => 'prime256v1',
+            'private_key_type' => OPENSSL_KEYTYPE_EC
+        ]);
+        if (!$localKey) return false;
+
+        $localKeyDetails = openssl_pkey_get_details($localKey);
+        $localPublicKeyBin = "\x04" . $localKeyDetails['ec']['x'] . $localKeyDetails['ec']['y'];
+
+        $clientSpki = hex2bin('3059301306072a8648ce3d020106082a8648ce3d030107034200') . $clientPublicKeyBin;
+        $clientPem = "-----BEGIN PUBLIC KEY-----\n" . chunk_split(base64_encode($clientSpki), 64, "\n") . "-----END PUBLIC KEY-----\n";
+        $clientPubKeyResource = openssl_pkey_get_public($clientPem);
+        if (!$clientPubKeyResource) return false;
+
+        $sharedSecret = openssl_pkey_derive($clientPubKeyResource, $localKey);
+        if (!$sharedSecret) return false;
+
+        $salt = random_bytes(16);
+        $context = "WebPush: info\x00" . $clientPublicKeyBin . $localPublicKeyBin;
+        $prkKey = hash_hmac('sha256', $sharedSecret, $clientAuthBin, true);
+        $ikm = hkdf_expand($prkKey, $context, 32);
+
+        $prk = hash_hmac('sha256', $ikm, $salt, true);
+        $cek = hkdf_expand($prk, "Content-Encoding: aes128gcm\x00", 16);
+        $nonce = hkdf_expand($prk, "Content-Encoding: nonce\x00", 12);
+
+        $plaintext = $payloadJson . "\x02";
+        $tag = '';
+        $ciphertext = openssl_encrypt($plaintext, 'aes-128-gcm', $cek, OPENSSL_RAW_DATA, $nonce, $tag, '', 16);
+        if ($ciphertext === false) return false;
+
+        $body = $salt . pack('N', 4096) . chr(65) . $localPublicKeyBin . $ciphertext . $tag;
+
+        $parsedEndpoint = parse_url($endpoint);
+        if (!isset($parsedEndpoint['scheme'], $parsedEndpoint['host'])) return false;
+        $audience = $parsedEndpoint['scheme'] . '://' . $parsedEndpoint['host'];
+        $jwtHeader = base64url_encode(json_encode(['typ' => 'JWT', 'alg' => 'ES256']));
+        $jwtClaims = base64url_encode(json_encode([
+            'aud' => $audience,
+            'exp' => time() + 86400,
+            'sub' => 'mailto:contato@mssolucoesseguranca.com.br'
+        ]));
+        $jwtData = $jwtHeader . '.' . $jwtClaims;
+
+        $vapidPrivBin = base64url_decode($vapidPrivateKey);
+        $vapidPubBin = base64url_decode($vapidPublicKey);
+        $sec1Der = hex2bin('30770201010420') . $vapidPrivBin . hex2bin('a00a06082a8648ce3d030107a144034200') . $vapidPubBin;
+        $vapidPem = "-----BEGIN EC PRIVATE KEY-----\n" . chunk_split(base64_encode($sec1Der), 64, "\n") . "-----END EC PRIVATE KEY-----\n";
+        $vapidPrivResource = openssl_pkey_get_private($vapidPem);
+        if (!$vapidPrivResource) return false;
+
+        $derSig = '';
+        openssl_sign($jwtData, $derSig, $vapidPrivResource, OPENSSL_ALGO_SHA256);
+        $rawSig = derToRawSig($derSig);
+        $jwt = $jwtData . '.' . base64url_encode($rawSig);
+
+        $ch = curl_init($endpoint);
+        curl_setopt_array($ch, [
+            CURLOPT_POST => true,
+            CURLOPT_POSTFIELDS => $body,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 8,
+            CURLOPT_HTTPHEADER => [
+                'Content-Type: application/octet-stream',
+                'Content-Encoding: aes128gcm',
+                'Content-Length: ' . strlen($body),
+                'TTL: 86400',
+                'Urgency: high',
+                'Authorization: vapid t=' . $jwt . ', k=' . $vapidPublicKey
+            ]
+        ]);
+        curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($httpCode === 404 || $httpCode === 410) {
+            return 'gone';
+        }
+        return ($httpCode >= 200 && $httpCode < 300);
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
+function dispatchWebPushToAdmin($pdo, $payloadData, $vapidPub, $vapidPriv) {
+    try {
+        $stmt = $pdo->prepare("SELECT id, endpoint, p256dh, auth FROM ms_push_subscriptions WHERE user_key = 'admin'");
+        $stmt->execute();
+        $subs = $stmt->fetchAll();
+
+        $sent = 0;
+        $payloadJson = json_encode($payloadData, JSON_UNESCAPED_UNICODE);
+
+        foreach ($subs as $sub) {
+            $ok = sendWebPush($sub['endpoint'], $sub['p256dh'], $sub['auth'], $payloadJson, $vapidPub, $vapidPriv);
+            if ($ok === true) {
+                $sent++;
+            } else if ($ok === 'gone') {
+                $del = $pdo->prepare("DELETE FROM ms_push_subscriptions WHERE id = ?");
+                $del->execute([$sub['id']]);
+            }
+        }
+        return $sent;
+    } catch (Exception $e) {
+        return 0;
+    }
+}
+
+function persistAppointmentRow($pdo, $apt, $nowMs) {
+    if (empty($apt['id'])) return;
+    $id = (string)$apt['id'];
+    $updatedAtMs = isset($apt['updatedAt']) ? (int)$apt['updatedAt'] : $nowMs;
+
+    // Verifica se já existe versão mais nova no banco
+    $chk = $pdo->prepare("SELECT updated_at_ms, is_deleted FROM ms_appointments WHERE id = ? LIMIT 1");
+    $chk->execute([$id]);
+    $existing = $chk->fetch();
+
+    if ($existing && (int)$existing['updated_at_ms'] > $updatedAtMs) {
+        return; // Mantém a versão mais recente já salva no servidor
+    }
+
+    $clientName  = trim((string)($apt['clientName'] ?? 'Cliente MS Soluções'));
+    $contactName = trim((string)($apt['contactName'] ?? ''));
+    $phone       = trim((string)($apt['phone'] ?? ''));
+    $regionDf    = trim((string)($apt['regionDf'] ?? 'Plano Piloto'));
+    $address     = trim((string)($apt['address'] ?? ''));
+    $serviceType = trim((string)($apt['serviceType'] ?? 'Visita Técnica / Diagnóstico'));
+    $dateKey     = preg_match('/^\d{4}-\d{2}-\d{2}$/', (string)($apt['dateKey'] ?? '')) ? $apt['dateKey'] : date('Y-m-d');
+    $timeSlot    = preg_match('/^\d{2}:\d{2}$/', (string)($apt['timeSlot'] ?? '')) ? $apt['timeSlot'] : '09:00';
+    $durationMin = max(15, (int)($apt['durationMin'] ?? 60));
+    $technician  = trim((string)($apt['technician'] ?? 'Equipe Técnica MS'));
+    $price       = (float)($apt['price'] ?? 0);
+    $priority    = in_array(($apt['priority'] ?? 'normal'), ['normal', 'alta', 'urgente']) ? $apt['priority'] : 'normal';
+    $status      = in_array(($apt['status'] ?? 'scheduled'), ['scheduled', 'in_progress', 'completed', 'cancelled']) ? $apt['status'] : 'scheduled';
+    $notes       = (string)($apt['notes'] ?? '');
+    $isDeleted   = !empty($apt['isDeleted']) ? 1 : 0;
+
+    $apt['updatedAt'] = $updatedAtMs;
+    $payloadJson = json_encode($apt, JSON_UNESCAPED_UNICODE);
+
+    $stmt = $pdo->prepare("
+        INSERT INTO ms_appointments (
+            id, client_name, contact_name, phone, region_df, address,
+            service_type, date_key, time_slot, duration_min, technician,
+            price, priority, status, notes, payload_json, updated_at_ms, is_deleted
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+            client_name   = VALUES(client_name),
+            contact_name  = VALUES(contact_name),
+            phone         = VALUES(phone),
+            region_df     = VALUES(region_df),
+            address       = VALUES(address),
+            service_type  = VALUES(service_type),
+            date_key      = VALUES(date_key),
+            time_slot     = VALUES(time_slot),
+            duration_min  = VALUES(duration_min),
+            technician    = VALUES(technician),
+            price         = VALUES(price),
+            priority      = VALUES(priority),
+            status        = VALUES(status),
+            notes         = VALUES(notes),
+            payload_json  = VALUES(payload_json),
+            updated_at_ms = VALUES(updated_at_ms),
+            is_deleted    = VALUES(is_deleted)
+    ");
+
+    $stmt->execute([
+        $id, $clientName, $contactName, $phone, $regionDf, $address,
+        $serviceType, $dateKey, $timeSlot, $durationMin, $technician,
+        $price, $priority, $status, $notes, $payloadJson, $updatedAtMs, $isDeleted
+    ]);
+}
+
+function loadFullDatabaseState($pdo) {
+    $stmt = $pdo->query("
+        SELECT id, payload_json, updated_at_ms, is_deleted
+        FROM ms_appointments
+        ORDER BY date_key ASC, time_slot ASC
+    ");
+    $rows = $stmt->fetchAll();
+
+    $appointments = [];
+    $deletedIds = [];
+    $lastUpdated = 0;
+
+    foreach ($rows as $r) {
+        $u = (int)$r['updated_at_ms'];
+        if ($u > $lastUpdated) $lastUpdated = $u;
+
+        if ((int)$r['is_deleted'] === 1) {
+            $deletedIds[] = $r['id'];
+            continue;
+        }
+        $decoded = json_decode($r['payload_json'], true);
+        if (is_array($decoded)) {
+            $appointments[] = $decoded;
+        }
+    }
+
+    // Carrega configurações salvas pelo Dono
+    $settings = null;
+    $stmtCfg = $pdo->prepare("SELECT setting_json, updated_at_ms FROM ms_app_settings WHERE setting_key = 'ADMIN_SETTINGS' LIMIT 1");
+    $stmtCfg->execute();
+    $cfgRow = $stmtCfg->fetch();
+    if ($cfgRow && !empty($cfgRow['setting_json'])) {
+        $settings = json_decode($cfgRow['setting_json'], true);
+        if ((int)$cfgRow['updated_at_ms'] > $lastUpdated) {
+            $lastUpdated = (int)$cfgRow['updated_at_ms'];
+        }
+    }
+
+    return [
+        'appointments' => $appointments,
+        'deletedIds'   => $deletedIds,
+        'settings'     => $settings,
+        'lastUpdated'  => $lastUpdated
+    ];
+}
+
+$action = isset($_GET['action']) ? $_GET['action'] : '';
+if (empty($action) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = 'save_state';
+} else if (empty($action) && $_SERVER['REQUEST_METHOD'] === 'GET') {
+    $action = 'load';
+}
+
+$today = date('Y-m-d');
+
+// 1. Ping / Diagnóstico da Conexão MySQL Hostinger
+if ($action === 'ping') {
+    echo json_encode([
+        'success'    => true,
+        'message'    => 'Banco de Dados MySQL (MS Soluções) conectado com sucesso!',
+        'serverTime' => date('Y-m-d H:i:s'),
+        'today'      => $today
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// 2. Obter Chave Pública VAPID para Web Push
+if ($action === 'get_vapid_key') {
+    echo json_encode(['success' => true, 'publicKey' => $vapidPublicKey], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+// 3. Inscrição do Aparelho do Dono para Web Push Notifications
+if ($action === 'subscribe_push') {
+    try {
+        $raw = file_get_contents('php://input');
+        $payload = json_decode($raw, true);
+
+        if (!$payload || empty($payload['subscription']['endpoint'])) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Dados de inscrição push inválidos.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        $sub = $payload['subscription'];
+        $endpoint = $sub['endpoint'];
+        $p256dh = $sub['keys']['p256dh'] ?? '';
+        $auth = $sub['keys']['auth'] ?? '';
+
+        if (empty($p256dh) || empty($auth)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Chaves criptográficas ausentes.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        $del = $pdo->prepare("DELETE FROM ms_push_subscriptions WHERE endpoint = ?");
+        $del->execute([$endpoint]);
+
+        $ins = $pdo->prepare("INSERT INTO ms_push_subscriptions (user_key, endpoint, p256dh, auth) VALUES ('admin', ?, ?, ?)");
+        $ins->execute([$endpoint, $p256dh, $auth]);
+
+        echo json_encode([
+            'success' => true,
+            'message' => 'Celular do Administrador inscrito para Notificações Push!'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+// 4. Teste de Notificação Push no Celular do Dono
+if ($action === 'test_push') {
+    try {
+        $sentCount = dispatchWebPushToAdmin($pdo, [
+            'title' => '🛡️ MS Soluções • Central Admin',
+            'body'  => 'Notificações Push ativas! Você receberá alertas de visitas técnicas e agendamentos mesmo com a tela bloqueada.',
+            'tag'   => 'ms-test-push-' . time(),
+            'url'   => './'
+        ], $vapidPublicKey, $vapidPrivateKey);
+
+        echo json_encode([
+            'success'   => ($sentCount > 0),
+            'sentCount' => $sentCount,
+            'message'   => $sentCount > 0
+                ? "Alerta enviado com sucesso para {$sentCount} dispositivo(s) do Administrador!"
+                : "Nenhum aparelho inscrito ainda. Toque em 'Ativar Push' no topo do painel."
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+// 5. Carregar Estado Completo (load)
+if ($action === 'load') {
+    try {
+        $dbState = loadFullDatabaseState($pdo);
+        echo json_encode([
+            'success'      => true,
+            'today'        => $today,
+            'serverTime'   => date('Y-m-d H:i:s'),
+            'appointments' => $dbState['appointments'],
+            'deletedIds'   => $dbState['deletedIds'],
+            'settings'     => $dbState['settings'],
+            'lastUpdated'  => $dbState['lastUpdated']
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+// 6. Salvar / Sincronizar Estado Completo (save_state)
+if ($action === 'save_state') {
+    try {
+        $raw = file_get_contents('php://input');
+        $payload = json_decode($raw, true);
+
+        if (!$payload || !is_array($payload)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Payload JSON inválido.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        $nowMs = (int)(microtime(true) * 1000);
+        $pdo->beginTransaction();
+
+        // Processa exclusões enviadas pelo cliente
+        if (!empty($payload['deletedIds']) && is_array($payload['deletedIds'])) {
+            $delStmt = $pdo->prepare("UPDATE ms_appointments SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
+            foreach ($payload['deletedIds'] as $delId) {
+                if (!empty($delId)) {
+                    $delStmt->execute([$nowMs, (string)$delId]);
+                }
+            }
+        }
+
+        // Processa agendamentos enviados pelo cliente
+        if (!empty($payload['appointments']) && is_array($payload['appointments'])) {
+            foreach ($payload['appointments'] as $apt) {
+                if (is_array($apt) && !empty($apt['id'])) {
+                    persistAppointmentRow($pdo, $apt, $nowMs);
+                }
+            }
+        }
+
+        // Processa configurações personalizadas do Dono
+        if (!empty($payload['settings']) && is_array($payload['settings'])) {
+            $cfgJson = json_encode($payload['settings'], JSON_UNESCAPED_UNICODE);
+            $stmtCfg = $pdo->prepare("
+                INSERT INTO ms_app_settings (setting_key, setting_json, updated_at_ms)
+                VALUES ('ADMIN_SETTINGS', ?, ?)
+                ON DUPLICATE KEY UPDATE
+                    setting_json = VALUES(setting_json),
+                    updated_at_ms = VALUES(updated_at_ms)
+            ");
+            $stmtCfg->execute([$cfgJson, $nowMs]);
+        }
+
+        $pdo->commit();
+
+        $dbState = loadFullDatabaseState($pdo);
+
+        echo json_encode([
+            'success'      => true,
+            'today'        => $today,
+            'appointments' => $dbState['appointments'],
+            'deletedIds'   => $dbState['deletedIds'],
+            'settings'     => $dbState['settings'],
+            'lastUpdated'  => $dbState['lastUpdated']
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    } catch (Exception $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+// 7. Upsert individual de Agendamento + Disparo opcional de Push
+if ($action === 'upsert_appointment') {
+    try {
+        $raw = file_get_contents('php://input');
+        $payload = json_decode($raw, true);
+
+        if (!$payload || empty($payload['appointment']['id'])) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Dados do agendamento ausentes.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        $nowMs = (int)(microtime(true) * 1000);
+        $apt = $payload['appointment'];
+        $apt['updatedAt'] = $nowMs;
+
+        $pdo->beginTransaction();
+        persistAppointmentRow($pdo, $apt, $nowMs);
+        $pdo->commit();
+
+        if (!empty($payload['notifyPush'])) {
+            $client = $apt['clientName'] ?? 'Cliente';
+            $service = $apt['serviceType'] ?? 'Serviço';
+            $date = $apt['dateKey'] ?? $today;
+            $time = $apt['timeSlot'] ?? '';
+            dispatchWebPushToAdmin($pdo, [
+                'title' => "📅 Agendamento Confirmado • {$time}",
+                'body'  => "{$client} — {$service} ({$date} às {$time})",
+                'tag'   => 'apt-' . $apt['id'],
+                'url'   => './'
+            ], $vapidPublicKey, $vapidPrivateKey);
+        }
+
+        echo json_encode([
+            'success'     => true,
+            'appointment' => $apt,
+            'updatedAt'   => $nowMs
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    } catch (Exception $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+// 8. Exclusão individual (Soft Delete)
+if ($action === 'delete_appointment') {
+    try {
+        $raw = file_get_contents('php://input');
+        $payload = json_decode($raw, true);
+        $id = $payload['id'] ?? '';
+
+        if (empty($id)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'ID do agendamento não informado.'], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        $nowMs = (int)(microtime(true) * 1000);
+        $stmt = $pdo->prepare("UPDATE ms_appointments SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
+        $stmt->execute([$nowMs, (string)$id]);
+
+        echo json_encode(['success' => true, 'deletedId' => $id, 'updatedAt' => $nowMs], JSON_UNESCAPED_UNICODE);
+        exit;
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+// 9. Reset Completo Protegido
+if ($action === 'reset_all_data') {
+    try {
+        $raw = file_get_contents('php://input');
+        $payload = json_decode($raw, true);
+        $confirm = $payload['confirm'] ?? ($_GET['confirm'] ?? '');
+
+        if ($confirm !== 'CONFIRMAR_ZERAR_AGENDA') {
+            http_response_code(400);
+            echo json_encode([
+                'success' => false,
+                'error'   => 'Confirmação de segurança obrigatória (confirm=CONFIRMAR_ZERAR_AGENDA).'
+            ], JSON_UNESCAPED_UNICODE);
+            exit;
+        }
+
+        $pdo->exec("TRUNCATE TABLE ms_appointments");
+        echo json_encode([
+            'success' => true,
+            'message' => 'Todos os agendamentos foram zerados no banco MySQL com sucesso!',
+            'resetAt' => date('Y-m-d H:i:s')
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => $e->getMessage()], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+http_response_code(400);
+echo json_encode(['success' => false, 'error' => 'Ação não reconhecida na API.'], JSON_UNESCAPED_UNICODE);
+exit;
