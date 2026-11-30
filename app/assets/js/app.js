@@ -182,6 +182,22 @@
   window.switchAppTab = function(tabKey) {
     AudioService.playClickSound();
     UIModule.switchTab(tabKey);
+    if (typeof window.scrollTo === 'function') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  window.toggleMobileMenu = function() {
+    const drawer = document.getElementById('mobile-drawer-menu');
+    if (!drawer) return;
+    AudioService.playClickSound();
+    drawer.classList.toggle('hidden');
+    UIModule.refreshIcons();
+  };
+
+  window.closeMobileMenu = function() {
+    const drawer = document.getElementById('mobile-drawer-menu');
+    if (drawer) drawer.classList.add('hidden');
   };
 
   window.goToTodayAgenda = function() {

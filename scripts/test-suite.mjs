@@ -297,6 +297,7 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
   assert(html.includes('id="app-top-navbar"') && html.includes('id="app-mobile-bottom-nav"'), 'Navbar Desktop e Bottom Bar Mobile de módulos ausentes em app/index.html');
   assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'quotes\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 5 módulos (incluindo Orçamentos) ausentes em app/index.html');
   assert(html.includes('id="quotes-module-section"') && html.includes('id="quote-modal"') && html.includes('id="quote-modal-body"') && html.includes('id="quote-preview-modal"'), 'Seção e modais roláveis do Módulo de Orçamentos ausentes em app/index.html');
+  assert(html.includes('id="mobile-menu-btn"') && html.includes('id="mobile-drawer-menu"') && html.includes('← Voltar para Agenda'), 'Menu Mobile no topo e botões Voltar ausentes em app/index.html');
   assert(uiJs.includes('switchTab') && uiJs.includes('initTabs'), 'Funções de roteamento de abas switchTab/initTabs ausentes em ui.js');
   assert(html.includes('id="client-voucher-modal"'), 'Modal de Comprovante do Cliente ausente');
   assert(html.includes('window.exportAgendaBackupPdf()'), 'Botão de Backup da Agenda em PDF ausente');
@@ -305,7 +306,7 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
 
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.8.1'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.8.1');
+  assert(sw.includes('ms-solucoes-agenda-v1.8.2'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.8.2');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {

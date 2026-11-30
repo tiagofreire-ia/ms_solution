@@ -39,6 +39,12 @@ const UIModule = (function() {
       }
     });
 
+    // Fecha o menu gaveta mobile automaticamente ao selecionar um módulo
+    const drawer = document.getElementById('mobile-drawer-menu');
+    if (drawer && !drawer.classList.contains('hidden')) {
+      drawer.classList.add('hidden');
+    }
+
     refreshIcons();
   }
 
@@ -280,6 +286,12 @@ const UIModule = (function() {
       `;
     }).join('');
 
+    // Fecha o menu gaveta mobile automaticamente ao selecionar um módulo
+    const drawer = document.getElementById('mobile-drawer-menu');
+    if (drawer && !drawer.classList.contains('hidden')) {
+      drawer.classList.add('hidden');
+    }
+
     refreshIcons();
   }
 
@@ -298,6 +310,12 @@ const UIModule = (function() {
     DashboardModule.renderRegionSummary(state);
     renderAppointmentsList(state);
     ServicesModule.renderServicesCatalog(state);
+    // Fecha o menu gaveta mobile automaticamente ao selecionar um módulo
+    const drawer = document.getElementById('mobile-drawer-menu');
+    if (drawer && !drawer.classList.contains('hidden')) {
+      drawer.classList.add('hidden');
+    }
+
     refreshIcons();
   }
 

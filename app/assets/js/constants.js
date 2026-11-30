@@ -5,13 +5,24 @@ const APP_CONSTANTS = {
   SEMVER: {
     MAJOR: 1,
     MINOR: 8,
-    PATCH: 1
+    PATCH: 2
   },
-  VERSION: '1.8.1',
-  BUILD: '20261130.12',
+  VERSION: '1.8.2',
+  BUILD: '20261130.13',
   RELEASE_DATE: '30 de Novembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.8.2',
+      type: 'PATCH',
+      date: '30/11/2026',
+      title: 'Menu Mobile no Topo (Gaveta ☰ + Barra Deslizante) e Botão "← Voltar" nos Módulos e Modais',
+      items: [
+        'Novo botão "☰ Menu" e gaveta de navegação mobile (#mobile-drawer-menu) no topo do celular, além de barra de abas deslizante sempre visível.',
+        'Inclusão do botão explícito "← Voltar para Agenda" no topo dos módulos Orçamentos, Gráficos, Previsão e Serviços.',
+        'Inclusão do botão fixo "← Voltar" no cabeçalho e rodapé dos modais de Novo Orçamento, Novo Agendamento, Proposta PDF/Card, Comprovante e Configurações.'
+      ]
+    },
     {
       version: 'v1.8.1',
       type: 'PATCH',
