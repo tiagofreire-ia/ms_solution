@@ -102,8 +102,16 @@ html:not(.dark) #login-screen {
 
 html:not(.dark) #appointment-modal,
 html:not(.dark) #settings-modal,
-html:not(.dark) #alarm-alert-modal {
+html:not(.dark) #alarm-alert-modal,
+html:not(.dark) #client-voucher-modal,
+html:not(.dark) #quote-modal,
+html:not(.dark) #quote-preview-modal {
   background-color: rgba(15, 23, 42, 0.45) !important;
+}
+
+#quote-modal-body {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 html:not(.dark) .text-white { color: #0f172a !important; }

@@ -10,7 +10,7 @@ const UIModule = (function() {
   }
 
   function switchTab(tabKey) {
-    const validTabs = ['agenda', 'dashboard', 'intelligence', 'catalog'];
+    const validTabs = ['agenda', 'quotes', 'dashboard', 'intelligence', 'catalog'];
     activeTab = validTabs.includes(tabKey) ? tabKey : 'agenda';
 
     try {
@@ -219,6 +219,15 @@ const UIModule = (function() {
                   </button>
                 ` : ''}
 
+                <!-- Botão Gerar / Editar Orçamento da Visita -->
+                <button type="button"
+                        onclick="window.openQuoteFromAppointment('${apt.id}')"
+                        title="Gerar ou Editar Orçamento Comercial para este Cliente"
+                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-extrabold transition">
+                  <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>Orçamento</span>
+                </button>
+
                 <!-- Botão Gerar Comprovante Visual (Card PNG + Nota OS PDF) -->
                 <button type="button"
                         onclick="window.openClientVoucher('${apt.id}')"
@@ -281,6 +290,9 @@ const UIModule = (function() {
     DashboardModule.renderAnalyticsCharts(state);
     if (window.IntelligenceModule) {
       IntelligenceModule.renderIntelligenceCenter(state);
+    }
+    if (window.QuotesModule) {
+      QuotesModule.renderQuotesSection(state);
     }
     DashboardModule.renderWeekStrip(state);
     DashboardModule.renderRegionSummary(state);

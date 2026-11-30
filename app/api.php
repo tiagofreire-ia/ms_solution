@@ -104,6 +104,34 @@ try {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     ");
 
+    // 4. Auto-criação da tabela de Orçamentos e Propostas Comerciais (ms_quotes)
+    $pdo->exec("
+    CREATE TABLE IF NOT EXISTS ms_quotes (
+        id VARCHAR(64) NOT NULL PRIMARY KEY,
+        code VARCHAR(40) NOT NULL DEFAULT '',
+        appointment_id VARCHAR(64) DEFAULT '',
+        client_name VARCHAR(180) NOT NULL,
+        contact_name VARCHAR(150) DEFAULT '',
+        phone VARCHAR(40) DEFAULT '',
+        region_df VARCHAR(120) DEFAULT '',
+        address VARCHAR(255) DEFAULT '',
+        service_type VARCHAR(120) NOT NULL,
+        status VARCHAR(30) NOT NULL DEFAULT 'draft',
+        subtotal DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+        discount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+        total_value DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+        monthly_fee DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+        valid_until VARCHAR(10) DEFAULT '',
+        payload_json LONGTEXT NOT NULL,
+        updated_at_ms BIGINT NOT NULL DEFAULT 0,
+        is_deleted TINYINT(1) NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_quote_status (status, is_deleted),
+        INDEX idx_quote_updated (updated_at_ms)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
 } catch (Exception $e) {
     http_response_code(500);
     echo json_encode([
@@ -335,6 +363,71 @@ function persistAppointmentRow($pdo, $apt, $nowMs) {
     ]);
 }
 
+function persistQuoteRow($pdo, $quote, $nowMs) {
+    if (empty($quote['id'])) return;
+    $id = (string)$quote['id'];
+    $updatedAtMs = isset($quote['updatedAt']) ? (int)$quote['updatedAt'] : $nowMs;
+
+    $chk = $pdo->prepare("SELECT updated_at_ms FROM ms_quotes WHERE id = ? LIMIT 1");
+    $chk->execute([$id]);
+    $existing = $chk->fetch();
+
+    if ($existing && (int)$existing['updated_at_ms'] > $updatedAtMs) {
+        return;
+    }
+
+    $code          = trim((string)($quote['code'] ?? 'PROP-2026'));
+    $appointmentId = trim((string)($quote['appointmentId'] ?? ''));
+    $clientName    = trim((string)($quote['clientName'] ?? 'Cliente MS Soluções'));
+    $contactName   = trim((string)($quote['contactName'] ?? ''));
+    $phone         = trim((string)($quote['phone'] ?? ''));
+    $regionDf      = trim((string)($quote['regionDf'] ?? 'Brasília - DF'));
+    $address       = trim((string)($quote['address'] ?? ''));
+    $serviceType   = trim((string)($quote['serviceType'] ?? 'Projeto de Segurança'));
+    $status        = in_array(($quote['status'] ?? 'draft'), ['draft', 'sent', 'approved', 'rejected']) ? $quote['status'] : 'draft';
+    $subtotal      = (float)($quote['subtotal'] ?? 0);
+    $discount      = (float)($quote['discount'] ?? 0);
+    $totalValue    = (float)($quote['totalValue'] ?? 0);
+    $monthlyFee    = (float)($quote['monthlyFee'] ?? 0);
+    $validUntil    = trim((string)($quote['validUntilKey'] ?? ''));
+    $isDeleted     = !empty($quote['isDeleted']) ? 1 : 0;
+
+    $quote['updatedAt'] = $updatedAtMs;
+    $payloadJson = json_encode($quote, JSON_UNESCAPED_UNICODE);
+
+    $stmt = $pdo->prepare("
+        INSERT INTO ms_quotes (
+            id, code, appointment_id, client_name, contact_name, phone, region_df, address,
+            service_type, status, subtotal, discount, total_value, monthly_fee, valid_until,
+            payload_json, updated_at_ms, is_deleted
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+            code           = VALUES(code),
+            appointment_id = VALUES(appointment_id),
+            client_name    = VALUES(client_name),
+            contact_name   = VALUES(contact_name),
+            phone          = VALUES(phone),
+            region_df      = VALUES(region_df),
+            address        = VALUES(address),
+            service_type   = VALUES(service_type),
+            status         = VALUES(status),
+            subtotal       = VALUES(subtotal),
+            discount       = VALUES(discount),
+            total_value    = VALUES(total_value),
+            monthly_fee    = VALUES(monthly_fee),
+            valid_until    = VALUES(valid_until),
+            payload_json   = VALUES(payload_json),
+            updated_at_ms  = VALUES(updated_at_ms),
+            is_deleted     = VALUES(is_deleted)
+    ");
+
+    $stmt->execute([
+        $id, $code, $appointmentId, $clientName, $contactName, $phone, $regionDf, $address,
+        $serviceType, $status, $subtotal, $discount, $totalValue, $monthlyFee, $validUntil,
+        $payloadJson, $updatedAtMs, $isDeleted
+    ]);
+}
+
 function loadFullDatabaseState($pdo) {
     $stmt = $pdo->query("
         SELECT id, payload_json, updated_at_ms, is_deleted
@@ -344,6 +437,7 @@ function loadFullDatabaseState($pdo) {
     $rows = $stmt->fetchAll();
 
     $appointments = [];
+    $quotes = [];
     $deletedIds = [];
     $lastUpdated = 0;
 
@@ -361,6 +455,28 @@ function loadFullDatabaseState($pdo) {
         }
     }
 
+    // Carrega orçamentos / propostas comerciais
+    $stmtQuotes = $pdo->query("
+        SELECT id, payload_json, updated_at_ms, is_deleted
+        FROM ms_quotes
+        ORDER BY updated_at_ms DESC
+    ");
+    $qRows = $stmtQuotes->fetchAll();
+
+    foreach ($qRows as $qr) {
+        $qu = (int)$qr['updated_at_ms'];
+        if ($qu > $lastUpdated) $lastUpdated = $qu;
+
+        if ((int)$qr['is_deleted'] === 1) {
+            $deletedIds[] = $qr['id'];
+            continue;
+        }
+        $qDecoded = json_decode($qr['payload_json'], true);
+        if (is_array($qDecoded)) {
+            $quotes[] = $qDecoded;
+        }
+    }
+
     // Carrega configurações salvas pelo Dono
     $settings = null;
     $stmtCfg = $pdo->prepare("SELECT setting_json, updated_at_ms FROM ms_app_settings WHERE setting_key = 'ADMIN_SETTINGS' LIMIT 1");
@@ -375,6 +491,7 @@ function loadFullDatabaseState($pdo) {
 
     return [
         'appointments' => $appointments,
+        'quotes'       => $quotes,
         'deletedIds'   => $deletedIds,
         'settings'     => $settings,
         'lastUpdated'  => $lastUpdated
@@ -482,6 +599,7 @@ if ($action === 'load') {
             'today'        => $today,
             'serverTime'   => date('Y-m-d H:i:s'),
             'appointments' => $dbState['appointments'],
+            'quotes'       => $dbState['quotes'],
             'deletedIds'   => $dbState['deletedIds'],
             'settings'     => $dbState['settings'],
             'lastUpdated'  => $dbState['lastUpdated']
@@ -509,12 +627,14 @@ if ($action === 'save_state') {
         $nowMs = (int)(microtime(true) * 1000);
         $pdo->beginTransaction();
 
-        // Processa exclusões enviadas pelo cliente
+        // Processa exclusões enviadas pelo cliente (agendamentos e orçamentos)
         if (!empty($payload['deletedIds']) && is_array($payload['deletedIds'])) {
             $delStmt = $pdo->prepare("UPDATE ms_appointments SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
+            $delQuoteStmt = $pdo->prepare("UPDATE ms_quotes SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
             foreach ($payload['deletedIds'] as $delId) {
                 if (!empty($delId)) {
                     $delStmt->execute([$nowMs, (string)$delId]);
+                    $delQuoteStmt->execute([$nowMs, (string)$delId]);
                 }
             }
         }
@@ -524,6 +644,15 @@ if ($action === 'save_state') {
             foreach ($payload['appointments'] as $apt) {
                 if (is_array($apt) && !empty($apt['id'])) {
                     persistAppointmentRow($pdo, $apt, $nowMs);
+                }
+            }
+        }
+
+        // Processa orçamentos enviados pelo cliente
+        if (!empty($payload['quotes']) && is_array($payload['quotes'])) {
+            foreach ($payload['quotes'] as $quote) {
+                if (is_array($quote) && !empty($quote['id'])) {
+                    persistQuoteRow($pdo, $quote, $nowMs);
                 }
             }
         }
@@ -549,6 +678,7 @@ if ($action === 'save_state') {
             'success'      => true,
             'today'        => $today,
             'appointments' => $dbState['appointments'],
+            'quotes'       => $dbState['quotes'],
             'deletedIds'   => $dbState['deletedIds'],
             'settings'     => $dbState['settings'],
             'lastUpdated'  => $dbState['lastUpdated']
@@ -656,6 +786,7 @@ if ($action === 'reset_all_data') {
         }
 
         $pdo->exec("TRUNCATE TABLE ms_appointments");
+        $pdo->exec("TRUNCATE TABLE ms_quotes");
         echo json_encode([
             'success' => true,
             'message' => 'Todos os agendamentos foram zerados no banco MySQL com sucesso!',

@@ -118,6 +118,156 @@ const StorageManager = (function() {
     ];
   }
 
+  function getDefaultSeedQuotes() {
+    const today = getTodayKey();
+    const valid15 = getOffsetDateKey(15);
+    const now = Date.now();
+    return [
+      {
+        id: 'quo_seed_1',
+        code: 'PROP-2026-0101',
+        appointmentId: 'apt_seed_1',
+        clientName: 'Condomínio Residencial Alvorada',
+        contactName: 'Dr. Carlos Eduardo (Síndico)',
+        phone: '61999991111',
+        regionDf: 'Asa Sul',
+        address: 'SQS 308 Bloco D - Asa Sul',
+        serviceType: 'Portaria Remota — Vistoria & Projeto',
+        status: 'sent',
+        createdAtKey: today,
+        validUntilKey: valid15,
+        paymentTerms: '50% na Aprovação + 50% na Entrega / Homologação (PIX ou Boleto)',
+        warrantyMonths: 12,
+        items: [
+          {
+            id: 'qi_1',
+            name: 'Kit Portaria Remota IP Completa (Central SIP + Interfonia + Eclusa)',
+            qty: 1,
+            unitPrice: 4800,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_2',
+            name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
+            qty: 2,
+            unitPrice: 1490,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_3',
+            name: 'Nobreak Senoidal Tático + Banco de Baterias Autonomia 6h',
+            qty: 1,
+            unitPrice: 1250,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_4',
+            name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
+            qty: 1,
+            unitPrice: 950,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_5',
+            name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
+            qty: 1,
+            unitPrice: 690,
+            billingType: 'monthly'
+          }
+        ],
+        subtotal: 9980,
+        discount: 480,
+        totalValue: 9500,
+        monthlyFee: 690,
+        notes: 'Projeto completo para 2 acessos de pedestres e 1 eclusa veicular com link redundante NOC 24/7.',
+        updatedAt: now - 2400000
+      },
+      {
+        id: 'quo_seed_2',
+        code: 'PROP-2026-0102',
+        appointmentId: 'apt_seed_2',
+        clientName: 'Distribuidora Planalto Logística',
+        contactName: 'Mariana Silveira (Diretora)',
+        phone: '61999992222',
+        regionDf: 'Taguatinga',
+        address: 'QI 12 Lote 45 - Setor Industrial Taguatinga',
+        serviceType: 'Controle de Acesso Facial & Biométrico',
+        status: 'approved',
+        createdAtKey: today,
+        validUntilKey: valid15,
+        paymentTerms: 'À Vista no PIX com 7% de Desconto Especial',
+        warrantyMonths: 12,
+        items: [
+          {
+            id: 'qi_21',
+            name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
+            qty: 1,
+            unitPrice: 1490,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_22',
+            name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
+            qty: 1,
+            unitPrice: 950,
+            billingType: 'one_time'
+          }
+        ],
+        subtotal: 2440,
+        discount: 40,
+        totalValue: 2400,
+        monthlyFee: 0,
+        notes: 'Proposta aprovada pela diretoria. Instalação e homologação na doca principal.',
+        updatedAt: now - 1500000
+      },
+      {
+        id: 'quo_seed_3',
+        code: 'PROP-2026-0103',
+        appointmentId: '',
+        clientName: 'Condomínio Villa Lobos Residence',
+        contactName: ' Dra. Patrícia Nogueira (Síndica)',
+        phone: '61999995555',
+        regionDf: 'Sudoeste / Octogonal',
+        address: 'SQSW 304 Bloco G - Sudoeste',
+        serviceType: 'Monitoramento CFTV 24h & IA',
+        status: 'draft',
+        createdAtKey: today,
+        validUntilKey: valid15,
+        paymentTerms: 'Parcelado em até 6x Sem Juros (Boleto Condominial / Cartão)',
+        warrantyMonths: 12,
+        items: [
+          {
+            id: 'qi_31',
+            name: 'Kit CFTV 8 Câmeras IP Full HD/IA + NVR + HD Purple 2TB',
+            qty: 1,
+            unitPrice: 3450,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_32',
+            name: 'Câmera Speed Dome / Leitura de Placas LPR Perimetral',
+            qty: 1,
+            unitPrice: 1650,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_33',
+            name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
+            qty: 1,
+            unitPrice: 690,
+            billingType: 'monthly'
+          }
+        ],
+        subtotal: 5100,
+        discount: 250,
+        totalValue: 4850,
+        monthlyFee: 690,
+        notes: 'Modernização do CFTV perimetral com leitura LPR na portaria de veículos.',
+        updatedAt: now - 500000
+      }
+    ];
+  }
+
   function getInitialState() {
     return {
       isAuthenticated: localStorage.getItem(SESSION_KEY) === 'true',
@@ -125,7 +275,10 @@ const StorageManager = (function() {
       statusFilter: 'all',
       regionFilter: 'all',
       searchQuery: '',
+      quoteStatusFilter: 'all',
+      quoteSearchQuery: '',
       appointments: getDefaultSeedAppointments(),
+      quotes: getDefaultSeedQuotes(),
       deletedIds: [],
       settings: {
         ownerName: APP_CONSTANTS.OWNER_NAME,
@@ -147,6 +300,9 @@ const StorageManager = (function() {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.appointments)) {
           state.appointments = parsed.appointments;
+        }
+        if (Array.isArray(parsed.quotes)) {
+          state.quotes = parsed.quotes;
         }
         if (Array.isArray(parsed.deletedIds)) {
           state.deletedIds = parsed.deletedIds;
@@ -181,6 +337,7 @@ const StorageManager = (function() {
       state.lastUpdated = Date.now();
       const payload = {
         appointments: state.appointments || [],
+        quotes: state.quotes || [],
         deletedIds: state.deletedIds || [],
         settings: state.settings || {},
         lastUpdated: state.lastUpdated
@@ -272,6 +429,39 @@ const StorageManager = (function() {
       changed = true;
     }
 
+    // Mescla Orçamentos / Propostas Comerciais (quotes)
+    const quoteMap = new Map();
+    (localState.quotes || []).forEach(q => {
+      if (q && q.id && !deletedSet.has(q.id)) {
+        quoteMap.set(String(q.id), q);
+      }
+    });
+
+    (serverData.quotes || []).forEach(remoteQuote => {
+      if (!remoteQuote || !remoteQuote.id) return;
+      serverHasItems = true;
+      const id = String(remoteQuote.id);
+      if (deletedSet.has(id)) return;
+
+      const localQuote = quoteMap.get(id);
+      const remoteTs = Number(remoteQuote.updatedAt) || 0;
+      const localTs = localQuote ? (Number(localQuote.updatedAt) || 0) : -1;
+
+      if (!localQuote || remoteTs > localTs) {
+        quoteMap.set(id, remoteQuote);
+        changed = true;
+      }
+    });
+
+    const mergedQuotes = Array.from(quoteMap.values()).sort((a, b) => {
+      return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+    });
+
+    if (JSON.stringify(mergedQuotes) !== JSON.stringify(localState.quotes || [])) {
+      localState.quotes = mergedQuotes;
+      changed = true;
+    }
+
     if (serverData.settings && typeof serverData.settings === 'object') {
       const remoteCfgStr = JSON.stringify(serverData.settings);
       const localCfgStr = JSON.stringify(localState.settings);
@@ -285,9 +475,10 @@ const StorageManager = (function() {
     }
 
     // Se o banco no servidor estava vazio mas temos dados locais iniciais, envia para o banco
-    if (!serverHasItems && mergedAppointments.length > 0) {
+    if (!serverHasItems && (mergedAppointments.length > 0 || mergedQuotes.length > 0)) {
       pushToServer({
         appointments: localState.appointments,
+        quotes: localState.quotes,
         deletedIds: localState.deletedIds,
         settings: localState.settings,
         lastUpdated: Date.now()
@@ -348,6 +539,7 @@ const StorageManager = (function() {
       version: APP_CONSTANTS.VERSION,
       exportedAt: new Date().toISOString(),
       appointments: state.appointments || [],
+      quotes: state.quotes || [],
       settings: state.settings || {}
     }, null, 2);
   }
@@ -359,6 +551,9 @@ const StorageManager = (function() {
         return { success: false, error: 'Arquivo JSON inválido.' };
       }
       state.appointments = parsed.appointments;
+      if (Array.isArray(parsed.quotes)) {
+        state.quotes = parsed.quotes;
+      }
       if (parsed.settings && typeof parsed.settings === 'object') {
         state.settings = { ...state.settings, ...parsed.settings };
       }

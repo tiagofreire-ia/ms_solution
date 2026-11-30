@@ -198,6 +198,14 @@
           </button>
 
           <button type="button"
+                  data-app-tab="quotes"
+                  onclick="window.switchAppTab('quotes')"
+                  class="app-nav-tab inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span>Orçamentos</span>
+          </button>
+
+          <button type="button"
                   data-app-tab="dashboard"
                   onclick="window.switchAppTab('dashboard')"
                   class="app-nav-tab inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition">
@@ -567,25 +575,142 @@
       <div id="services-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
 
+    <!-- MÓDULO: CENTRAL DE ORÇAMENTOS & PROPOSTAS COMERCIAIS (CICLO 360º) -->
+    <section id="quotes-module-section" data-tab-panel="quotes" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-400 block">Comercial &amp; Fechamento de Projetos • DF</span>
+          <h2 class="text-base sm:text-xl font-extrabold text-white flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+            <span>Central de Orçamentos &amp; Propostas Comerciais</span>
+          </h2>
+        </div>
+
+        <button type="button"
+                onclick="window.openNewQuoteModal()"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
+          <span>+ Novo Orçamento Comercial</span>
+        </button>
+      </div>
+
+      <!-- KPIs Comerciais de Orçamentos -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">Pipeline em Aberto</span>
+            <strong id="quote-kpi-pipeline" class="text-base sm:text-2xl font-black text-white mt-1 block truncate">R$ 0,00</strong>
+            <span class="text-[10px] text-cyan-400 font-semibold block truncate">Propostas ativas</span>
+          </div>
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 items-center justify-center text-cyan-400 shrink-0">
+            <i data-lucide="briefcase" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">Total Aprovado</span>
+            <strong id="quote-kpi-approved" class="text-base sm:text-2xl font-black text-emerald-400 mt-1 block truncate">R$ 0,00</strong>
+            <span class="text-[10px] text-emerald-400 font-semibold block truncate">Prontos p/ instalar</span>
+          </div>
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 items-center justify-center text-emerald-400 shrink-0">
+            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">Taxa de Conversão</span>
+            <strong id="quote-kpi-conversion" class="text-base sm:text-2xl font-black text-amber-400 mt-1 block truncate">0%</strong>
+            <span class="text-[10px] text-slate-400 font-semibold block truncate">Aprovados / Emitidos</span>
+          </div>
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 items-center justify-center text-amber-400 shrink-0">
+            <i data-lucide="percent" class="w-5 h-5"></i>
+          </div>
+        </div>
+
+        <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <span class="block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 truncate">Recorrência NOC</span>
+            <strong id="quote-kpi-mrr" class="text-base sm:text-2xl font-black text-cyan-400 mt-1 block truncate">R$ 0,00/mês</strong>
+            <span class="text-[10px] text-cyan-400 font-semibold block truncate">Mensalidades orçadas</span>
+          </div>
+          <div class="hidden sm:flex w-11 h-11 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 items-center justify-center text-cyan-400 shrink-0">
+            <i data-lucide="repeat" class="w-5 h-5"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Busca e Filtros de Status de Orçamentos -->
+      <div class="ms-card rounded-3xl p-4 space-y-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input id="search-quotes-input"
+                 type="text"
+                 oninput="window.handleSearchQuotes(this.value)"
+                 placeholder="Buscar orçamento por protocolo (PROP-2026), condomínio, síndico, serviço ou RA..."
+                 class="ms-input w-full rounded-xl pl-10 pr-4 py-2.5 text-xs font-medium">
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-quote-status-pill="all" onclick="window.setQuoteStatusFilter('all')"
+                    class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition">
+              Todos
+            </button>
+            <button type="button" data-quote-status-pill="draft" onclick="window.setQuoteStatusFilter('draft')"
+                    class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition">
+              Em Análise
+            </button>
+            <button type="button" data-quote-status-pill="sent" onclick="window.setQuoteStatusFilter('sent')"
+                    class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition">
+              Enviados
+            </button>
+            <button type="button" data-quote-status-pill="approved" onclick="window.setQuoteStatusFilter('approved')"
+                    class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition">
+              Aprovados
+            </button>
+            <button type="button" data-quote-status-pill="rejected" onclick="window.setQuoteStatusFilter('rejected')"
+                    class="px-3 py-1.5 rounded-xl border text-[11px] font-extrabold transition">
+              Recusados
+            </button>
+          </div>
+
+          <span id="quotes-count-badge" class="text-[11px] font-bold text-cyan-400">0 orçamentos</span>
+        </div>
+      </div>
+
+      <!-- Lista de Cards de Orçamentos -->
+      <div id="quotes-list-container" class="space-y-3.5"></div>
+    </section>
+
   </main>
 
   <!-- ===================================================================== -->
   <!-- BOTTOM NAVIGATION BAR (EXCLUSIVA PARA CELULAR / MOBILE PWA)           -->
   <!-- ===================================================================== -->
-  <nav id="app-mobile-bottom-nav" aria-label="Menu Mobile" class="sm:hidden fixed bottom-0 inset-x-0 z-40 glass-header border-t border-cyan-500/25 px-2 py-1.5">
-    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+  <nav id="app-mobile-bottom-nav" aria-label="Menu Mobile" class="sm:hidden fixed bottom-0 inset-x-0 z-40 glass-header border-t border-cyan-500/25 px-1.5 py-1.5">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
       <button type="button"
               data-app-tab="agenda"
               onclick="window.switchAppTab('agenda')"
-              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-extrabold transition">
+              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[9px] font-extrabold transition">
         <i data-lucide="calendar-check-2" class="w-4 h-4 mb-0.5"></i>
         <span>Agenda</span>
       </button>
 
       <button type="button"
+              data-app-tab="quotes"
+              onclick="window.switchAppTab('quotes')"
+              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[9px] font-extrabold transition">
+        <i data-lucide="file-spreadsheet" class="w-4 h-4 mb-0.5"></i>
+        <span>Orçamentos</span>
+      </button>
+
+      <button type="button"
               data-app-tab="dashboard"
               onclick="window.switchAppTab('dashboard')"
-              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-extrabold transition">
+              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[9px] font-extrabold transition">
         <i data-lucide="bar-chart-3" class="w-4 h-4 mb-0.5"></i>
         <span>Gráficos</span>
       </button>
@@ -593,7 +718,7 @@
       <button type="button"
               data-app-tab="intelligence"
               onclick="window.switchAppTab('intelligence')"
-              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-extrabold transition">
+              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[9px] font-extrabold transition">
         <i data-lucide="brain-circuit" class="w-4 h-4 mb-0.5"></i>
         <span>Previsão</span>
       </button>
@@ -601,7 +726,7 @@
       <button type="button"
               data-app-tab="catalog"
               onclick="window.switchAppTab('catalog')"
-              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[10px] font-extrabold transition">
+              class="app-nav-tab flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[9px] font-extrabold transition">
         <i data-lucide="layers" class="w-4 h-4 mb-0.5"></i>
         <span>Serviços</span>
       </button>
@@ -628,15 +753,15 @@
         www.optimati.com.br
       </a>
       <span> • </span>
-      <span id="app-version-label">v1.7.0</span>
+      <span id="app-version-label">v1.8.1</span>
     </p>
   </footer>
 
   <!-- ===================================================================== -->
   <!-- MODAL: CRIAR / EDITAR AGENDAMENTO (#appointment-modal)                -->
   <!-- ===================================================================== -->
-  <div id="appointment-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-    <div class="ms-card w-full max-w-2xl rounded-3xl p-6 sm:p-8 border border-cyan-500/30 my-8">
+  <div id="appointment-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div class="ms-card w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl p-5 sm:p-7 border border-cyan-500/30 my-auto overflow-y-auto">
       <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
@@ -760,8 +885,8 @@
   <!-- ===================================================================== -->
   <!-- MODAL: CONFIGURAÇÕES DO DONO & NOVO SERVIÇO (#settings-modal)         -->
   <!-- ===================================================================== -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-    <div class="ms-card w-full max-w-lg rounded-3xl p-6 sm:p-8 border border-cyan-500/30 my-8 space-y-6">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div class="ms-card w-full max-w-lg max-h-[92vh] rounded-3xl p-5 sm:p-7 border border-cyan-500/30 my-auto space-y-6 overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-800">
         <h3 class="text-base font-extrabold text-white flex items-center gap-2">
           <i data-lucide="settings" class="w-5 h-5 text-cyan-400"></i>
@@ -843,8 +968,8 @@
   <!-- ===================================================================== -->
   <!-- MODAL: COMPROVANTE DO CLIENTE (CARD PNG + NOTA OS PDF)                -->
   <!-- ===================================================================== -->
-  <div id="client-voucher-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
-    <div class="ms-card w-full max-w-2xl rounded-3xl p-5 sm:p-7 border border-cyan-500/35 my-8 space-y-5">
+  <div id="client-voucher-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div class="ms-card w-full max-w-2xl max-h-[92vh] rounded-3xl p-5 sm:p-7 border border-cyan-500/35 my-auto space-y-5 overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-800">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
@@ -898,6 +1023,252 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL: CRIAR / EDITAR ORÇAMENTO COMERCIAL (#quote-modal)              -->
+  <!-- ===================================================================== -->
+  <div id="quote-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div id="quote-modal-card" class="ms-card w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl border border-cyan-500/35 my-auto overflow-hidden">
+      <!-- Cabeçalho Fixo do Modal -->
+      <div class="shrink-0 flex items-center justify-between px-5 sm:px-7 pt-5 pb-3.5 border-b border-slate-800">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 id="quote-modal-title" class="text-base sm:text-lg font-extrabold text-white truncate">Novo Orçamento &amp; Proposta Comercial</h3>
+            <p class="text-[11px] text-slate-400 truncate">Monte kits de segurança com 1 toque, calcule implantação + mensalidade NOC e gere o PDF</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.closeQuoteModal()" class="p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Corpo Rolável do Formulário (#quote-modal-body) -->
+      <form onsubmit="window.saveQuoteForm(event)" class="flex-1 flex flex-col min-h-0 overflow-hidden">
+        <div id="quote-modal-body" class="flex-1 overflow-y-auto px-5 sm:px-7 py-4 space-y-4">
+          <input type="hidden" id="quote-id">
+          <input type="hidden" id="quote-appointment-id">
+
+          <!-- Dados do Cliente / Condomínio -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Código da Proposta</label>
+              <input id="quote-code" type="text" required placeholder="PROP-2026-0101"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-extrabold text-cyan-400">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Condomínio / Empresa / Cliente *</label>
+              <input id="quote-client-name" type="text" required placeholder="Ex: Condomínio Residencial Alvorada"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Síndico / Responsável</label>
+              <input id="quote-contact-name" type="text" placeholder="Ex: Dr. Carlos Eduardo"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">WhatsApp (com DDD)</label>
+              <input id="quote-phone" type="text" placeholder="Ex: 61999998888"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Região Administrativa (DF)</label>
+              <select id="quote-region-df" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Endereço / Quadra / Bloco</label>
+              <input id="quote-address" type="text" placeholder="Ex: SQS 308 Bloco D"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Solução Principal *</label>
+              <select id="quote-service-type" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Validade da Proposta</label>
+              <input id="quote-valid-until" type="date" required class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Status da Proposta</label>
+              <select id="quote-status" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="draft">Em Análise / Elaboração</option>
+                <option value="sent">Enviado ao Cliente</option>
+                <option value="approved">Aprovado pelo Cliente</option>
+                <option value="rejected">Recusado / Expirado</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Kits e Equipamentos Pré-Cadastrados (Adicionar com 1 Clique) -->
+          <div class="bg-slate-950/75 border border-slate-800 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                <i data-lucide="package-plus" class="w-4 h-4"></i>
+                <span>Kits &amp; Equipamentos Rápidos (Toque para Adicionar ao Orçamento)</span>
+              </span>
+            </div>
+            <div id="quote-preset-kits-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+
+            <!-- Adicionar Item / Equipamento Personalizado -->
+            <div class="pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+              <div class="sm:col-span-5">
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">Item / Equipamento Personalizado</label>
+                <input id="custom-qitem-name" type="text" placeholder="Ex: Cabo UTP Blindado Cat6 / Fechadura..."
+                       class="ms-input w-full rounded-xl px-3 py-2 text-xs">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">Qtd</label>
+                <input id="custom-qitem-qty" type="number" min="1" value="1"
+                       class="ms-input w-full rounded-xl px-3 py-2 text-xs">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">Valor Unit. (R$)</label>
+                <input id="custom-qitem-price" type="number" min="0" step="0.01" placeholder="0,00"
+                       class="ms-input w-full rounded-xl px-3 py-2 text-xs">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">Modalidade</label>
+                <select id="custom-qitem-type" class="ms-input w-full rounded-xl px-2.5 py-2 text-xs">
+                  <option value="one_time">Implantação</option>
+                  <option value="monthly">Mensal NOC</option>
+                </select>
+              </div>
+              <div class="sm:col-span-1">
+                <button type="button"
+                        onclick="window.addCustomQuoteItem()"
+                        title="Incluir Item na Lista"
+                        class="w-full py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs flex items-center justify-center">
+                  +
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lista de Itens do Orçamento Atual (Sem scroll interno travado, rola junto com o modal) -->
+          <div class="space-y-2">
+            <label class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-300">
+              Itens Inclusos na Proposta Comercial
+            </label>
+            <div id="quote-draft-items-container" class="space-y-2"></div>
+          </div>
+
+          <!-- Condições Comerciais, Desconto e Totalizador em Tempo Real -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start pt-2">
+            <div class="lg:col-span-7 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="sm:col-span-2">
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Condição de Pagamento</label>
+                  <select id="quote-payment-terms" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Desconto (R$)</label>
+                  <input id="quote-discount" type="number" min="0" step="10" value="0"
+                         oninput="window.recalculateQuoteDraft()"
+                         class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-bold text-emerald-400">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Observações Comerciais / Escopo Técnico &amp; Garantia</label>
+                <textarea id="quote-notes" rows="2"
+                          placeholder="Ex: Garantia integral de 12 meses nos equipamentos e suporte tático com plantão Central NOC 24/7..."
+                          class="ms-input w-full rounded-xl px-3.5 py-2 text-xs"></textarea>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-4 space-y-2">
+              <div class="flex items-center justify-between text-xs text-slate-400">
+                <span>Subtotal Implantação:</span>
+                <strong id="quote-summary-subtotal" class="text-slate-200">R$ 0,00</strong>
+              </div>
+              <div class="flex items-center justify-between text-xs text-emerald-400">
+                <span>Desconto Aplicado:</span>
+                <strong id="quote-summary-discount">- R$ 0,00</strong>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-white">Total Implantação:</span>
+                <strong id="quote-summary-total" class="text-xl font-black text-emerald-400">R$ 0,00</strong>
+              </div>
+              <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/70 text-xs">
+                <span class="font-bold text-cyan-300">Mensalidade NOC 24h:</span>
+                <strong id="quote-summary-monthly" class="font-extrabold text-cyan-400">R$ 0,00/mês</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rodapé Fixo do Modal (Botões sempre visíveis) -->
+        <div class="shrink-0 flex items-center justify-end gap-3 px-5 sm:px-7 py-3.5 border-t border-slate-800 bg-slate-950/60">
+          <button type="button" onclick="window.closeQuoteModal()"
+                  class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-300">
+            Cancelar
+          </button>
+          <button type="submit"
+                  class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 flex items-center gap-1.5">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Salvar Orçamento Comercial</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CARD VISUAL & PDF DA PROPOSTA COMERCIAL (#quote-preview-modal) -->
+  <!-- ===================================================================== -->
+  <div id="quote-preview-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div class="ms-card w-full max-w-2xl max-h-[92vh] rounded-3xl p-5 sm:p-7 border border-cyan-500/35 my-auto space-y-5 overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <i data-lucide="file-check-2" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-white">Proposta Comercial para o Cliente (Card PNG &amp; PDF)</h3>
+            <p class="text-[11px] text-slate-400">Baixe a Proposta Executiva em PDF ou envie o Card Visual no WhatsApp do síndico</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.closeQuotePreview()" class="p-2 rounded-xl bg-slate-900 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-3 flex justify-center">
+        <canvas id="quote-preview-canvas" class="w-full max-w-[360px] h-auto rounded-xl shadow-2xl border border-cyan-500/25"></canvas>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button"
+                onclick="window.downloadQuotePdfCurrent()"
+                class="py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i>
+          <span>Baixar Proposta Executiva (.PDF)</span>
+        </button>
+
+        <button type="button"
+                onclick="window.copyQuoteImage()"
+                class="py-3 px-4 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 font-extrabold text-xs flex items-center justify-center gap-2 transition">
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span>Copiar Card (Ctrl+V no WhatsApp)</span>
+        </button>
+
+        <button type="button"
+                onclick="window.downloadQuotePng()"
+                class="py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs flex items-center justify-center gap-2 transition sm:col-span-2">
+          <i data-lucide="image-down" class="w-4 h-4 text-cyan-400"></i>
+          <span>Baixar Card do Orçamento em Imagem (.PNG)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST GLOBAL (#app-toast) -->
   <div id="app-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-950/95 border border-cyan-500/40 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 text-xs font-bold">
     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -915,6 +1286,7 @@
   <script src="./assets/js/modules/appointments.js"></script>
   <script src="./assets/js/modules/dashboard.js"></script>
   <script src="./assets/js/modules/intelligence.js"></script>
+  <script src="./assets/js/modules/quotes.js"></script>
   <script src="./assets/js/modules/alarms.js"></script>
   <script src="./assets/js/modules/push.js"></script>
   <script src="./assets/js/modules/reports.js"></script>

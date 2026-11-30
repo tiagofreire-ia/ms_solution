@@ -4,14 +4,36 @@ const APP_CONSTANTS = {
   APP_NAME: 'MS Soluções • Painel de Agendamentos',
   SEMVER: {
     MAJOR: 1,
-    MINOR: 7,
-    PATCH: 0
+    MINOR: 8,
+    PATCH: 1
   },
-  VERSION: '1.7.0',
-  BUILD: '20261127.10',
-  RELEASE_DATE: '27 de Novembro de 2026',
+  VERSION: '1.8.1',
+  BUILD: '20261130.12',
+  RELEASE_DATE: '30 de Novembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.8.1',
+      type: 'PATCH',
+      date: '30/11/2026',
+      title: 'Correção de Rolagem Vertical (Scroll) e Cabeçalho/Rodapé Fixos no Modal de Orçamento',
+      items: [
+        'Reestruturação do modal #quote-modal com altura máxima controlada (max-h-[92vh]), cabeçalho e rodapé fixos (shrink-0) e corpo rolável unificado (#quote-modal-body).',
+        'Remoção da trava de rolagem aninhada na lista de itens e ajuste de alinhamento vertical (items-start sm:items-center) em todos os modais.'
+      ]
+    },
+    {
+      version: 'v1.8.0',
+      type: 'MINOR',
+      date: '30/11/2026',
+      title: 'Módulo Completo de Orçamentos & Propostas Comerciais (Ciclo 360º Agenda ↔ Orçamento)',
+      items: [
+        'Novo módulo modules/quotes.js com montagem de propostas comerciais, kits pré-cadastrados de segurança (1 clique), itens personalizados, desconto, condições de pagamento e mensalidade recorrente NOC 24h.',
+        'Geração 100% client-side de Proposta Comercial Executiva em PDF (jsPDF + AutoTable) e Card Visual de Orçamento em PNG (Canvas 1080x1350) para envio direto no WhatsApp do síndico/cliente.',
+        'Integração 360º com a Agenda: botão "Orçamento" em cada card da agenda para converter vistorias em propostas e botão "Aprovar & Agendar Instalação" para transformar orçamentos aprovados em ordens agendadas.',
+        'Sincronização offline-first e persistência em nuvem na nova tabela MySQL ms_quotes via api.php.'
+      ]
+    },
     {
       version: 'v1.7.0',
       type: 'MINOR',
@@ -258,6 +280,114 @@ const APP_CONSTANTS = {
     alta: { label: 'Alta', class: 'text-amber-300 bg-amber-950/70 border-amber-500/30' },
     urgente: { label: 'Urgente 24h', class: 'text-rose-300 bg-rose-950/80 border-rose-500/40' }
   },
+
+  // Status de Orçamentos / Propostas Comerciais
+  QUOTE_STATUS_META: {
+    draft: {
+      key: 'draft',
+      label: 'Em Análise',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+      dotClass: 'bg-amber-400',
+      icon: 'file-clock'
+    },
+    sent: {
+      key: 'sent',
+      label: 'Enviado',
+      badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+      dotClass: 'bg-cyan-400',
+      icon: 'send'
+    },
+    approved: {
+      key: 'approved',
+      label: 'Aprovado',
+      badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+      dotClass: 'bg-emerald-400',
+      icon: 'check-circle-2'
+    },
+    rejected: {
+      key: 'rejected',
+      label: 'Recusado',
+      badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+      dotClass: 'bg-rose-400',
+      icon: 'x-circle'
+    }
+  },
+
+  // Condições de Pagamento Padrão para Propostas
+  PAYMENT_OPTIONS: [
+    '50% na Aprovação + 50% na Entrega / Homologação (PIX ou Boleto)',
+    'À Vista no PIX com 7% de Desconto Especial',
+    'Parcelado em até 6x Sem Juros (Boleto Condominial / Cartão)',
+    'Faturamento Mensal Corporativo / Condominial (Boleto 15 DDL)'
+  ],
+
+  // Kits e Itens Pré-Cadastrados de Segurança para Adição com 1 Clique no Orçamento
+  DEFAULT_QUOTE_ITEMS: [
+    {
+      id: 'qitem_portaria_kit',
+      name: 'Kit Portaria Remota IP Completa (Central SIP + Interfonia + Eclusa)',
+      category: 'Kit Portaria',
+      unitPrice: 4800,
+      billingType: 'one_time',
+      icon: 'monitor-speaker'
+    },
+    {
+      id: 'qitem_cftv_kit8',
+      name: 'Kit CFTV 8 Câmeras IP Full HD/IA + NVR + HD Purple 2TB',
+      category: 'Kit CFTV',
+      unitPrice: 3450,
+      billingType: 'one_time',
+      icon: 'cctv'
+    },
+    {
+      id: 'qitem_leitor_facial',
+      name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
+      category: 'Controle de Acesso',
+      unitPrice: 1490,
+      billingType: 'one_time',
+      icon: 'scan-face'
+    },
+    {
+      id: 'qitem_speed_lpr',
+      name: 'Câmera Speed Dome / Leitura de Placas LPR Perimetral',
+      category: 'CFTV & IA',
+      unitPrice: 1650,
+      billingType: 'one_time',
+      icon: 'video'
+    },
+    {
+      id: 'qitem_fechadura_eclusa',
+      name: 'Fechadura Eletromagnética 300kgf + Sensor + Fonte Carregadora',
+      category: 'Automação',
+      unitPrice: 680,
+      billingType: 'one_time',
+      icon: 'lock'
+    },
+    {
+      id: 'qitem_nobreak_6h',
+      name: 'Nobreak Senoidal Tático + Banco de Baterias Autonomia 6h',
+      category: 'Energia & Backup',
+      unitPrice: 1250,
+      billingType: 'one_time',
+      icon: 'battery-charging'
+    },
+    {
+      id: 'qitem_mao_de_obra',
+      name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
+      category: 'Mão de Obra',
+      unitPrice: 950,
+      billingType: 'one_time',
+      icon: 'wrench'
+    },
+    {
+      id: 'qitem_noc_mensal',
+      name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
+      category: 'Mensalidade NOC',
+      unitPrice: 690,
+      billingType: 'monthly',
+      icon: 'shield-alert'
+    }
+  ],
 
   // Templates de Mensagens Rápidas para WhatsApp do Cliente / Síndico
   buildWhatsAppMessage(type, apt) {

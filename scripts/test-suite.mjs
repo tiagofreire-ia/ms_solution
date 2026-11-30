@@ -112,11 +112,12 @@ test('2. Landing Page (/landing)', 'Suporte Dual-Theme e Separação Estrita HTM
 // ============================================================================
 // 3. TESTES DO BACKEND MYSQL HOSTINGER (/app/api.php)
 // ============================================================================
-test('3. Backend MySQL (/app/api.php)', 'Auto-criação das 3 tabelas MySQL via PDO (CREATE TABLE IF NOT EXISTS)', () => {
+test('3. Backend MySQL (/app/api.php)', 'Auto-criação das 4 tabelas MySQL via PDO (CREATE TABLE IF NOT EXISTS)', () => {
   const php = readFile('app/api.php');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_appointments'), 'DDL ms_appointments ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_app_settings'), 'DDL ms_app_settings ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_push_subscriptions'), 'DDL ms_push_subscriptions ausente');
+  assert(php.includes('CREATE TABLE IF NOT EXISTS ms_quotes'), 'DDL ms_quotes (Orçamentos) ausente');
 });
 
 test('3. Backend MySQL (/app/api.php)', 'Endpoints REST e criptografia WebPush VAPID RFC 8291 implementados', () => {
@@ -150,7 +151,7 @@ test('4. SemVer & Módulos JS', 'Versionamento Semântico MAJOR.MINOR.PATCH vál
   assert(Array.isArray(C.DEFAULT_SERVICES) && C.DEFAULT_SERVICES.length >= 6, 'Catálogo DEFAULT_SERVICES incompleto');
 });
 
-test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os 11 módulos JavaScript do WebApp', () => {
+test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os 14 arquivos JavaScript do WebApp', () => {
   const jsFiles = [
     'app/assets/js/constants.js',
     'app/assets/js/storage.js',
@@ -160,6 +161,7 @@ test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os
     'app/assets/js/modules/appointments.js',
     'app/assets/js/modules/dashboard.js',
     'app/assets/js/modules/intelligence.js',
+    'app/assets/js/modules/quotes.js',
     'app/assets/js/modules/alarms.js',
     'app/assets/js/modules/push.js',
     'app/assets/js/modules/reports.js',
@@ -172,6 +174,45 @@ test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os
     // Verifica compilação sintática limpa na V8 engine
     new vm.Script(src, { filename: rel });
   }
+});
+
+test('4. SemVer & Módulos JS', 'Módulo QuotesModule (Orçamentos 360º, Kits Rápidos, Cálculo Implantação + Mensalidade NOC, PDF e PNG) funcional', () => {
+  const constCode = readFile('app/assets/js/constants.js');
+  const storageCode = readFile('app/assets/js/storage.js');
+  const quotesCode = readFile('app/assets/js/modules/quotes.js');
+  const sandbox = {
+    window: {},
+    document: { getElementById: () => null, querySelectorAll: () => [], documentElement: { classList: { add: () => {}, remove: () => {} } } },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    AudioService: { playClickSound: () => {}, playSuccessSound: () => {} },
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true }) })
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(constCode, sandbox);
+  sandbox.APP_CONSTANTS = sandbox.window.APP_CONSTANTS;
+  vm.runInContext(storageCode, sandbox);
+  sandbox.StorageManager = sandbox.window.StorageManager;
+  vm.runInContext(quotesCode, sandbox);
+
+  const Q = sandbox.window.QuotesModule;
+  assert(Q && typeof Q === 'object', 'QuotesModule não exposto no window');
+  assert(Array.isArray(sandbox.APP_CONSTANTS.DEFAULT_QUOTE_ITEMS) && sandbox.APP_CONSTANTS.DEFAULT_QUOTE_ITEMS.length >= 6, 'Kits pré-cadastrados DEFAULT_QUOTE_ITEMS ausentes em constants.js');
+
+  const totals = Q.calculateTotals([
+    { name: 'Kit Portaria', qty: 1, unitPrice: 4800, billingType: 'one_time' },
+    { name: 'Leitor Facial', qty: 2, unitPrice: 1490, billingType: 'one_time' },
+    { name: 'Mensalidade NOC', qty: 1, unitPrice: 690, billingType: 'monthly' }
+  ], 280);
+
+  assert(totals.subtotal === 7780, `Subtotal esperado 7780, obtido ${totals.subtotal}`);
+  assert(totals.discount === 280, `Desconto esperado 280, obtido ${totals.discount}`);
+  assert(totals.totalValue === 7500, `Total esperado 7500, obtido ${totals.totalValue}`);
+  assert(totals.monthlyFee === 690, `Mensalidade esperada 690, obtida ${totals.monthlyFee}`);
+
+  const state = sandbox.StorageManager.loadState();
+  assert(Array.isArray(state.quotes) && state.quotes.length >= 3, 'Seed de orçamentos iniciais ausente no StorageManager');
+  const filtered = Q.getFilteredQuotes(state);
+  assert(filtered.length === state.quotes.length, 'getFilteredQuotes falhou ao listar todos os orçamentos');
 });
 
 test('4. SemVer & Módulos JS', 'Módulo ReportsModule (Backup PDF + Card Visual PNG + Nota OS PDF) funcional', () => {
@@ -254,7 +295,8 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
   assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos e link Óptima Tecnologia ausentes no rodapé do WebApp');
   assert(uiJs.includes('min-w-0') && uiJs.includes('break-words') && uiJs.includes('grid-cols-2'), 'Classes de contenção responsiva mobile ausentes em ui.js');
   assert(html.includes('id="app-top-navbar"') && html.includes('id="app-mobile-bottom-nav"'), 'Navbar Desktop e Bottom Bar Mobile de módulos ausentes em app/index.html');
-  assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 4 módulos ausentes em app/index.html');
+  assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'quotes\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 5 módulos (incluindo Orçamentos) ausentes em app/index.html');
+  assert(html.includes('id="quotes-module-section"') && html.includes('id="quote-modal"') && html.includes('id="quote-modal-body"') && html.includes('id="quote-preview-modal"'), 'Seção e modais roláveis do Módulo de Orçamentos ausentes em app/index.html');
   assert(uiJs.includes('switchTab') && uiJs.includes('initTabs'), 'Funções de roteamento de abas switchTab/initTabs ausentes em ui.js');
   assert(html.includes('id="client-voucher-modal"'), 'Modal de Comprovante do Cliente ausente');
   assert(html.includes('window.exportAgendaBackupPdf()'), 'Botão de Backup da Agenda em PDF ausente');
@@ -263,7 +305,7 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
 
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.7.0'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.7.0');
+  assert(sw.includes('ms-solucoes-agenda-v1.8.1'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.8.1');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {

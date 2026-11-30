@@ -2,7 +2,7 @@
 > **Projeto**: MS Soluções em Segurança — Landing Page & WebApp Administrativo de Agendamentos  
 > **Padrão**: *GitHub Spec Kit (Specify)* combinado com *C4 Model* e *KISS (Keep It Simple, Stupid)*  
 > **Paradigma**: Zero-Build Static PWA, Offline-First, Pure Vanilla ES6+, Tailwind CSS & PHP 8 PDO MySQL  
-> **Versão Atual (SemVer)**: `v1.7.0` (`MAJOR: 1`, `MINOR: 7`, `PATCH: 0`)  
+> **Versão Atual (SemVer)**: `v1.8.1` (`MAJOR: 1`, `MINOR: 8`, `PATCH: 1`)  
 > **Documentação Modular Docs-as-Code (4 Diagramas Essenciais)**: [docs/arquitetura/README.md](file:///c:/Users/tiago.rodrigues/.gemini/antigravity-ide/scratch/ms_solution/docs/arquitetura/README.md)
 
 ---

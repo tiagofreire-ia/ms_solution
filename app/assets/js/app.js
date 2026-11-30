@@ -394,4 +394,99 @@
   window.testAdminPush = function() {
     PushModule.testPushNotification();
   };
+
+  // Handlers do Módulo de Orçamentos & Propostas Comerciais (QuotesModule)
+  window.openNewQuoteModal = function() {
+    QuotesModule.openCreateQuoteModal(state);
+  };
+
+  window.openQuoteFromAppointment = function(aptId) {
+    QuotesModule.openQuoteFromAppointment(state, aptId);
+  };
+
+  window.editQuote = function(quoteId) {
+    QuotesModule.openEditQuoteModal(state, quoteId);
+  };
+
+  window.removeQuote = function(quoteId) {
+    QuotesModule.deleteQuote(state, quoteId, () => {
+      UIModule.renderAll(state);
+    });
+  };
+
+  window.closeQuoteModal = function() {
+    QuotesModule.closeQuoteModal();
+  };
+
+  window.addPresetQuoteItem = function(presetId) {
+    QuotesModule.addPresetItemToDraft(presetId);
+  };
+
+  window.addCustomQuoteItem = function() {
+    QuotesModule.addCustomItemToDraft();
+  };
+
+  window.changeDraftQuoteItemQty = function(idx, delta) {
+    QuotesModule.changeDraftItemQty(idx, delta);
+  };
+
+  window.removeDraftQuoteItem = function(idx) {
+    QuotesModule.removeDraftItem(idx);
+  };
+
+  window.recalculateQuoteDraft = function() {
+    QuotesModule.recalculateDraftTotals();
+  };
+
+  window.saveQuoteForm = function(e) {
+    QuotesModule.saveQuoteFromForm(e, state, () => {
+      UIModule.switchTab('quotes');
+      UIModule.renderAll(state);
+    });
+  };
+
+  window.setQuoteStatusFilter = function(statusKey) {
+    state.quoteStatusFilter = statusKey || 'all';
+    AudioService.playClickSound();
+    QuotesModule.renderQuotesSection(state);
+  };
+
+  window.handleSearchQuotes = function(query) {
+    state.quoteSearchQuery = query || '';
+    QuotesModule.renderQuotesSection(state);
+  };
+
+  window.approveAndScheduleQuote = function(quoteId) {
+    QuotesModule.approveAndScheduleQuote(state, quoteId, () => {
+      UIModule.renderAll(state);
+    });
+  };
+
+  window.sendQuoteWhatsApp = function(quoteId) {
+    QuotesModule.sendQuoteWhatsApp(state, quoteId);
+  };
+
+  window.openQuotePreview = function(quoteId) {
+    QuotesModule.openQuotePreviewModal(state, quoteId);
+  };
+
+  window.closeQuotePreview = function() {
+    QuotesModule.closeQuotePreviewModal();
+  };
+
+  window.downloadQuotePng = function() {
+    QuotesModule.downloadQuotePng();
+  };
+
+  window.copyQuoteImage = function() {
+    QuotesModule.copyQuoteImageAndOpenWhatsApp();
+  };
+
+  window.downloadQuotePdfCurrent = function() {
+    QuotesModule.downloadQuotePdf(state);
+  };
+
+  window.downloadQuotePdfById = function(quoteId) {
+    QuotesModule.downloadQuotePdf(state, quoteId);
+  };
 })();
