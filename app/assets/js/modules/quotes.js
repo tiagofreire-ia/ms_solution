@@ -168,18 +168,18 @@ const QuotesModule = (function() {
 
     if (list.length === 0) {
       container.innerHTML = `
-        <div class="ms-card rounded-2xl sm:rounded-3xl p-6 sm:p-10 text-center space-y-3 border border-dashed border-slate-800">
-          <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 flex items-center justify-center text-cyan-400 mx-auto">
+        <div class="ms-card p-7 sm:p-10 text-center space-y-3.5">
+          <div class="w-12 h-12 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 mx-auto">
             <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
           </div>
           <h4 class="text-sm font-extrabold text-white">Nenhum orçamento encontrado para este filtro</h4>
-          <p class="text-xs text-slate-400 max-w-md mx-auto">
+          <p class="text-xs text-slate-400 max-w-md mx-auto leading-relaxed">
             Crie uma nova proposta comercial com kits pré-cadastrados de Portaria Remota, CFTV 24h e Controle Facial ou gere a partir de uma visita na Agenda.
           </p>
           <div class="pt-2">
             <button type="button"
                     onclick="window.openNewQuoteModal()"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-xs transition">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full btn-glass-primary font-extrabold text-xs">
               <i data-lucide="plus-circle" class="w-4 h-4"></i>
               <span>+ Criar Novo Orçamento</span>
             </button>
@@ -198,13 +198,13 @@ const QuotesModule = (function() {
       const validBr = formatBrDate(quote.validUntilKey);
 
       return `
-        <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-slate-800/90 hover:border-cyan-500/40 transition overflow-hidden">
-          <div class="flex flex-col gap-3.5">
+        <div class="ms-card p-5 sm:p-6 overflow-hidden">
+          <div class="flex flex-col gap-4">
 
-            <!-- Cabeçalho do Card de Orçamento -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/70">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-950/90 border border-cyan-500/30 text-xs font-black text-cyan-400">
+            <!-- Cabeçalho do Card de Orçamento + Editar/Excluir discretos no canto -->
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
+              <div class="flex flex-wrap items-center gap-2 min-w-0">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-xs font-black text-cyan-400 tabular-nums">
                   <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                   <span>${quote.code || 'PROP-2026'}</span>
                 </span>
@@ -212,21 +212,39 @@ const QuotesModule = (function() {
                   <span class="w-1.5 h-1.5 rounded-full ${statusMeta.dotClass}"></span>
                   <span>${statusMeta.label}</span>
                 </span>
-                <span class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700 text-cyan-300 text-[10px] font-bold">
+                <span class="px-2.5 py-1 rounded-full glass-inset-panel text-cyan-300 text-[10px] font-bold">
                   📍 ${quote.regionDf || 'Brasília - DF'}
+                </span>
+                <span class="text-[11px] text-slate-400 font-semibold">
+                  Emitido: <strong class="text-slate-200">${createdBr}</strong>
+                  ${validBr ? ` • Validade: <strong class="text-amber-300">${validBr}</strong>` : ''}
                 </span>
               </div>
 
-              <div class="text-[11px] text-slate-400 font-semibold">
-                Emitido: <strong class="text-slate-200">${createdBr}</strong>
-                ${validBr ? ` • Validade: <strong class="text-amber-300">${validBr}</strong>` : ''}
+              <!-- Editar & Excluir discretos no canto superior direito -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button"
+                        onclick="window.editQuote('${quote.id}')"
+                        title="Editar Orçamento"
+                        aria-label="Editar Orçamento"
+                        class="w-8 h-8 rounded-full btn-glass-neutral text-slate-400 hover:text-white flex items-center justify-center">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <button type="button"
+                        onclick="window.removeQuote('${quote.id}')"
+                        title="Excluir Orçamento"
+                        aria-label="Excluir Orçamento"
+                        class="w-8 h-8 rounded-full btn-glass-neutral hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 flex items-center justify-center">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
               </div>
             </div>
 
             <!-- Cliente + Resumo Financeiro -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-              <div class="lg:col-span-7 space-y-2 min-w-0">
-                <h3 class="text-sm sm:text-base font-extrabold text-white break-words">${quote.clientName}</h3>
+              <div class="lg:col-span-7 space-y-2.5 min-w-0">
+                <h3 class="text-base sm:text-lg font-extrabold text-white break-words">${quote.clientName}</h3>
                 <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-300">
                   <span class="font-semibold text-cyan-300 flex items-center gap-1.5">
                     <i data-lucide="shield" class="w-3.5 h-3.5 shrink-0"></i>
@@ -241,8 +259,8 @@ const QuotesModule = (function() {
                 </div>
 
                 <!-- Lista Compacta dos Itens do Orçamento -->
-                <div class="bg-slate-950/65 border border-slate-800/80 rounded-2xl p-3 space-y-1.5">
-                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 pb-1 border-b border-slate-800/70">
+                <div class="glass-inset-panel rounded-2xl p-3.5 space-y-1.5">
+                  <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-400 pb-1.5 border-b border-white/10">
                     <span>Itens e Equipamentos (${items.length})</span>
                     <span>Subtotal</span>
                   </div>
@@ -253,9 +271,9 @@ const QuotesModule = (function() {
                       <div class="flex items-center justify-between gap-2 text-xs">
                         <span class="text-slate-300 truncate">
                           <strong class="text-cyan-400">${it.qty}x</strong> ${it.name}
-                          ${isMonthly ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[9px] font-bold">MENSAL</span>' : ''}
+                          ${isMonthly ? '<span class="ml-1 px-1.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[9px] font-bold">MENSAL</span>' : ''}
                         </span>
-                        <span class="font-bold ${isMonthly ? 'text-cyan-300' : 'text-slate-200'} shrink-0">
+                        <span class="font-bold tabular-nums ${isMonthly ? 'text-cyan-300' : 'text-slate-200'} shrink-0">
                           ${formatCurrency(lineVal)}${isMonthly ? '/mês' : ''}
                         </span>
                       </div>
@@ -271,26 +289,26 @@ const QuotesModule = (function() {
                 ` : ''}
               </div>
 
-              <!-- Quadro Financeiro Destacado -->
-              <div class="lg:col-span-5 bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2">
+              <!-- Quadro Financeiro Destacado em Liquid Glass -->
+              <div class="lg:col-span-5 glass-inset-panel rounded-2xl p-4 space-y-2">
                 <div class="flex items-center justify-between text-xs text-slate-400">
                   <span>Subtotal Implantação:</span>
-                  <span class="font-bold text-slate-200">${formatCurrency(quote.subtotal)}</span>
+                  <span class="font-bold text-slate-200 tabular-nums">${formatCurrency(quote.subtotal)}</span>
                 </div>
                 ${Number(quote.discount) > 0 ? `
                   <div class="flex items-center justify-between text-xs text-emerald-400">
                     <span>Desconto Comercial:</span>
-                    <span class="font-bold">- ${formatCurrency(quote.discount)}</span>
+                    <span class="font-bold tabular-nums">- ${formatCurrency(quote.discount)}</span>
                   </div>
                 ` : ''}
-                <div class="flex items-center justify-between pt-2 border-t border-slate-800">
+                <div class="flex items-center justify-between pt-2 border-t border-white/10">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-slate-300">Total Implantação:</span>
-                  <strong class="text-base sm:text-lg font-black text-emerald-400">${formatCurrency(quote.totalValue)}</strong>
+                  <strong class="text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums">${formatCurrency(quote.totalValue)}</strong>
                 </div>
                 ${Number(quote.monthlyFee) > 0 ? `
-                  <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/60 text-xs">
+                  <div class="flex items-center justify-between pt-1.5 border-t border-white/10 text-xs">
                     <span class="font-bold text-cyan-300">Mensalidade NOC 24h:</span>
-                    <strong class="font-extrabold text-cyan-400">${formatCurrency(quote.monthlyFee)}/mês</strong>
+                    <strong class="font-extrabold text-cyan-400 tabular-nums">${formatCurrency(quote.monthlyFee)}/mês</strong>
                   </div>
                 ` : ''}
                 <div class="pt-1 text-[10px] text-slate-400 truncate" title="${quote.paymentTerms || ''}">
@@ -299,64 +317,43 @@ const QuotesModule = (function() {
               </div>
             </div>
 
-            <!-- Barra de Ações do Orçamento -->
-            <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
-                <!-- Botão Principal: Aprovar & Agendar Instalação -->
-                <button type="button"
-                        onclick="window.approveAndScheduleQuote('${quote.id}')"
-                        title="Aprovar Orçamento e Agendar Instalação na Agenda"
-                        class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-extrabold shadow-md shadow-emerald-500/15 transition">
-                  <i data-lucide="calendar-check" class="w-3.5 h-3.5 shrink-0"></i>
-                  <span>Aprovar &amp; Agendar</span>
-                </button>
+            <!-- Barra de Ações do Orçamento em Pílulas Liquid Glass -->
+            <div class="pt-3.5 border-t border-white/10 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+              <!-- Botão Principal: Aprovar & Agendar Instalação -->
+              <button type="button"
+                      onclick="window.approveAndScheduleQuote('${quote.id}')"
+                      title="Aprovar Orçamento e Agendar Instalação na Agenda"
+                      class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full btn-glass-primary text-xs font-extrabold">
+                <i data-lucide="calendar-check" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>Aprovar &amp; Agendar</span>
+              </button>
 
-                <!-- Botão Proposta Visual (Card PNG + PDF) -->
-                <button type="button"
-                        onclick="window.openQuotePreview('${quote.id}')"
-                        title="Gerar Proposta em PDF ou Card PNG para WhatsApp"
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-extrabold transition">
-                  <i data-lucide="file-check-2" class="w-3.5 h-3.5 shrink-0"></i>
-                  <span>PDF / Card</span>
-                </button>
+              <!-- Botão Proposta Visual (Card PNG + PDF) -->
+              <button type="button"
+                      onclick="window.openQuotePreview('${quote.id}')"
+                      title="Gerar Proposta em PDF ou Card PNG para WhatsApp"
+                      class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full btn-glass-secondary text-xs font-extrabold">
+                <i data-lucide="file-check-2" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>PDF / Card</span>
+              </button>
 
-                <!-- Botão Baixar PDF Direto -->
-                <button type="button"
-                        onclick="window.downloadQuotePdfById('${quote.id}')"
-                        title="Baixar Proposta Comercial Completa em PDF"
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold transition">
-                  <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
-                  <span>Baixar PDF</span>
-                </button>
+              <!-- Botão Baixar PDF Direto -->
+              <button type="button"
+                      onclick="window.downloadQuotePdfById('${quote.id}')"
+                      title="Baixar Proposta Comercial Completa em PDF"
+                      class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full btn-glass-neutral text-slate-200 text-xs font-bold">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                <span>Baixar PDF</span>
+              </button>
 
-                <!-- Botão Enviar Resumo no WhatsApp -->
-                <button type="button"
-                        onclick="window.sendQuoteWhatsApp('${quote.id}')"
-                        title="Enviar Proposta Formatada no WhatsApp do Cliente"
-                        class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-extrabold transition">
-                  <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i>
-                  <span>WhatsApp</span>
-                </button>
-              </div>
-
-              <!-- Editar & Excluir -->
-              <div class="flex items-center justify-end gap-2 w-full sm:w-auto pt-1 sm:pt-0">
-                <button type="button"
-                        onclick="window.editQuote('${quote.id}')"
-                        title="Editar Orçamento"
-                        class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white text-xs font-bold transition">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                  <span class="sm:hidden">Editar</span>
-                </button>
-
-                <button type="button"
-                        onclick="window.removeQuote('${quote.id}')"
-                        title="Excluir Orçamento"
-                        class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/80 border border-slate-700 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 text-xs font-bold transition">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                  <span class="sm:hidden">Excluir</span>
-                </button>
-              </div>
+              <!-- Botão Enviar Resumo no WhatsApp -->
+              <button type="button"
+                      onclick="window.sendQuoteWhatsApp('${quote.id}')"
+                      title="Enviar Proposta Formatada no WhatsApp do Cliente"
+                      class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-full btn-glass-neutral text-emerald-300 text-xs font-extrabold">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                <span>WhatsApp</span>
+              </button>
             </div>
 
           </div>
@@ -386,15 +383,15 @@ const QuotesModule = (function() {
       return `
         <button type="button"
                 onclick="window.addPresetQuoteItem('${item.id}')"
-                class="text-left p-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/40 transition flex items-center justify-between gap-2 group">
+                class="text-left p-3 rounded-2xl btn-glass-neutral flex items-center justify-between gap-2 group">
           <div class="min-w-0">
             <span class="block text-[10px] font-extrabold uppercase tracking-wider ${isMonthly ? 'text-cyan-400' : 'text-emerald-400'}">
               ${item.category} ${isMonthly ? '• Mensal' : ''}
             </span>
             <p class="text-xs font-bold text-white truncate group-hover:text-cyan-300 transition">${item.name}</p>
-            <span class="text-[11px] font-extrabold text-slate-300">${formatCurrency(item.unitPrice)}${isMonthly ? '/mês' : ''}</span>
+            <span class="text-[11px] font-extrabold text-slate-300 tabular-nums">${formatCurrency(item.unitPrice)}${isMonthly ? '/mês' : ''}</span>
           </div>
-          <div class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+          <div class="w-7 h-7 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
             <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           </div>
         </button>
@@ -422,33 +419,33 @@ const QuotesModule = (function() {
       const lineTotal = (Number(item.qty) || 1) * (Number(item.unitPrice) || 0);
       const isMonthly = item.billingType === 'monthly';
       return `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950/75 border border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl glass-inset-panel">
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-1.5">
               <span class="text-xs font-bold text-white break-words">${item.name}</span>
               ${isMonthly
-                ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 text-[9px] font-extrabold uppercase">Mensal NOC</span>'
-                : '<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[9px] font-extrabold uppercase">Implantação</span>'}
+                ? '<span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[9px] font-extrabold uppercase">Mensal NOC</span>'
+                : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[9px] font-extrabold uppercase">Implantação</span>'}
             </div>
             <span class="text-[11px] text-slate-400">Unitário: ${formatCurrency(item.unitPrice)}</span>
           </div>
 
           <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
-            <div class="inline-flex items-center rounded-lg bg-slate-900 border border-slate-700">
+            <div class="inline-flex items-center rounded-full glass-segmented-pill">
               <button type="button" onclick="window.changeDraftQuoteItemQty(${idx}, -1)"
-                      class="px-2 py-1 text-xs font-bold text-slate-300 hover:text-white">-</button>
-              <span class="px-2 text-xs font-extrabold text-cyan-400">${item.qty}</span>
+                      class="px-2.5 py-1 text-xs font-bold text-slate-300 hover:text-white">-</button>
+              <span class="px-2 text-xs font-extrabold text-cyan-400 tabular-nums">${item.qty}</span>
               <button type="button" onclick="window.changeDraftQuoteItemQty(${idx}, 1)"
-                      class="px-2 py-1 text-xs font-bold text-slate-300 hover:text-white">+</button>
+                      class="px-2.5 py-1 text-xs font-bold text-slate-300 hover:text-white">+</button>
             </div>
 
-            <span class="text-xs font-extrabold text-emerald-400 min-w-[95px] text-right">
+            <span class="text-xs font-extrabold text-emerald-400 min-w-[95px] text-right tabular-nums">
               ${formatCurrency(lineTotal)}${isMonthly ? '/mês' : ''}
             </span>
 
             <button type="button" onclick="window.removeDraftQuoteItem(${idx})"
                     title="Remover Item"
-                    class="p-1.5 rounded-lg bg-slate-900 hover:bg-rose-950 text-slate-400 hover:text-rose-300 transition">
+                    class="w-7 h-7 rounded-full btn-glass-neutral hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 flex items-center justify-center">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             </button>
           </div>

@@ -4,8 +4,8 @@
   "description": "Painel Administrativo e Agendamento de Serviços Técnicos da MS Soluções em Segurança (Brasília e DF).",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#060d16",
-  "theme_color": "#06b6d4",
+  "background_color": "#040A12",
+  "theme_color": "#00B4D8",
   "orientation": "portrait",
   "icons": [
     {

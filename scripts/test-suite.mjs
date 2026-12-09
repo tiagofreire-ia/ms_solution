@@ -82,13 +82,18 @@ test('1. SpecKit & Governança', 'Apenas os 4 diagramas essenciais em docs/arqui
 // ============================================================================
 // 2. TESTES DA LANDING PAGE (/landing/index.html)
 // ============================================================================
-test('2. Landing Page (/landing)', 'Seções institucionais MS Soluções, CTAs WhatsApp, botão Admin e créditos Óptima Tecnologia presentes', () => {
+test('2. Landing Page (/landing)', 'Seções institucionais MS Soluções, 4 soluções, marcas homologadas, contatos oficiais, botão Admin e créditos Óptima presentes', () => {
   const html = readFile('landing/index.html');
+  assert(html.includes('Sua segurança é o') && html.includes('nosso compromisso'), 'Headline oficial do Hero ausente');
+  assert(html.includes('Sua tranquilidade é a nossa missão.'), 'Assinatura oficial ausente');
   assert(html.includes('Portaria Remota'), 'Seção Portaria Remota ausente');
-  assert(html.includes('Monitoramento por Câmeras 24h'), 'Seção Monitoramento 24h ausente');
-  assert(html.includes('Controle de Acesso Inteligente'), 'Seção Controle de Acesso ausente');
+  assert(html.includes('Câmeras de Segurança CFTV 24h') && html.includes('Monitoramento por Câmeras 24h'), 'Seção Câmeras CFTV 24h ausente');
+  assert(html.includes('Reconhecimento Facial') && html.includes('Controle de Acesso Inteligente'), 'Seção Reconhecimento Facial & Controle de Acesso ausente');
+  assert(html.includes('Automatizadores de Portões') && html.includes('Fechaduras Digitais'), 'Seção Automatizadores & Fechaduras Digitais ausente');
+  assert(html.includes('Intelbras') && html.includes('PPA') && html.includes('Control iD'), 'Faixa de marcas homologadas (Intelbras, PPA, Control iD) ausente');
   assert(html.includes('id="admin-app-link"'), 'Botão de acesso ao subdomínio Admin ausente');
-  assert(html.includes('wa.me/5561999999999'), 'Links de CTA WhatsApp ausentes');
+  assert(html.includes('wa.me/5561985833734') && html.includes('(61) 98583-3734'), 'WhatsApp oficial (61) 98583-3734 ausente');
+  assert(html.includes('mssolucoes.oficialdf@gmail.com') && html.includes('@mssolucoes.oficialdf'), 'E-mail ou Instagram oficial ausente');
   assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos e link Óptima Tecnologia ausentes no rodapé da Landing Page');
 });
 
@@ -351,9 +356,29 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
   assert(css.includes('html:not(.dark)'), 'Estilos de Modo Claro ausentes em styles.css');
 });
 
+test('5. PWA & Deploy Hostinger', 'Design System Apple Liquid Glass (Etapas 1 e 2: Floating Pill Header, Dock Mobile, Login Halo, Timeline & Modais) ativo', () => {
+  const landingCss = readFile('landing/assets/css/styles.css');
+  const appCss = readFile('app/assets/css/styles.css');
+  const appHtml = readFile('app/index.html');
+  const uiJs = readFile('app/assets/js/modules/ui.js');
+  const dashJs = readFile('app/assets/js/modules/dashboard.js');
+
+  for (const [label, css] of [['landing/assets/css/styles.css', landingCss], ['app/assets/css/styles.css', appCss]]) {
+    assert(css.includes('#040A12'), `Fundo principal #040A12 ausente em ${label}`);
+    assert(css.includes('blur(24px) saturate(160%)'), `Backdrop Liquid Glass blur(24px) saturate(160%) ausente em ${label}`);
+    assert(css.includes('rgba(255, 255, 255, 0.72)'), `Vidro fosco branco leitoso do Modo Claro ausente em ${label}`);
+    assert(css.includes('.btn-glass-primary') && css.includes('.btn-glass-secondary'), `Classes de botões Liquid Glass ausentes em ${label}`);
+    assert(css.includes('prefers-reduced-motion') && css.includes('prefers-reduced-transparency'), `Media queries de acessibilidade Apple ausentes em ${label}`);
+  }
+
+  assert(appHtml.includes('glass-segmented-pill') && appHtml.includes('lg:rounded-full'), 'Cabeçalho flutuante em pílula ausente em app/index.html');
+  assert(appHtml.includes('backdrop-blur-2xl') && appHtml.includes('Sua tranquilidade é a nossa missão.'), 'Login Liquid Glass / Floating Dock ausente em app/index.html');
+  assert(uiJs.includes('timeline-stem') && dashJs.includes('ra-bar-fill'), 'Timeline da Agenda ou barras Logística DF ausentes em ui.js/dashboard.js');
+});
+
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.8.3'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.8.3');
+  assert(sw.includes('ms-solucoes-agenda-v1.11.0'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.11.0');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {

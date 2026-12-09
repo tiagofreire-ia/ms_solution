@@ -4,14 +4,47 @@ const APP_CONSTANTS = {
   APP_NAME: 'MS Soluções • Painel de Agendamentos',
   SEMVER: {
     MAJOR: 1,
-    MINOR: 8,
-    PATCH: 3
+    MINOR: 11,
+    PATCH: 0
   },
-  VERSION: '1.8.3',
-  BUILD: '20261209.01',
+  VERSION: '1.11.0',
+  BUILD: '20261209.04',
   RELEASE_DATE: '09 de Dezembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.11.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'Landing Page Apple Liquid Glass & Identidade Oficial MS Soluções (@mssolucoes.oficialdf)',
+      items: [
+        'Navbar flutuante em pílula Liquid Glass com logo circular, links limpos e botão pílula esmeralda para WhatsApp oficial (61) 98583-3734.',
+        'Hero minimalista de alto impacto (#040A12 + feixes ciano/azul-royal), headline "Sua segurança é o nosso compromisso", assinatura "Sua tranquilidade é a nossa missão." e card Central NOC 24/7 (< 3 min no DF).',
+        'Portfólio com 4 cards Liquid Glass (Portaria Remota, Câmeras CFTV 24h, Reconhecimento Facial & Acesso, Automatizadores de Portões & Fechaduras Digitais), faixa de marcas homologadas (Intelbras, PPA, Control iD) e contatos oficiais (@mssolucoes.oficialdf / mssolucoes.oficialdf@gmail.com).'
+      ]
+    },
+    {
+      version: 'v1.10.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'UI/UX Apple Liquid Glass Minimalista no WebApp Admin (Floating Pill Header, Dock Mobile, Timeline & Modais)',
+      items: [
+        'Cabeçalho flutuante em pílula Liquid Glass no desktop com logo circular, cápsula central de 5 abas e ações rápidas + Floating Bottom Dock em Liquid Glass (backdrop-blur-2xl) no mobile.',
+        'Tela de Login centralizada com vidro espesso, halo luminoso ciano/azul-royal, slogan oficial e botão pílula em degradê ciano-esmeralda.',
+        'KPIs minimalistas com barra de tendência fina, Timeline arejada na Agenda com ações agrupadas, barras Logística DF em degradê ciano→azul-royal e acabamento Liquid Glass nos módulos Orçamentos, Gráficos, Previsão, Serviços e nos 6 modais.'
+      ]
+    },
+    {
+      version: 'v1.9.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'Design System Apple visionOS / iOS 26 Liquid Glass (Dark & Light Mode WCAG AA)',
+      items: [
+        'Novo fundo profundo #040A12 com aurora radial difusa em Ciano (#00B4D8 12%) e Azul Royal (#3A86FF 10%) na Landing Page e no WebApp PWA.',
+        'Superfícies Liquid Glass (.ms-card, .glass-header, .glass-nav) com blur(24px) saturate(160%), borda especular translúcida, brilho superior interno, cantos de 24px–28px e sombras suaves.',
+        'Novos botões e pílulas Liquid Glass (.btn-glass-primary esmeralda acetinado, .btn-glass-secondary vidro fosco ciano e .btn-glass-neutral), além de Modo Claro em vidro fosco branco leitoso (rgba(255,255,255,0.72)) com suporte a prefers-reduced-motion e prefers-reduced-transparency.'
+      ]
+    },
     {
       version: 'v1.8.3',
       type: 'PATCH',
@@ -167,7 +200,7 @@ const APP_CONSTANTS = {
 
   // Identificação do Dono / Administrador (credenciais protegidas via hash/token, nunca hardcoded)
   OWNER_NAME: 'Administrador MS',
-  COMPANY_WHATSAPP: '5561999999999',
+  COMPANY_WHATSAPP: '5561985833734',
 
   // Regiões Administrativas (RAs) de Brasília e DF
   DF_REGIONS: [

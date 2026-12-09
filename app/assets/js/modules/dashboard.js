@@ -30,6 +30,17 @@ const DashboardModule = (function() {
     if (elPendingCount) elPendingCount.innerText = String(pendingDay.length);
     if (elMonthCompleted) elMonthCompleted.innerText = String(completedMonth.length);
     if (elMonthRevenue) elMonthRevenue.innerText = formatCurrency(monthRevenue);
+
+    // Atualiza as barras de tendência minimalistas dos KPIs
+    const monthTotal = all.filter(a => String(a.dateKey || '').startsWith(currentMonthPrefix) && a.status !== 'cancelled').length;
+    const setBar = (id, pct) => {
+      const el = document.getElementById(id);
+      if (el) el.style.width = `${Math.min(100, Math.max(12, Math.round(pct)))}%`;
+    };
+    setBar('kpi-bar-day', dayApts.length > 0 ? Math.min(100, dayApts.length * 20) : 14);
+    setBar('kpi-bar-pending', dayApts.length > 0 ? (pendingDay.length / dayApts.length) * 100 : 12);
+    setBar('kpi-bar-completed', monthTotal > 0 ? (completedMonth.length / monthTotal) * 100 : 18);
+    setBar('kpi-bar-revenue', monthRevenue > 0 ? Math.min(100, (monthRevenue / 15000) * 100) : 16);
   }
 
   function renderWeekStrip(state) {
@@ -70,10 +81,10 @@ const DashboardModule = (function() {
 
     strip.innerHTML = days.map(item => {
       const activeClasses = item.isSelected
-        ? 'bg-gradient-to-b from-cyan-500/25 to-emerald-500/15 border-cyan-400 text-white shadow-lg shadow-cyan-950/60'
-        : 'bg-slate-900/75 border-slate-800 text-slate-300 hover:border-slate-700';
+        ? 'glass-pill text-white shadow-lg'
+        : 'glass-inset-panel text-slate-300 hover:border-cyan-400/35';
 
-      let dotColor = 'bg-slate-700';
+      let dotColor = 'bg-slate-600';
       if (item.totalCount > 0) {
         dotColor = item.allDone ? 'bg-emerald-400' : 'bg-cyan-400';
       }
@@ -81,15 +92,15 @@ const DashboardModule = (function() {
       return `
         <button type="button"
                 onclick="window.selectAgendaDate('${item.key}')"
-                class="rounded-xl sm:rounded-2xl py-2 px-1 sm:p-3 border text-center transition flex flex-col items-center justify-between gap-1 min-w-0 ${activeClasses}">
+                class="rounded-2xl py-2.5 px-1 sm:p-3 text-center transition flex flex-col items-center justify-between gap-1 min-w-0 ${activeClasses}">
           <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-tight sm:tracking-wider truncate w-full ${item.isToday ? 'text-emerald-400' : 'text-slate-400'}">
             ${item.weekday}
           </span>
-          <span class="text-sm sm:text-lg font-black leading-none">${item.dayNumber}</span>
+          <span class="text-sm sm:text-lg font-extrabold tabular-nums leading-none">${item.dayNumber}</span>
           <span class="hidden sm:block text-[10px] text-slate-400">${item.monthLabel}</span>
           <div class="flex items-center gap-1 mt-0.5">
             <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
-            <span class="text-[9px] sm:text-[10px] font-bold text-slate-300">${item.totalCount}</span>
+            <span class="text-[9px] sm:text-[10px] font-bold text-slate-300 tabular-nums">${item.totalCount}</span>
           </div>
         </button>
       `;
@@ -118,18 +129,18 @@ const DashboardModule = (function() {
     container.innerHTML = entries.map(([region, count]) => {
       const pct = Math.round((count / maxCount) * 100);
       return `
-        <div class="p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/90 text-xs space-y-1.5">
+        <div class="p-3 rounded-2xl glass-inset-panel text-xs space-y-2">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
               <span class="font-bold text-slate-200 truncate">${region}</span>
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[10px] font-extrabold shrink-0">
+            <span class="px-2.5 py-0.5 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold shrink-0 tabular-nums">
               ${count} ${count === 1 ? 'chamado' : 'chamados'}
             </span>
           </div>
-          <div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400" style="width: ${pct}%"></div>
+          <div class="w-full h-1.5 rounded-full kpi-progress-track overflow-hidden">
+            <div class="h-full rounded-full ra-bar-fill transition-all duration-500" style="width: ${pct}%"></div>
           </div>
         </div>
       `;
@@ -181,19 +192,19 @@ const DashboardModule = (function() {
 
     container.innerHTML = points.map(p => {
       const heightPct = p.count > 0 ? Math.max(22, Math.round((p.count / maxVal) * 100)) : 10;
-      const barBg = p.isSelected
-        ? 'bg-gradient-to-t from-cyan-500 to-emerald-400 shadow-lg shadow-cyan-500/25'
-        : (p.count > 0 ? 'bg-cyan-500/45 hover:bg-cyan-400/70' : 'bg-slate-800/80');
+      const barStyle = p.isSelected
+        ? 'background: linear-gradient(180deg, #00B4D8 0%, #3A86FF 100%); box-shadow: 0 8px 20px rgba(0, 180, 216, 0.35);'
+        : (p.count > 0 ? 'background: linear-gradient(180deg, rgba(0, 180, 216, 0.65) 0%, rgba(58, 134, 255, 0.45) 100%);' : 'background: rgba(148, 163, 184, 0.16);');
 
       return `
         <button type="button"
                 onclick="window.selectAgendaDate('${p.key}')"
                 class="flex-1 flex flex-col items-center justify-end h-full gap-1.5 group min-w-0">
-          <span class="text-[10px] font-extrabold ${p.count > 0 ? 'text-cyan-300' : 'text-slate-500'}">${p.count}</span>
-          <div class="w-full max-w-[30px] h-28 flex items-end justify-center bg-slate-900/60 rounded-xl p-1 border border-slate-800/80">
-            <div class="w-full rounded-lg transition-all duration-500 ${barBg}" style="height: ${heightPct}%"></div>
+          <span class="text-[10px] font-extrabold tabular-nums ${p.count > 0 ? 'text-cyan-300' : 'text-slate-500'}">${p.count}</span>
+          <div class="w-full max-w-[30px] h-28 flex items-end justify-center glass-inset-panel rounded-full p-1">
+            <div class="w-full rounded-full transition-all duration-500" style="height: ${heightPct}%; ${barStyle}"></div>
           </div>
-          <span class="text-[10px] font-bold truncate w-full text-center ${p.isSelected ? 'text-emerald-400' : 'text-slate-400'}">${p.label}</span>
+          <span class="text-[10px] font-bold truncate w-full text-center ${p.isSelected ? 'text-cyan-300' : 'text-slate-400'}">${p.label}</span>
         </button>
       `;
     }).join('');
@@ -211,7 +222,7 @@ const DashboardModule = (function() {
       counts[shortName] = (counts[shortName] || 0) + 1;
     });
 
-    const palette = ['#06b6d4', '#10b981', '#818cf8', '#f59e0b', '#ec4899'];
+    const palette = ['#00B4D8', '#3A86FF', '#10B981', '#F59E0B', '#818CF8'];
     const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 5);
     const total = Math.max(1, active.length);
 
@@ -283,7 +294,7 @@ const DashboardModule = (function() {
             <span class="font-bold text-slate-300">${g.label}</span>
             <strong class="${g.textColor} font-extrabold">${cnt} (${pct}%)</strong>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-900 border border-slate-800 overflow-hidden">
+          <div class="w-full h-2 rounded-full kpi-progress-track overflow-hidden">
             <div class="h-full rounded-full ${g.color} transition-all duration-500" style="width: ${Math.max(cnt > 0 ? 8 : 0, pct)}%"></div>
           </div>
         </div>

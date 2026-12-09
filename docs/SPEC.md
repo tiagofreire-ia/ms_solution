@@ -2,7 +2,7 @@
 > **Projeto**: MS Soluções em Segurança — Landing Page & WebApp Administrativo de Agendamentos  
 > **Padrão**: *GitHub Spec Kit (Specify)* combinado com *C4 Model* e *KISS (Keep It Simple, Stupid)*  
 > **Paradigma**: Zero-Build Static PWA, Offline-First, Pure Vanilla ES6+, Tailwind CSS & PHP 8 PDO MySQL  
-> **Versão Atual (SemVer)**: `v1.8.3` (`MAJOR: 1`, `MINOR: 8`, `PATCH: 3`)  
+> **Versão Atual (SemVer)**: `v1.11.0` (`MAJOR: 1`, `MINOR: 11`, `PATCH: 0`)  
 > **Documentação Modular Docs-as-Code (4 Diagramas Essenciais)**: [docs/arquitetura/README.md](file:///c:/Users/tiago.rodrigues/.gemini/antigravity-ide/scratch/ms_solution/docs/arquitetura/README.md)
 
 ---
@@ -42,11 +42,13 @@ flowchart LR
     Fix --> RunTests
 ```
 
-### Histórico de Versões (Changelog Oficial)
-- **`v1.3.0` (Atual — `MINOR`)**: Geração da suíte de **8 Diagramas Arquiteturais em Imagens Vetoriais Profissionais (`docs/diagrams/*.svg`)** com estilo próprio (*MS Soluções Blueprint*), legendas padronizadas embutidas e galeria HTML interativa (`docs/diagrams/galeria-arquitetura.html`), além de validação automatizada das imagens na suíte de testes.
-- **`v1.2.0` (`MINOR`)**: Inclusão do gerador de **Backup Executivo da Agenda em PDF**, **Comprovante Visual de Agendamento para o Cliente (Card PNG 1080×1280 + Nota/Ordem de Visita em PDF)**, estruturação completa do **GitHub Spec Kit (`specify`)**, governança SemVer e **Suíte de Testes Automatizados (`scripts/test-suite.mjs`)**.
-- **`v1.1.0` (`MINOR`)**: Implementação do **Modo Claro (Light Mode)** de alto contraste WCAG AA na Landing Page (`/landing`) e no WebApp Administrativo (`/app`) com persistência unificada (`ms_solucoes_theme`).
-- **`v1.0.0` (`MAJOR`)**: Lançamento inicial da Landing Page MS Soluções (fiel ao PDF oficial) e do WebApp Administrativo PWA no subdomínio `app.` com Login Único do Dono, catálogo de serviços e RAs do DF, alarmes sonoros, Web Push VAPID e backend `api.php` (MySQL PDO Hostinger).
+### Histórico de Versões (Changelog Oficial — Resumo)
+- **`v1.11.0` (Atual — `MINOR`)**: **Landing Page Apple Liquid Glass & Identidade Oficial MS Soluções** (`@mssolucoes.oficialdf`, WhatsApp `(61) 98583-3734`, e-mail `mssolucoes.oficialdf@gmail.com`, faixa de marcas homologadas Intelbras/PPA/Control iD e 4 cards de portfólio).
+- **`v1.10.0` (`MINOR`)**: **UI/UX Apple Liquid Glass Minimalista no WebApp Admin** (Floating Pill Header, Floating Bottom Dock mobile, Login com halo luminoso, KPIs minimalistas, Timeline na Agenda, Logística DF ciano→azul-royal e 6 modais refinados).
+- **`v1.9.0` (`MINOR`)**: **Design System Apple visionOS / iOS 26 Liquid Glass** (`#040A12` + aurora ciano/azul-royal, `blur(24px) saturate(160%)`, botões pílula e Modo Claro WCAG AA).
+- **`v1.8.3` (`PATCH`)**: **Blindagem de Segurança** (remoção de credenciais hardcoded, `app/config.example.php`, autenticação server-side `password_hash`/`HMAC-SHA256`).
+- **`v1.8.0` (`MINOR`)**: **Módulo de Orçamentos & Propostas Comerciais 360º** (`quotes.js` + `ms_quotes`).
+- **`v1.0.0` (`MAJOR`)**: Lançamento inicial da Landing Page MS Soluções e do WebApp Administrativo PWA no subdomínio `app.` com backend `api.php` (MySQL PDO Hostinger).
 
 ---
 
@@ -153,5 +155,5 @@ erDiagram
 - [x] **Dual-Theme (Dark & Light Mode)**: Alternância fluida Sol/Lua na Landing Page e no WebApp.
 - [x] **Backup em PDF & JSON**: Exportação completa da agenda em PDF executivo e JSON técnico.
 - [x] **Comprovante do Cliente (Card PNG + Nota OS PDF)**: Geração instantânea em cada card de agendamento para envio no WhatsApp.
-- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.2.0` ativo no código, interface e documentação.
+- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.11.0` ativo no código, interface e documentação.
 - [x] **Testes Automatizados Verificados**: Suíte `scripts/test-suite.mjs` com 100% de aprovação reportada ao usuário.

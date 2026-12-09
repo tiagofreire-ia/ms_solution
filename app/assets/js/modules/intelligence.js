@@ -170,17 +170,19 @@ const IntelligenceModule = (function() {
 
     container.innerHTML = `
       <!-- CARD 1: PREVISÃO DE RECEITA & CONVERSÃO COMERCIAL -->
-      <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-emerald-500/30 flex flex-col justify-between gap-3.5 min-w-0">
-        <div class="space-y-2 min-w-0">
+      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+            <span class="px-3 py-1 rounded-full glass-pill text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
               📈 Previsão Financeira (30d)
             </span>
-            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+            <div class="w-8 h-8 rounded-full bg-emerald-500/12 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
           </div>
 
-          <h4 class="text-sm font-extrabold text-white leading-snug">
-            Projeção de Fechamento: <span class="text-emerald-400">${formatCurrency(intel.projectedRevenue)}</span>
+          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug">
+            Projeção de Fechamento: <span class="text-emerald-400 tabular-nums">${formatCurrency(intel.projectedRevenue)}</span>
           </h4>
 
           <p class="text-[11px] text-slate-300 leading-relaxed break-words">
@@ -190,24 +192,26 @@ const IntelligenceModule = (function() {
 
         <button type="button"
                 ${card1ActionAttr}
-                class="w-full py-2.5 px-3.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-extrabold flex items-center justify-between gap-2 transition">
+                class="w-full py-2.5 px-4 rounded-full btn-glass-primary text-xs font-extrabold flex items-center justify-between gap-2">
           <span class="truncate">📲 ${card1BtnLabel}</span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
         </button>
       </div>
 
       <!-- CARD 2: INTELIGÊNCIA LOGÍSTICA & ROTA POR RA DO DF -->
-      <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-cyan-500/30 flex flex-col justify-between gap-3.5 min-w-0">
-        <div class="space-y-2 min-w-0">
+      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-500/40 text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
+            <span class="px-3 py-1 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
               🚐 Logística &amp; Rota DF
             </span>
-            <i data-lucide="route" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+            <div class="w-8 h-8 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
+              <i data-lucide="route" class="w-4 h-4"></i>
+            </div>
           </div>
 
-          <h4 class="text-sm font-extrabold text-white leading-snug">
-            Janela Ideal às <span class="text-cyan-400">${intel.bestFreeSlot}</span> em <span class="text-cyan-400">${intel.topDayRegion}</span>
+          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug">
+            Janela Ideal às <span class="text-cyan-400 tabular-nums">${intel.bestFreeSlot}</span> em <span class="text-cyan-400">${intel.topDayRegion}</span>
           </h4>
 
           <p class="text-[11px] text-slate-300 leading-relaxed break-words">
@@ -217,23 +221,25 @@ const IntelligenceModule = (function() {
 
         <button type="button"
                 onclick="window.scheduleSmartSlot('${intel.bestFreeSlot}', '${intel.topDayRegion}')"
-                class="w-full py-2.5 px-3.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/35 text-cyan-300 text-xs font-extrabold flex items-center justify-between gap-2 transition">
+                class="w-full py-2.5 px-4 rounded-full btn-glass-secondary text-xs font-extrabold flex items-center justify-between gap-2">
           <span class="truncate">📅 Encaixar às ${intel.bestFreeSlot} (${intel.topDayRegion})</span>
           <i data-lucide="calendar-plus" class="w-3.5 h-3.5 shrink-0"></i>
         </button>
       </div>
 
       <!-- CARD 3: PREVISÃO DE MANUTENÇÃO PREVENTIVA & RECORRÊNCIA -->
-      <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-indigo-500/30 flex flex-col justify-between gap-3.5 min-w-0">
-        <div class="space-y-2 min-w-0">
+      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-900 border border-indigo-400/40 text-indigo-300 text-[10px] font-extrabold uppercase tracking-wider">
+            <span class="px-3 py-1 rounded-full glass-inset-panel text-indigo-300 text-[10px] font-extrabold uppercase tracking-wider">
               🔄 Retenção &amp; Preventiva
             </span>
-            <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+            <div class="w-8 h-8 rounded-full bg-indigo-500/12 border border-white/10 flex items-center justify-center text-indigo-400 shrink-0">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </div>
           </div>
 
-          <h4 class="text-sm font-extrabold text-white leading-snug truncate">
+          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug truncate">
             Ciclo Preventivo: ${prevName}
           </h4>
 
@@ -244,23 +250,25 @@ const IntelligenceModule = (function() {
 
         <button type="button"
                 onclick="window.scheduleSmartPreventive('${prevId}')"
-                class="w-full py-2.5 px-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-indigo-500/40 text-indigo-300 text-xs font-extrabold flex items-center justify-between gap-2 transition">
+                class="w-full py-2.5 px-4 rounded-full btn-glass-neutral text-indigo-300 text-xs font-extrabold flex items-center justify-between gap-2">
           <span class="truncate">🔧 Agendar Revisão Preventiva (+R$ 480)</span>
           <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i>
         </button>
       </div>
 
       <!-- CARD 4: COMO AGIR AGORA (PRIORIDADE TÁTICA & SLA NOC 24/7) -->
-      <div class="ms-card rounded-2xl sm:rounded-3xl p-4 sm:p-5 border border-amber-500/35 flex flex-col justify-between gap-3.5 min-w-0">
-        <div class="space-y-2 min-w-0">
+      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
+        <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-950/80 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+            <span class="px-3 py-1 rounded-full glass-inset-panel text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
               ⚡ Próxima Ação Crítica
             </span>
-            <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0"></i>
+            <div class="w-8 h-8 rounded-full bg-amber-500/12 border border-white/10 flex items-center justify-center text-amber-400 shrink-0">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </div>
           </div>
 
-          <h4 class="text-sm font-extrabold text-white leading-snug truncate">
+          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug truncate">
             ${urgentTitle}
           </h4>
 
@@ -273,7 +281,7 @@ const IntelligenceModule = (function() {
 
         <button type="button"
                 ${urgentActionAttr}
-                class="w-full py-2.5 px-3.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-300 text-xs font-extrabold flex items-center justify-between gap-2 transition">
+                class="w-full py-2.5 px-4 rounded-full btn-glass-secondary text-xs font-extrabold flex items-center justify-between gap-2">
           <span class="truncate">🚐 Avisar "Equipe A Caminho" (1-Toque)</span>
           <i data-lucide="navigation" class="w-3.5 h-3.5 shrink-0"></i>
         </button>

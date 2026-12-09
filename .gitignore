@@ -12,6 +12,11 @@ app/config.php
 .env.*
 *-deploy.zip
 
+# Materiais locais de referência e mapeamento de telas
+img-ms/
+mapa-telas*
+mapa_telas*
+
 # Arquivos temporários do Sistema Operacional
 .DS_Store
 Thumbs.db

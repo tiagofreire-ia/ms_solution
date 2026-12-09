@@ -26,27 +26,27 @@ const ServicesModule = (function() {
         : 'Vistoria / Sob Orçamento';
 
       return `
-        <div class="ms-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border border-slate-800 hover:border-cyan-500/40 transition min-w-0">
+        <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shrink-0">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
                 <i data-lucide="${srv.icon || 'shield-check'}" class="w-4 h-4"></i>
               </div>
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 border border-cyan-500/25 text-[10px] font-bold text-cyan-300 truncate max-w-full">
+              <span class="px-3 py-0.5 rounded-full glass-pill text-[10px] font-bold text-cyan-300 truncate max-w-full">
                 ${srv.badge || srv.category || 'Serviço MS'}
               </span>
             </div>
-            <h4 class="text-xs sm:text-sm font-extrabold text-white mb-1 break-words">${srv.name}</h4>
+            <h4 class="text-sm font-extrabold text-white mb-1.5 break-words">${srv.name}</h4>
             <p class="text-[11px] text-slate-400 leading-relaxed break-words">${srv.description || ''}</p>
           </div>
-          <div class="pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="pt-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
             <div class="min-w-0">
               <span class="block text-[10px] text-slate-400">Duração • Base</span>
-              <strong class="text-xs font-extrabold text-emerald-400 block truncate">${srv.durationMin || 60} min • ${priceText}</strong>
+              <strong class="text-xs font-extrabold text-emerald-400 block truncate tabular-nums">${srv.durationMin || 60} min • ${priceText}</strong>
             </div>
             <button type="button"
                     onclick="window.quickScheduleService('${srv.id}')"
-                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/30 text-cyan-300 text-xs font-bold transition">
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full btn-glass-secondary text-xs font-bold">
               <i data-lucide="calendar-plus" class="w-3.5 h-3.5 shrink-0"></i>
               <span>Agendar</span>
             </button>
