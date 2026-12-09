@@ -84,7 +84,11 @@ h1, h2, h3 {
 #quote-summary-subtotal,
 #quote-summary-discount,
 #quote-summary-total,
-#quote-summary-monthly {
+#quote-summary-monthly,
+#fin-kpi-received,
+#fin-kpi-pending,
+#fin-kpi-expense,
+#fin-kpi-profit {
   font-variant-numeric: tabular-nums;
 }
 
@@ -686,7 +690,8 @@ html:not(.dark) .btn-card-subtle-glass {
   background: linear-gradient(155deg, #071322 0%, #091a2e 52%, #06101c 100%);
 }
 
-.route-map-labels {
+.route-map-labels,
+.finance-chart-axis-text {
   fill: rgba(226, 232, 240, 0.85);
 }
 
@@ -694,7 +699,8 @@ html:not(.dark) .route-map-surface {
   background: linear-gradient(155deg, #d9ecfa 0%, #e7f3fc 52%, #d4e8f8 100%);
 }
 
-html:not(.dark) .route-map-labels {
+html:not(.dark) .route-map-labels,
+html:not(.dark) .finance-chart-axis-text {
   fill: rgba(15, 23, 42, 0.80);
 }
 
@@ -773,7 +779,8 @@ html:not(.dark) #settings-modal .ms-card,
 html:not(.dark) #alarm-alert-modal .ms-card,
 html:not(.dark) #client-voucher-modal .ms-card,
 html:not(.dark) #quote-modal .ms-card,
-html:not(.dark) #quote-preview-modal .ms-card {
+html:not(.dark) #quote-preview-modal .ms-card,
+html:not(.dark) #transaction-modal .ms-card {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 251, 255, 0.95) 100%) !important;
   border: 1px solid rgba(15, 23, 42, 0.08) !important;
   box-shadow:
@@ -1092,7 +1099,8 @@ html:not(.dark) #login-screen {
 #alarm-alert-modal,
 #client-voucher-modal,
 #quote-modal,
-#quote-preview-modal {
+#quote-preview-modal,
+#transaction-modal {
   background-color: rgba(4, 10, 18, 0.68);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -1103,7 +1111,8 @@ html:not(.dark) #settings-modal,
 html:not(.dark) #alarm-alert-modal,
 html:not(.dark) #client-voucher-modal,
 html:not(.dark) #quote-modal,
-html:not(.dark) #quote-preview-modal {
+html:not(.dark) #quote-preview-modal,
+html:not(.dark) #transaction-modal {
   background-color: rgba(15, 23, 42, 0.22) !important;
 }
 

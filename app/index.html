@@ -176,7 +176,7 @@
                rel="noopener noreferrer"
                class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
           </p>
-          <p class="text-[10px] text-slate-500">v1.15.0</p>
+          <p class="text-[10px] text-slate-500">v1.16.0</p>
         </div>
       </div>
     </div>
@@ -228,6 +228,15 @@
                 class="app-nav-tab sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-[13px] font-bold text-slate-300 transition">
           <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
           <span class="sidebar-label truncate">Orçamentos</span>
+        </button>
+
+        <button type="button"
+                data-app-tab="finance"
+                title="Faturamento"
+                onclick="window.switchAppTab('finance')"
+                class="app-nav-tab sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-[13px] font-bold text-slate-300 transition">
+          <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+          <span class="sidebar-label truncate">Faturamento</span>
         </button>
 
         <button type="button"
@@ -385,6 +394,14 @@
                     class="app-nav-tab flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-white/10 text-xs font-extrabold transition">
               <i data-lucide="file-spreadsheet" class="w-4 h-4 shrink-0"></i>
               <span>Orçamentos</span>
+            </button>
+
+            <button type="button"
+                    data-app-tab="finance"
+                    onclick="window.switchAppTab('finance')"
+                    class="app-nav-tab flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-white/10 text-xs font-extrabold transition">
+              <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+              <span>Faturamento</span>
             </button>
 
             <button type="button"
@@ -874,6 +891,187 @@
       <div id="quotes-list-container" class="space-y-3.5"></div>
     </section>
 
+    <!-- ===================================================================== -->
+    <!-- MÓDULO: FATURAMENTO & FLUXO DE CAIXA 360º (#finance-module-section)   -->
+    <!-- ===================================================================== -->
+    <section id="finance-module-section" data-tab-panel="finance" class="hidden space-y-5">
+      <!-- Cabeçalho, Seletor de Período e Botões de Ação -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="space-y-2">
+          <button type="button"
+                  onclick="window.switchAppTab('agenda')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-glass-secondary text-xs font-extrabold">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>← Voltar para Agenda</span>
+          </button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-finance-period="month" onclick="window.setFinancePeriod('month')"
+                    class="px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-bold transition">
+              Este Mês
+            </button>
+            <button type="button" data-finance-period="prev_month" onclick="window.setFinancePeriod('prev_month')"
+                    class="px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-bold transition">
+              Mês Anterior
+            </button>
+            <button type="button" data-finance-period="quarter" onclick="window.setFinancePeriod('quarter')"
+                    class="px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-bold transition">
+              90 Dias
+            </button>
+            <button type="button" data-finance-period="all" onclick="window.setFinancePeriod('all')"
+                    class="px-3.5 py-1.5 rounded-full border border-white/10 text-xs font-bold transition">
+              Tudo
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button"
+                  onclick="window.openNewTransactionModal('income')"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full btn-glass-primary font-extrabold text-xs">
+            <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
+            <span>Nova Receita</span>
+          </button>
+
+          <button type="button"
+                  onclick="window.openNewTransactionModal('expense')"
+                  class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full btn-glass-danger text-rose-300 font-extrabold text-xs">
+            <i data-lucide="minus-circle" class="w-4 h-4 shrink-0"></i>
+            <span>Despesa</span>
+          </button>
+
+          <button type="button"
+                  onclick="window.exportFinancialReportPdf()"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full btn-glass-neutral text-slate-200 font-bold text-xs">
+            <i data-lucide="file-down" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+            <span>Fechamento PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPIs Financeiros com Sparklines SVG Animados -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+        <div class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="text-xs font-semibold text-slate-400 truncate">Faturamento Recebido</span>
+            <i data-lucide="arrow-down-left" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          </div>
+          <strong id="fin-kpi-received" class="text-lg sm:text-2xl font-extrabold text-emerald-400 tracking-tight block truncate leading-tight">R$ 0,00</strong>
+          <div id="fin-spark-received" class="w-full h-9"></div>
+        </div>
+
+        <div class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="text-xs font-semibold text-slate-400 truncate">A Receber</span>
+            <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
+          </div>
+          <div class="min-w-0">
+            <strong id="fin-kpi-pending" class="text-lg sm:text-2xl font-extrabold text-amber-400 tracking-tight block truncate leading-tight">R$ 0,00</strong>
+            <span id="fin-kpi-pending-sub" class="text-[10px] text-slate-400 font-medium block truncate mt-0.5">Em aberto</span>
+          </div>
+          <div id="fin-spark-pending" class="w-full h-9"></div>
+        </div>
+
+        <div class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="text-xs font-semibold text-slate-400 truncate">Despesas &amp; Custos</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4 text-rose-400 shrink-0"></i>
+          </div>
+          <strong id="fin-kpi-expense" class="text-lg sm:text-2xl font-extrabold text-rose-400 tracking-tight block truncate leading-tight">R$ 0,00</strong>
+          <div id="fin-spark-expense" class="w-full h-9"></div>
+        </div>
+
+        <div class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2 min-w-0">
+          <div class="flex items-center justify-between gap-2 min-w-0">
+            <span class="text-xs font-semibold text-slate-400 truncate">Lucro Líquido</span>
+            <i data-lucide="wallet" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+          </div>
+          <div class="min-w-0">
+            <strong id="fin-kpi-profit" class="text-lg sm:text-2xl font-extrabold text-white tracking-tight block truncate leading-tight">R$ 0,00</strong>
+            <span id="fin-kpi-margin" class="text-[10px] text-cyan-400 font-semibold block truncate mt-0.5">Margem líquida: 0%</span>
+          </div>
+          <div id="fin-spark-profit" class="w-full h-9"></div>
+        </div>
+      </div>
+
+      <!-- 2 Gráficos Exclusivos do Faturamento (Curvas Duplas + Gauge Semicircular & Barra Segmentada) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
+        <div class="lg:col-span-7 ms-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-white">Fluxo de Caixa em Curvas (6 Meses)</h3>
+            <div class="flex items-center gap-3 text-[11px] font-semibold">
+              <span class="inline-flex items-center gap-1.5 text-emerald-400">
+                <span class="w-2.5 h-1 rounded-full bg-emerald-400"></span>
+                <span>Receitas</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-rose-400">
+                <span class="w-2.5 h-1 rounded-full bg-rose-400"></span>
+                <span>Despesas</span>
+              </span>
+            </div>
+          </div>
+          <div id="finance-cashflow-chart" class="w-full"></div>
+        </div>
+
+        <div class="lg:col-span-5 ms-card p-5 sm:p-6 flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-white">Margem &amp; Formas de Pagamento</h3>
+            <i data-lucide="gauge" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+          </div>
+          <div id="finance-margin-payment-chart" class="w-full"></div>
+        </div>
+      </div>
+
+      <!-- Filtros e Busca do Extrato de Lançamentos -->
+      <div class="ms-card rounded-3xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="search-finance-input"
+                   type="text"
+                   oninput="window.handleSearchFinance(this.value)"
+                   placeholder="Buscar lançamento, cliente, categoria, forma de pagamento ou RA..."
+                   class="ms-input w-full rounded-xl pl-10 pr-4 py-2.5 text-xs font-medium">
+          </div>
+          <span id="finance-count-badge" class="text-[11px] font-bold text-cyan-400 self-end sm:self-center shrink-0">0 lançamentos</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+          <button type="button" data-finance-filter="type:all" onclick="window.setFinanceTypeFilter('all')"
+                  class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+            Todos
+          </button>
+          <button type="button" data-finance-filter="type:income" onclick="window.setFinanceTypeFilter('income')"
+                  class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+            Receitas
+          </button>
+          <button type="button" data-finance-filter="type:expense" onclick="window.setFinanceTypeFilter('expense')"
+                  class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+            Despesas
+          </button>
+          <span class="mx-1 text-white/15">|</span>
+          <button type="button" data-finance-filter="status:all" onclick="window.setFinanceStatusFilter('all')"
+                  class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+            Todos Status
+          </button>
+          <button type="button" data-finance-filter="status:paid" onclick="window.setFinanceStatusFilter('paid')"
+                  class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+            Pagos
+          </button>
+          <button type="button" data-finance-filter="status:pending" onclick="window.setFinanceStatusFilter('pending')"
+                  class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+            A Receber
+          </button>
+          <button type="button" data-finance-filter="status:overdue" onclick="window.setFinanceStatusFilter('overdue')"
+                  class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+            Atrasados
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista do Extrato Financeiro -->
+      <div id="finance-transactions-list" class="space-y-3"></div>
+    </section>
+
       </main>
 
       <!-- FOOTER PADRÃO -->
@@ -887,7 +1085,7 @@
              class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
         </p>
         <p class="text-[10px] text-slate-500">
-          <span id="app-version-label">v1.15.0</span>
+          <span id="app-version-label">v1.16.0</span>
         </p>
       </footer>
     </div>
@@ -924,6 +1122,14 @@
       </button>
 
       <button type="button"
+              data-app-tab="finance"
+              onclick="window.switchAppTab('finance')"
+              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
+        <i data-lucide="wallet" class="w-[18px] h-[18px] mb-0.5"></i>
+        <span>Caixa</span>
+      </button>
+
+      <button type="button"
               data-app-tab="dashboard"
               onclick="window.switchAppTab('dashboard')"
               class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
@@ -937,14 +1143,6 @@
               class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
         <i data-lucide="brain-circuit" class="w-[18px] h-[18px] mb-0.5"></i>
         <span>Previsão</span>
-      </button>
-
-      <button type="button"
-              data-app-tab="catalog"
-              onclick="window.switchAppTab('catalog')"
-              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
-        <i data-lucide="wrench" class="w-[18px] h-[18px] mb-0.5"></i>
-        <span>Serviços</span>
       </button>
     </div>
   </nav>
@@ -1522,6 +1720,131 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL: CRIAR / EDITAR LANÇAMENTO FINANCEIRO (#transaction-modal)      -->
+  <!-- ===================================================================== -->
+  <div id="transaction-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 backdrop-blur-xl overflow-y-auto">
+    <div class="ms-card ms-card-lg w-full max-w-xl max-h-[92dvh] flex flex-col my-auto overflow-hidden">
+      <div class="shrink-0 glass-modal-bar flex items-center justify-between gap-2 px-5 sm:px-7 pt-4 sm:pt-5 pb-3.5 border-b">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button"
+                  onclick="window.closeTransactionModal()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-glass-secondary text-xs font-extrabold shrink-0">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Voltar</span>
+          </button>
+          <h3 id="transaction-modal-title" class="text-sm sm:text-base font-extrabold text-white truncate">Nova Receita / Faturamento</h3>
+        </div>
+        <button type="button" onclick="window.closeTransactionModal()" class="w-9 h-9 rounded-full btn-glass-neutral text-slate-300 hover:text-white flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="transaction-form" onsubmit="window.saveTransactionForm(event)" class="flex-1 flex flex-col min-h-0">
+        <div class="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-7 py-5 space-y-4">
+          <input type="hidden" id="tx-id">
+          <input type="hidden" id="tx-kind" value="income">
+          <input type="hidden" id="tx-appointment-id">
+          <input type="hidden" id="tx-quote-id">
+
+          <!-- Seletor Visual Receita / Despesa -->
+          <div class="grid grid-cols-2 gap-2.5">
+            <button id="tx-kind-btn-income" type="button" onclick="window.setTransactionModalKind('income')"
+                    class="py-2.5 px-4 rounded-xl btn-card-whatsapp font-extrabold text-xs flex items-center justify-center gap-2">
+              <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
+              <span>Receita (Entrada)</span>
+            </button>
+            <button id="tx-kind-btn-expense" type="button" onclick="window.setTransactionModalKind('expense')"
+                    class="py-2.5 px-4 rounded-xl btn-card-subtle-glass font-extrabold text-xs flex items-center justify-center gap-2">
+              <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+              <span>Despesa (Saída)</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="tx-category" class="block text-[11px] font-bold text-slate-400 mb-1">Categoria</label>
+              <select id="tx-category" class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold"></select>
+            </div>
+            <div>
+              <label for="tx-amount" class="block text-[11px] font-bold text-slate-400 mb-1">Valor (R$)</label>
+              <input id="tx-amount" type="number" step="0.01" min="0.01" required inputmode="decimal" placeholder="0,00"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-bold">
+            </div>
+          </div>
+
+          <div>
+            <label for="tx-title" class="block text-[11px] font-bold text-slate-400 mb-1">Descrição do Lançamento</label>
+            <input id="tx-title" type="text" required placeholder="Ex: Instalação Kit 8 Câmeras Intelbras"
+                   class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="tx-client" class="block text-[11px] font-bold text-slate-400 mb-1">Cliente / Fornecedor</label>
+              <input id="tx-client" type="text" placeholder="Ex: Condomínio Alvorada"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="tx-phone" class="block text-[11px] font-bold text-slate-400 mb-1">WhatsApp (opcional p/ cobrança)</label>
+              <input id="tx-phone" type="tel" placeholder="(61) 99999-0000"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="tx-payment-method" class="block text-[11px] font-bold text-slate-400 mb-1">Pagamento</label>
+              <select id="tx-payment-method" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="pix">Pix</option>
+                <option value="transfer">Transferência</option>
+                <option value="card">Cartão</option>
+                <option value="boleto">Boleto</option>
+                <option value="cash">Dinheiro</option>
+              </select>
+            </div>
+            <div>
+              <label for="tx-status" class="block text-[11px] font-bold text-slate-400 mb-1">Situação</label>
+              <select id="tx-status" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="paid">Pago / Recebido</option>
+                <option value="pending">A Receber / Pendente</option>
+              </select>
+            </div>
+            <div>
+              <label for="tx-due-date" class="block text-[11px] font-bold text-slate-400 mb-1">Data / Vencimento</label>
+              <input id="tx-due-date" type="date" required class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="tx-region" class="block text-[11px] font-bold text-slate-400 mb-1">Região (RA / DF)</label>
+              <input id="tx-region" type="text" placeholder="Ex: Asa Sul"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="tx-notes" class="block text-[11px] font-bold text-slate-400 mb-1">Observações</label>
+              <input id="tx-notes" type="text" placeholder="Parcela, NF ou detalhe"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+          </div>
+        </div>
+
+        <div class="shrink-0 glass-modal-bar px-5 sm:px-7 py-3.5 border-t flex items-center justify-end gap-2.5">
+          <button type="button" onclick="window.closeTransactionModal()"
+                  class="px-4 py-2.5 rounded-full btn-glass-neutral text-xs font-bold text-slate-300">
+            Cancelar
+          </button>
+          <button type="submit"
+                  class="px-6 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Salvar Lançamento</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST GLOBAL (#app-toast) -->
   <div id="app-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm text-white px-4 py-3 rounded-2xl flex items-center gap-2.5 text-xs font-bold">
     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -1540,6 +1863,7 @@
   <script src="./assets/js/modules/dashboard.js"></script>
   <script src="./assets/js/modules/intelligence.js"></script>
   <script src="./assets/js/modules/quotes.js"></script>
+  <script src="./assets/js/modules/finance.js"></script>
   <script src="./assets/js/modules/alarms.js"></script>
   <script src="./assets/js/modules/push.js"></script>
   <script src="./assets/js/modules/reports.js"></script>

@@ -579,4 +579,84 @@
   window.downloadQuotePdfById = function(quoteId) {
     QuotesModule.downloadQuotePdf(state, quoteId);
   };
+
+  // Handlers Globais do Módulo de Faturamento & Fluxo de Caixa
+  window.openNewTransactionModal = function(kind, prefill) {
+    if (window.FinanceModule) FinanceModule.openCreateModal(kind, prefill);
+  };
+
+  window.closeTransactionModal = function() {
+    if (window.FinanceModule) FinanceModule.closeModal();
+  };
+
+  window.setTransactionModalKind = function(kind) {
+    if (window.FinanceModule) FinanceModule.setModalKind(kind);
+  };
+
+  window.saveTransactionForm = function(e) {
+    if (window.FinanceModule) {
+      FinanceModule.saveTransactionFromForm(e, state, () => {
+        UIModule.renderAll(state);
+      });
+    }
+  };
+
+  window.editTransaction = function(txId) {
+    if (window.FinanceModule) FinanceModule.openEditModal(state, txId);
+  };
+
+  window.deleteTransaction = function(txId) {
+    if (window.FinanceModule) {
+      FinanceModule.deleteTransaction(state, txId, () => {
+        UIModule.renderAll(state);
+      });
+    }
+  };
+
+  window.markTransactionPaid = function(txId) {
+    if (window.FinanceModule) {
+      FinanceModule.markAsPaid(state, txId, () => {
+        UIModule.renderAll(state);
+      });
+    }
+  };
+
+  window.sendTransactionWhatsApp = function(txId) {
+    if (window.FinanceModule) FinanceModule.sendChargeWhatsApp(state, txId);
+  };
+
+  window.exportTransactionReceiptPdf = function(txId) {
+    if (window.FinanceModule) FinanceModule.exportReceiptPdf(state, txId);
+  };
+
+  window.exportFinancialReportPdf = function() {
+    if (window.FinanceModule) FinanceModule.exportFinancialReportPdf(state);
+  };
+
+  window.setFinancePeriod = function(period) {
+    state.financePeriod = period || 'month';
+    AudioService.playClickSound();
+    if (window.FinanceModule) FinanceModule.renderFinanceSection(state);
+    UIModule.refreshIcons();
+  };
+
+  window.setFinanceTypeFilter = function(kind) {
+    state.financeTypeFilter = kind || 'all';
+    AudioService.playClickSound();
+    if (window.FinanceModule) FinanceModule.renderFinanceSection(state);
+    UIModule.refreshIcons();
+  };
+
+  window.setFinanceStatusFilter = function(statusKey) {
+    state.financeStatusFilter = statusKey || 'all';
+    AudioService.playClickSound();
+    if (window.FinanceModule) FinanceModule.renderFinanceSection(state);
+    UIModule.refreshIcons();
+  };
+
+  window.handleSearchFinance = function(query) {
+    state.financeSearchQuery = query || '';
+    if (window.FinanceModule) FinanceModule.renderFinanceSection(state);
+    UIModule.refreshIcons();
+  };
 })();

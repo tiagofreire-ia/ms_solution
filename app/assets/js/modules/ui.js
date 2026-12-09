@@ -10,7 +10,7 @@ const UIModule = (function() {
   }
 
   function switchTab(tabKey) {
-    const validTabs = ['agenda', 'quotes', 'dashboard', 'intelligence', 'catalog'];
+    const validTabs = ['agenda', 'quotes', 'finance', 'dashboard', 'intelligence', 'catalog'];
     activeTab = validTabs.includes(tabKey) ? tabKey : 'agenda';
 
     try {
@@ -71,6 +71,7 @@ const UIModule = (function() {
     const tabTitles = {
       agenda: dateKey === (typeof StorageManager !== 'undefined' ? StorageManager.getTodayKey() : '') ? 'Agenda • Hoje' : `Agenda • ${formatDateHeading(dateKey)}`,
       quotes: 'Orçamentos & Propostas',
+      finance: 'Faturamento & Fluxo de Caixa',
       dashboard: 'Gráficos Operacionais',
       intelligence: 'Previsão & Inteligência',
       catalog: 'Catálogo de Serviços'
@@ -313,6 +314,9 @@ const UIModule = (function() {
     }
     if (window.QuotesModule) {
       QuotesModule.renderQuotesSection(state);
+    }
+    if (window.FinanceModule) {
+      FinanceModule.renderFinanceSection(state);
     }
     DashboardModule.renderWeekStrip(state);
     DashboardModule.renderRegionSummary(state);

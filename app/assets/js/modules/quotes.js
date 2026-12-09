@@ -825,6 +825,9 @@ const QuotesModule = (function() {
     quote.status = 'approved';
     quote.updatedAt = now;
     StorageManager.saveState(state);
+    if (window.FinanceModule && typeof FinanceModule.syncFromQuote === 'function') {
+      FinanceModule.syncFromQuote(state, quote);
+    }
 
     AudioService.playSuccessSound();
     if (typeof window.confetti === 'function') {

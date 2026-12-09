@@ -324,6 +324,159 @@ const StorageManager = (function() {
     ];
   }
 
+  function getDefaultSeedTransactions() {
+    const today = getTodayKey();
+    const daysAgo = (n) => getOffsetDateKey(-n);
+    const daysAhead = (n) => getOffsetDateKey(n);
+    const now = Date.now();
+    return [
+      {
+        id: 'tx_seed_1',
+        kind: 'income',
+        category: 'Portaria Remota',
+        title: 'Implantação Portaria Remota IP — Entrada 50%',
+        clientName: 'Condomínio Residencial Alvorada',
+        phone: '61999991111',
+        regionDf: 'Asa Sul',
+        appointmentId: 'apt_seed_1',
+        quoteId: 'quo_seed_1',
+        amount: 4750,
+        paymentMethod: 'pix',
+        status: 'paid',
+        dueDate: daysAgo(4),
+        paidDate: daysAgo(4),
+        notes: 'Primeira parcela confirmada via Pix bancário.',
+        updatedAt: now - 3600000
+      },
+      {
+        id: 'tx_seed_2',
+        kind: 'income',
+        category: 'Controle de Acesso Facial',
+        title: 'Instalação Terminal Facial Control iD — Doca',
+        clientName: 'Distribuidora Planalto Logística',
+        phone: '61999992222',
+        regionDf: 'Taguatinga',
+        appointmentId: 'apt_seed_2',
+        quoteId: 'quo_seed_2',
+        amount: 2400,
+        paymentMethod: 'transfer',
+        status: 'pending',
+        dueDate: daysAhead(3),
+        paidDate: '',
+        notes: 'Aguardando conclusão da instalação e homologação.',
+        updatedAt: now - 2400000
+      },
+      {
+        id: 'tx_seed_3',
+        kind: 'income',
+        category: 'Manutenção Preventiva',
+        title: 'Revisão Trimestral Nobreaks & CFTV',
+        clientName: 'Edifício Premiere Residence',
+        phone: '61999993333',
+        regionDf: 'Águas Claras',
+        appointmentId: 'apt_seed_3',
+        quoteId: '',
+        amount: 480,
+        paymentMethod: 'pix',
+        status: 'paid',
+        dueDate: today,
+        paidDate: today,
+        notes: 'Recebido na entrega da ordem de serviço.',
+        updatedAt: now - 1800000
+      },
+      {
+        id: 'tx_seed_4',
+        kind: 'income',
+        category: 'Mensalidade NOC 24h',
+        title: 'Mensalidade Monitoramento NOC 24/7 — Contrato Condominial',
+        clientName: 'Residencial Jardins do Lago',
+        phone: '61999994444',
+        regionDf: 'Lago Sul',
+        appointmentId: '',
+        quoteId: '',
+        amount: 1380,
+        paymentMethod: 'boleto',
+        status: 'pending',
+        dueDate: daysAgo(2),
+        paidDate: '',
+        notes: 'Boleto mensal de monitoramento NOC vencido há 2 dias.',
+        updatedAt: now - 1500000
+      },
+      {
+        id: 'tx_seed_5',
+        kind: 'income',
+        category: 'Instalação CFTV 24h',
+        title: 'Kit 8 Câmeras Intelbras Full HD + NVR',
+        clientName: 'Clínica Vida Brasília',
+        phone: '61999996666',
+        regionDf: 'Asa Norte',
+        appointmentId: '',
+        quoteId: '',
+        amount: 3450,
+        paymentMethod: 'card',
+        status: 'paid',
+        dueDate: daysAgo(35),
+        paidDate: daysAgo(35),
+        notes: 'Parcelado no cartão corporativo.',
+        updatedAt: now - 9000000
+      },
+      {
+        id: 'tx_seed_6',
+        kind: 'expense',
+        category: 'Compra de Equipamentos',
+        title: 'Lote Câmeras Intelbras + Leitores Control iD',
+        clientName: 'Distribuidor Oficial DF',
+        phone: '',
+        regionDf: 'Taguatinga',
+        appointmentId: '',
+        quoteId: '',
+        amount: 2150,
+        paymentMethod: 'pix',
+        status: 'paid',
+        dueDate: daysAgo(5),
+        paidDate: daysAgo(5),
+        notes: 'NF-e de reposição de estoque técnico.',
+        updatedAt: now - 3200000
+      },
+      {
+        id: 'tx_seed_7',
+        kind: 'expense',
+        category: 'Combustível & Rota DF',
+        title: 'Abastecimento Viaturas Táticas (Semana)',
+        clientName: 'Posto Eixo Monumental',
+        phone: '',
+        regionDf: 'Plano Piloto',
+        appointmentId: '',
+        quoteId: '',
+        amount: 420,
+        paymentMethod: 'card',
+        status: 'paid',
+        dueDate: daysAgo(2),
+        paidDate: daysAgo(2),
+        notes: 'Deslocamentos Asa Sul, Taguatinga, Águas Claras e Lago Sul.',
+        updatedAt: now - 2000000
+      },
+      {
+        id: 'tx_seed_8',
+        kind: 'expense',
+        category: 'Cabos, Conectores & Insumos',
+        title: 'Cabo UTP Cat6, Fontes 12V e Canaletas',
+        clientName: 'Elétrica Brasília Atacado',
+        phone: '',
+        regionDf: 'SIA / Guará',
+        appointmentId: '',
+        quoteId: '',
+        amount: 680,
+        paymentMethod: 'pix',
+        status: 'paid',
+        dueDate: daysAgo(38),
+        paidDate: daysAgo(38),
+        notes: 'Insumos de infraestrutura limpa.',
+        updatedAt: now - 8500000
+      }
+    ];
+  }
+
   function getInitialState() {
     return {
       isAuthenticated: localStorage.getItem(SESSION_KEY) === 'true',
@@ -333,8 +486,13 @@ const StorageManager = (function() {
       searchQuery: '',
       quoteStatusFilter: 'all',
       quoteSearchQuery: '',
+      financePeriod: 'month',
+      financeTypeFilter: 'all',
+      financeStatusFilter: 'all',
+      financeSearchQuery: '',
       appointments: getDefaultSeedAppointments(),
       quotes: getDefaultSeedQuotes(),
+      transactions: getDefaultSeedTransactions(),
       deletedIds: [],
       settings: {
         ownerName: APP_CONSTANTS.OWNER_NAME,
@@ -358,6 +516,9 @@ const StorageManager = (function() {
         }
         if (Array.isArray(parsed.quotes)) {
           state.quotes = parsed.quotes;
+        }
+        if (Array.isArray(parsed.transactions)) {
+          state.transactions = parsed.transactions;
         }
         if (Array.isArray(parsed.deletedIds)) {
           state.deletedIds = parsed.deletedIds;
@@ -394,6 +555,7 @@ const StorageManager = (function() {
       const payload = {
         appointments: state.appointments || [],
         quotes: state.quotes || [],
+        transactions: state.transactions || [],
         deletedIds: state.deletedIds || [],
         settings: sanitizeSettings(state.settings || {}),
         lastUpdated: state.lastUpdated
@@ -524,6 +686,41 @@ const StorageManager = (function() {
       changed = true;
     }
 
+    // Mescla Lançamentos Financeiros / Faturamento (transactions)
+    const txMap = new Map();
+    (localState.transactions || []).forEach(t => {
+      if (t && t.id && !deletedSet.has(t.id)) {
+        txMap.set(String(t.id), t);
+      }
+    });
+
+    (serverData.transactions || []).forEach(remoteTx => {
+      if (!remoteTx || !remoteTx.id) return;
+      serverHasItems = true;
+      const id = String(remoteTx.id);
+      if (deletedSet.has(id)) return;
+
+      const localTx = txMap.get(id);
+      const remoteTs = Number(remoteTx.updatedAt) || 0;
+      const localTs = localTx ? (Number(localTx.updatedAt) || 0) : -1;
+
+      if (!localTx || remoteTs > localTs) {
+        txMap.set(id, remoteTx);
+        changed = true;
+      }
+    });
+
+    const mergedTransactions = Array.from(txMap.values()).sort((a, b) => {
+      const cmpDue = String(b.dueDate || '').localeCompare(String(a.dueDate || ''));
+      if (cmpDue !== 0) return cmpDue;
+      return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+    });
+
+    if (JSON.stringify(mergedTransactions) !== JSON.stringify(localState.transactions || [])) {
+      localState.transactions = mergedTransactions;
+      changed = true;
+    }
+
     if (serverData.settings && typeof serverData.settings === 'object') {
       const cleanRemoteSettings = sanitizeSettings(serverData.settings);
       const remoteCfgStr = JSON.stringify(cleanRemoteSettings);
@@ -538,10 +735,11 @@ const StorageManager = (function() {
     }
 
     // Se o banco no servidor estava vazio mas temos dados locais iniciais, envia para o banco
-    if (!serverHasItems && (mergedAppointments.length > 0 || mergedQuotes.length > 0)) {
+    if (!serverHasItems && (mergedAppointments.length > 0 || mergedQuotes.length > 0 || mergedTransactions.length > 0)) {
       pushToServer({
         appointments: localState.appointments,
         quotes: localState.quotes,
+        transactions: localState.transactions,
         deletedIds: localState.deletedIds,
         settings: localState.settings,
         lastUpdated: Date.now()

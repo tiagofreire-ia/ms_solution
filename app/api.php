@@ -162,6 +162,35 @@ try {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     ");
 
+    // 5. Auto-criação da tabela Financeira / Faturamento (ms_transactions)
+    $pdo->exec("
+    CREATE TABLE IF NOT EXISTS ms_transactions (
+        id VARCHAR(64) NOT NULL PRIMARY KEY,
+        kind VARCHAR(20) NOT NULL DEFAULT 'income',
+        category VARCHAR(120) NOT NULL DEFAULT 'Serviço',
+        title VARCHAR(200) NOT NULL,
+        client_name VARCHAR(180) DEFAULT '',
+        phone VARCHAR(40) DEFAULT '',
+        region_df VARCHAR(120) DEFAULT '',
+        appointment_id VARCHAR(64) DEFAULT '',
+        quote_id VARCHAR(64) DEFAULT '',
+        amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+        payment_method VARCHAR(30) NOT NULL DEFAULT 'pix',
+        status VARCHAR(30) NOT NULL DEFAULT 'paid',
+        due_date VARCHAR(10) DEFAULT '',
+        paid_date VARCHAR(10) DEFAULT '',
+        notes TEXT,
+        payload_json LONGTEXT NOT NULL,
+        updated_at_ms BIGINT NOT NULL DEFAULT 0,
+        is_deleted TINYINT(1) NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_tx_kind_status (kind, status, is_deleted),
+        INDEX idx_tx_due (due_date),
+        INDEX idx_tx_updated (updated_at_ms)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
 } catch (Exception $e) {
     error_log('[MS Soluções API] Erro de conexão MySQL: ' . $e->getMessage());
     http_response_code(500);
@@ -575,6 +604,71 @@ function persistQuoteRow($pdo, $quote, $nowMs) {
     ]);
 }
 
+function persistTransactionRow($pdo, $tx, $nowMs) {
+    if (empty($tx['id'])) return;
+    $id = (string)$tx['id'];
+    $updatedAtMs = isset($tx['updatedAt']) ? (int)$tx['updatedAt'] : $nowMs;
+
+    $chk = $pdo->prepare("SELECT updated_at_ms FROM ms_transactions WHERE id = ? LIMIT 1");
+    $chk->execute([$id]);
+    $existing = $chk->fetch();
+
+    if ($existing && (int)$existing['updated_at_ms'] > $updatedAtMs) {
+        return;
+    }
+
+    $kind          = in_array(($tx['kind'] ?? 'income'), ['income', 'expense']) ? $tx['kind'] : 'income';
+    $category      = trim((string)($tx['category'] ?? 'Serviço'));
+    $title         = trim((string)($tx['title'] ?? 'Lançamento MS Soluções'));
+    $clientName    = trim((string)($tx['clientName'] ?? ''));
+    $phone         = trim((string)($tx['phone'] ?? ''));
+    $regionDf      = trim((string)($tx['regionDf'] ?? 'Brasília - DF'));
+    $appointmentId = trim((string)($tx['appointmentId'] ?? ''));
+    $quoteId       = trim((string)($tx['quoteId'] ?? ''));
+    $amount        = (float)($tx['amount'] ?? 0);
+    $paymentMethod = in_array(($tx['paymentMethod'] ?? 'pix'), ['pix', 'card', 'boleto', 'transfer', 'cash']) ? $tx['paymentMethod'] : 'pix';
+    $status        = in_array(($tx['status'] ?? 'paid'), ['paid', 'pending']) ? $tx['status'] : 'paid';
+    $dueDate       = trim((string)($tx['dueDate'] ?? date('Y-m-d')));
+    $paidDate      = trim((string)($tx['paidDate'] ?? ''));
+    $notes         = trim((string)($tx['notes'] ?? ''));
+    $isDeleted     = !empty($tx['isDeleted']) ? 1 : 0;
+
+    $tx['updatedAt'] = $updatedAtMs;
+    $payloadJson = json_encode($tx, JSON_UNESCAPED_UNICODE);
+
+    $stmt = $pdo->prepare("
+        INSERT INTO ms_transactions (
+            id, kind, category, title, client_name, phone, region_df,
+            appointment_id, quote_id, amount, payment_method, status,
+            due_date, paid_date, notes, payload_json, updated_at_ms, is_deleted
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+            kind           = VALUES(kind),
+            category       = VALUES(category),
+            title          = VALUES(title),
+            client_name    = VALUES(client_name),
+            phone          = VALUES(phone),
+            region_df      = VALUES(region_df),
+            appointment_id = VALUES(appointment_id),
+            quote_id       = VALUES(quote_id),
+            amount         = VALUES(amount),
+            payment_method = VALUES(payment_method),
+            status         = VALUES(status),
+            due_date       = VALUES(due_date),
+            paid_date      = VALUES(paid_date),
+            notes          = VALUES(notes),
+            payload_json   = VALUES(payload_json),
+            updated_at_ms  = VALUES(updated_at_ms),
+            is_deleted     = VALUES(is_deleted)
+    ");
+
+    $stmt->execute([
+        $id, $kind, $category, $title, $clientName, $phone, $regionDf,
+        $appointmentId, $quoteId, $amount, $paymentMethod, $status,
+        $dueDate, $paidDate, $notes, $payloadJson, $updatedAtMs, $isDeleted
+    ]);
+}
+
 function loadFullDatabaseState($pdo) {
     $stmt = $pdo->query("
         SELECT id, payload_json, updated_at_ms, is_deleted
@@ -624,6 +718,29 @@ function loadFullDatabaseState($pdo) {
         }
     }
 
+    // Carrega lançamentos financeiros / faturamento (ms_transactions)
+    $transactions = [];
+    $stmtTx = $pdo->query("
+        SELECT id, payload_json, updated_at_ms, is_deleted
+        FROM ms_transactions
+        ORDER BY due_date DESC, updated_at_ms DESC
+    ");
+    $tRows = $stmtTx->fetchAll();
+
+    foreach ($tRows as $tr) {
+        $tu = (int)$tr['updated_at_ms'];
+        if ($tu > $lastUpdated) $lastUpdated = $tu;
+
+        if ((int)$tr['is_deleted'] === 1) {
+            $deletedIds[] = $tr['id'];
+            continue;
+        }
+        $tDecoded = json_decode($tr['payload_json'], true);
+        if (is_array($tDecoded)) {
+            $transactions[] = $tDecoded;
+        }
+    }
+
     // Carrega configurações salvas pelo Dono (sempre sanitizadas — nunca expõe senhas/hashes)
     $settings = null;
     $stmtCfg = $pdo->prepare("SELECT setting_json, updated_at_ms FROM ms_app_settings WHERE setting_key = 'ADMIN_SETTINGS' LIMIT 1");
@@ -639,6 +756,7 @@ function loadFullDatabaseState($pdo) {
     return [
         'appointments' => $appointments,
         'quotes'       => $quotes,
+        'transactions' => $transactions,
         'deletedIds'   => $deletedIds,
         'settings'     => $settings,
         'lastUpdated'  => $lastUpdated
@@ -866,6 +984,7 @@ if ($action === 'load') {
             'serverTime'   => date('Y-m-d H:i:s'),
             'appointments' => $dbState['appointments'],
             'quotes'       => $dbState['quotes'],
+            'transactions' => $dbState['transactions'],
             'deletedIds'   => $dbState['deletedIds'],
             'settings'     => $dbState['settings'],
             'lastUpdated'  => $dbState['lastUpdated']
@@ -895,14 +1014,16 @@ if ($action === 'save_state') {
         $nowMs = (int)(microtime(true) * 1000);
         $pdo->beginTransaction();
 
-        // Processa exclusões enviadas pelo cliente (agendamentos e orçamentos)
+        // Processa exclusões enviadas pelo cliente (agendamentos, orçamentos e financeiro)
         if (!empty($payload['deletedIds']) && is_array($payload['deletedIds'])) {
             $delStmt = $pdo->prepare("UPDATE ms_appointments SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
             $delQuoteStmt = $pdo->prepare("UPDATE ms_quotes SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
+            $delTxStmt = $pdo->prepare("UPDATE ms_transactions SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
             foreach ($payload['deletedIds'] as $delId) {
                 if (!empty($delId)) {
                     $delStmt->execute([$nowMs, (string)$delId]);
                     $delQuoteStmt->execute([$nowMs, (string)$delId]);
+                    $delTxStmt->execute([$nowMs, (string)$delId]);
                 }
             }
         }
@@ -921,6 +1042,15 @@ if ($action === 'save_state') {
             foreach ($payload['quotes'] as $quote) {
                 if (is_array($quote) && !empty($quote['id'])) {
                     persistQuoteRow($pdo, $quote, $nowMs);
+                }
+            }
+        }
+
+        // Processa lançamentos financeiros enviados pelo cliente
+        if (!empty($payload['transactions']) && is_array($payload['transactions'])) {
+            foreach ($payload['transactions'] as $tx) {
+                if (is_array($tx) && !empty($tx['id'])) {
+                    persistTransactionRow($pdo, $tx, $nowMs);
                 }
             }
         }
@@ -948,6 +1078,7 @@ if ($action === 'save_state') {
             'today'        => $today,
             'appointments' => $dbState['appointments'],
             'quotes'       => $dbState['quotes'],
+            'transactions' => $dbState['transactions'],
             'deletedIds'   => $dbState['deletedIds'],
             'settings'     => $dbState['settings'],
             'lastUpdated'  => $dbState['lastUpdated']
@@ -1062,6 +1193,7 @@ if ($action === 'reset_all_data') {
 
         $pdo->exec("TRUNCATE TABLE ms_appointments");
         $pdo->exec("TRUNCATE TABLE ms_quotes");
+        $pdo->exec("TRUNCATE TABLE ms_transactions");
         echo json_encode([
             'success' => true,
             'message' => 'Todos os agendamentos foram zerados no banco MySQL com sucesso!',

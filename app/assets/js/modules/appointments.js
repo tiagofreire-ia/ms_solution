@@ -178,6 +178,9 @@ const AppointmentsModule = (function() {
     StorageManager.saveState(state);
 
     if (newStatus === 'completed') {
+      if (window.FinanceModule && typeof FinanceModule.syncFromAppointment === 'function') {
+        FinanceModule.syncFromAppointment(state, apt);
+      }
       AudioService.playSuccessSound();
       if (typeof window.confetti === 'function') {
         window.confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
