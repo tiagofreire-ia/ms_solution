@@ -2,7 +2,7 @@
 > **Projeto**: MS Soluções em Segurança — Landing Page & WebApp Administrativo de Agendamentos  
 > **Padrão**: *GitHub Spec Kit (Specify)* combinado com *C4 Model* e *KISS (Keep It Simple, Stupid)*  
 > **Paradigma**: Zero-Build Static PWA, Offline-First, Pure Vanilla ES6+, Tailwind CSS & PHP 8 PDO MySQL  
-> **Versão Atual (SemVer)**: `v1.12.1` (`MAJOR: 1`, `MINOR: 12`, `PATCH: 1`)  
+> **Versão Atual (SemVer)**: `v1.15.0` (`MAJOR: 1`, `MINOR: 15`, `PATCH: 0`)  
 > **Documentação Modular Docs-as-Code (4 Diagramas Essenciais)**: [docs/arquitetura/README.md](file:///c:/Users/tiago.rodrigues/.gemini/antigravity-ide/scratch/ms_solution/docs/arquitetura/README.md)
 
 ---
@@ -43,7 +43,12 @@ flowchart LR
 ```
 
 ### Histórico de Versões (Changelog Oficial — Resumo)
-- **`v1.12.1` (Atual — `PATCH`)**: **Refinamento UI/UX do Header, Configurações, Rodapé Unificado e Cards Modo Claro** (hover das abas na paleta ciano/azul-royal, exibição sem cortes das 5 abas, migração de Modo Local/Instalar App/Ativar Push para Configurações, rodapé padronizado sem URL impressa/sublinhado em todas as telas e cards/modais em vidro fosco branco limpo no Modo Claro).
+- **`v1.15.0` (Atual — `MINOR`)**: **Sidebar Retrátil, Assistente de Rota DF, Gradientes + Animações em Todos os Gráficos, Light Glass Translúcido & Cards/Dock Mobile iOS 26** (botão de colapso da sidebar desktop, translucidez real nos cards do Modo Claro, gradientes + animações em todas as barras/donut/sparklines, mapa interativo Assistente de Rota DF com link Google Maps e Bottom Dock + cards estilo iOS 26).
+- **`v1.14.1` (`PATCH`)**: **Sparklines SVG em Todos os KPI Cards, Correção da Gaveta Mobile e Refinamento Visual Fiel às Prévias** (`#mobile-drawer-menu` fora da pílula `rounded-full`, sparklines SVG com área em degradê nos 12 cards de KPIs/Previsão, cards de agenda com faixa lateral de status, tira semanal ciano vibrante e Demanda por RA limpa).
+- **`v1.14.0` (`MINOR`)**: **Layout Desktop Sidebar Esquerda Fixa + Camada Mobile PWA Nativa** (Sidebar esquerda fixa no desktop com Top Bar limpa, Floating Bottom Dock + header pílula no mobile, safe areas iOS/Android, `100dvh`, `16px` anti-zoom touch, `theme-color` dinâmico e proteção contra hover preso).
+- **`v1.13.1` (`PATCH`)**: **Páginas Legais (`privacidade.html` e `termos.html`) & Login Split-Screen 50/50 Refinado** (Política de Privacidade/LGPD, Termos de Serviço Óptima Tecnologia, logo no card de login, assinatura arquitetônica + marca d'água no lado esquerdo, cor ambiente no Modo Claro e link Termos e Serviços • Óptima no card).
+- **`v1.13.0` (`MINOR`)**: **Acabamento Editorial Apple/Linear, Scroll-to-Top, Balão WhatsApp (15 Mensagens) & Login 2 Colunas** (remoção de balões/eyebrow pills acima de títulos em `landing/` e `app/`, botão flutuante Voltar ao Topo após 300px, balão WhatsApp interativo com 15 mensagens aleatórias, ícones Lucide `stroke-width: 1.75` e tela de login minimalista em 2 colunas).
+- **`v1.12.1` (`PATCH`)**: **Refinamento UI/UX do Header, Configurações, Rodapé Unificado e Cards Modo Claro** (hover das abas na paleta ciano/azul-royal, exibição sem cortes das 5 abas, migração de Modo Local/Instalar App/Ativar Push para Configurações, rodapé padronizado sem URL impressa/sublinhado em todas as telas e cards/modais em vidro fosco branco limpo no Modo Claro).
 - **`v1.12.0` (`MINOR`)**: **Identidade Real (`img-ms`) & Landing Page Oficial Completa** (logo oficial em `landing/` e `app/`, fotografias sob medida sem banco de imagens, 3 Segmentos, 6 Soluções, Quem Somos + 4 Pilares, Marcas Homologadas, Cobertura DF, FAQ, Vistoria Gratuita, WhatsApp FAB e **Zero Emojis Unicode**).
 - **`v1.11.0` (`MINOR`)**: **Landing Page Apple Liquid Glass & Identidade Oficial MS Soluções** (`@mssolucoes.oficialdf`, WhatsApp `(61) 98583-3734`, e-mail `mssolucoes.oficialdf@gmail.com`).
 - **`v1.10.0` (`MINOR`)**: **UI/UX Apple Liquid Glass Minimalista no WebApp Admin** (Floating Pill Header, Floating Bottom Dock mobile, Login com halo luminoso, KPIs minimalistas, Timeline na Agenda, Logística DF ciano→azul-royal e 6 modais refinados).
@@ -157,5 +162,5 @@ erDiagram
 - [x] **Dual-Theme (Dark & Light Mode)**: Alternância fluida Sol/Lua na Landing Page e no WebApp.
 - [x] **Backup em PDF & JSON**: Exportação completa da agenda em PDF executivo e JSON técnico.
 - [x] **Comprovante do Cliente (Card PNG + Nota OS PDF)**: Geração instantânea em cada card de agendamento para envio no WhatsApp.
-- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.12.1` ativo no código, interface e documentação.
+- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.15.0` ativo no código, interface e documentação.
 - [x] **Testes Automatizados Verificados**: Suíte `scripts/test-suite.mjs` com 100% de aprovação reportada ao usuário.

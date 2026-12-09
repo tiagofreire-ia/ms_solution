@@ -4,14 +4,71 @@ const APP_CONSTANTS = {
   APP_NAME: 'MS Soluções • Painel de Agendamentos',
   SEMVER: {
     MAJOR: 1,
-    MINOR: 12,
-    PATCH: 1
+    MINOR: 15,
+    PATCH: 0
   },
-  VERSION: '1.12.1',
-  BUILD: '20261209.06',
+  VERSION: '1.15.0',
+  BUILD: '20261209.11',
   RELEASE_DATE: '09 de Dezembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.15.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'Sidebar Retrátil, Assistente de Rota DF, Gradientes + Animações em Todos os Gráficos, Light Glass Translúcido e Dock/Cards Mobile iOS 26',
+      items: [
+        'Botão para encolher/expandir a barra lateral desktop (#sidebar-collapse-btn) com persistência em LocalStorage e transição suave.',
+        'Modo Claro com transparência Liquid Glass real nos cards (blur 26px saturate 185% + aurora ambiente reforçada), mantendo modais brancos nítidos.',
+        'Gradientes em todas as barras e fatias dos gráficos (Semana, Funil de Status, Donut de Serviços, Demanda por RA e todos os 12 Sparklines) com animações suaves de carregamento respeitando prefers-reduced-motion.',
+        'Novo módulo visual Assistente de Rota • DF (#route-assistant-card) com mapa vetorial de Brasília/DF, rota animada NOC → RA do próximo atendimento, tempo estimado e botão 1-toque para abrir rota no Google Maps.',
+        'Bottom Dock Mobile estilo iOS 26 translúcido com lente de vidro na aba ativa, botão flutuante + Novo Agendamento e cards de atendimento em vidro acetinado com grid 2×2.'
+      ]
+    },
+    {
+      version: 'v1.14.1',
+      type: 'PATCH',
+      date: '09/12/2026',
+      title: 'Gráficos Sparkline SVG em Todos os KPI Cards, Correção da Gaveta Mobile e Refinamento Visual Fiel às Prévias',
+      items: [
+        'Correção do bug visual do menu mobile: #mobile-drawer-menu movido para fora da barra rounded-full, eliminando o fundo circular ao abrir a gaveta.',
+        'Inclusão de gráficos sparkline SVG suaves com área em degradê e ponto luminoso em TODOS os 12 cards de métricas/previsão (4 KPIs da Agenda, 4 KPIs de Orçamentos e 4 cards de Previsão).',
+        'Refinamento dos cards de atendimento (faixa lateral colorida de status, largura total no mobile sem espremer, ações limpas), tira semanal com destaque ciano vibrante, Demanda por RA sem caixas aninhadas e Atalhos & Backups limpo.'
+      ]
+    },
+    {
+      version: 'v1.14.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'Novo Layout Desktop (Sidebar Esquerda Fixa + Top Bar Limpa) e Camada Mobile PWA Nativa (iOS/Android)',
+      items: [
+        'Reestruturação visual do WebApp Admin no desktop para Sidebar Esquerda fixa (#app-sidebar) com logo oficial, 5 módulos + Configurações, barra lateral ativa em ciano e perfil/sair na base.',
+        'Top Bar desktop minimalista exibindo apenas título dinâmico da aba ativa, data por extenso, + Novo Agendamento, Som e Tema — mantendo Modo Local, Instalar App e Ativar Push dentro de Configurações.',
+        'Camada Mobile PWA Nativa: barra superior em pílula compacta, Floating Bottom Dock (#app-mobile-bottom-nav) com alvos >= 44px e safe-area-inset, viewport-fit=cover, 100dvh, inputs 16px anti-zoom iOS, overscroll-behavior: contain, theme-color dinâmico e proteção contra hover preso.'
+      ]
+    },
+    {
+      version: 'v1.13.1',
+      type: 'PATCH',
+      date: '09/12/2026',
+      title: 'Páginas Legais (Privacidade/LGPD & Termos Óptima) e Refinamento Final da Tela de Login Split-Screen',
+      items: [
+        'Criação das páginas dedicadas landing/privacidade.html (Política de Privacidade & Compliance LGPD) e landing/termos.html (Termos de Serviço Óptima Tecnologia & MS Soluções) no Design System Apple Liquid Glass.',
+        'Tela de Login split-screen 50/50 refinada: logo oficial centralizada no card, assinatura tipográfica com escudo e marca d\'água arquitetônica no painel esquerdo, cor ambiente no Modo Claro, remoção de app.mssolucoes.com.br e inclusão do link Termos e Serviços • Óptima no card.'
+      ]
+    },
+    {
+      version: 'v1.13.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'Acabamento Editorial Apple/Linear (Zero Balões Acima de Títulos), Scroll-to-Top, Balão WhatsApp (15 Mensagens) e Login 2 Colunas',
+      items: [
+        'Remoção completa de balões/eyebrow pills decorativos acima de todos os títulos <h1> e <h2> na Landing Page e no WebApp, adotando hierarquia tipográfica limpa estilo Apple/Linear.',
+        'Novo botão flutuante Liquid Glass Voltar ao Topo (#scroll-to-top-btn) exibido após 300px de rolagem com scroll suave.',
+        'Novo balão flutuante interativo do WhatsApp (landing/assets/js/modules/widgets.js) com rotação suave e aleatória entre 15 mensagens persuasivas, botão fechar (×) e link direto contextualizado para (61) 98583-3734.',
+        'Tela de Login do WebApp reestruturada em layout minimalista de 2 colunas com identidade oficial MS Soluções e ícones vetoriais Lucide padronizados em stroke-width: 1.75.'
+      ]
+    },
     {
       version: 'v1.12.1',
       type: 'PATCH',

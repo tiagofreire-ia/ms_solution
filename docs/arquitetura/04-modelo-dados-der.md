@@ -101,4 +101,4 @@ O backend [app/api.php](file:///c:/Users/tiago.rodrigues/.gemini/antigravity-ide
 | `ms_solucoes_theme` | `landing/index.html` & `app/index.html` | Preferência unificada de tema visual (`'dark'` para Modo Escuro NOC ou `'light'` para Modo Claro Diurno). |
 | `ms_solucoes_sound_enabled` | `audio.js` | Preferência de efeitos sonoros e alarmes via Web Audio API (`'true'` / `'false'`). |
 | `ms_solucoes_triggered_alarms_v1` | `modules/alarms.js` | Mapa de controle (`{ "YYYY-MM-DD_aptId": timestamp }`) que evita disparo duplicado do mesmo alarme no dia. |
-| `ms-solucoes-agenda-v1.12.1` | `app/sw.js` | Nome do bucket no `Cache Storage` do Service Worker sincronizado com a versão SemVer. |
+| `ms-solucoes-agenda-v1.15.0` | `app/sw.js` | Nome do bucket no `Cache Storage` do Service Worker sincronizado com a versão SemVer. |

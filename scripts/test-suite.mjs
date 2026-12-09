@@ -96,11 +96,17 @@ test('2. Landing Page (/landing)', 'Identidade real (logo-ms.jpg, imagens sob me
   assert(html.includes('Condomínios Verticais e Horizontais') && html.includes('Empresas &amp; Comércios') && html.includes('Residências &amp; Casas'), '3 Segmentos dedicados ausentes');
   assert(html.includes('Sistemas de Câmeras de Segurança (CFTV 24h)') && html.includes('Reconhecimento Facial &amp; Controle de Acesso') && html.includes('Portaria Remota Inteligente') && html.includes('Automatizadores de Portões &amp; Motores') && html.includes('Fechaduras Digitais &amp; Eletromagnéticas') && html.includes('Instalação, Manutenção &amp; Centrais de Alarme'), 'Catálogo completo de 6 soluções incompleto');
   assert(html.includes('Intelbras') && html.includes('PPA') && html.includes('Control iD'), 'Faixa de marcas homologadas ausente');
-  assert(html.includes('id="faq"') && html.includes('id="floating-whatsapp-btn"') && html.includes('id="admin-app-link"'), 'FAQ, botão flutuante WhatsApp ou acesso Admin ausente');
+  assert(html.includes('id="faq"') && html.includes('id="floating-whatsapp-btn"') && html.includes('id="scroll-to-top-btn"') && html.includes('id="whatsapp-bubble"') && html.includes('id="admin-app-link"'), 'FAQ, Scroll-to-Top, balão WhatsApp ou acesso Admin ausente');
+  assert(!html.includes('Especialistas em Segurança Eletrônica em Brasília e DF') && !html.includes('Diagnóstico Sem Compromisso'), 'Eyebrow pills decorativos acima de títulos não devem existir na Landing Page');
   assert(html.includes('wa.me/5561985833734') && html.includes('(61) 98583-3734'), 'WhatsApp oficial (61) 98583-3734 ausente');
   assert(html.includes('mssolucoes.oficialdf@gmail.com') && html.includes('@mssolucoes.oficialdf'), 'E-mail ou Instagram oficial ausente');
   assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos Óptima Tecnologia ausentes no rodapé');
   assert(!html.includes('(www.optimati.com.br)') && !html.includes('www.optimati.com.br •'), 'URL escrita www.optimati.com.br não deve aparecer no texto visível do rodapé de landing/index.html');
+  assert(html.includes('href="./termos.html"') && html.includes('href="./privacidade.html"'), 'Links para termos.html e privacidade.html ausentes no rodapé da Landing Page');
+  const privHtml = readFile('landing/privacidade.html');
+  const termosHtml = readFile('landing/termos.html');
+  assert(privHtml.includes('LGPD') && !privHtml.includes('<style') && !/<script(?![^>]*src=)/i.test(privHtml), 'landing/privacidade.html inválida ou com inline CSS/JS');
+  assert(termosHtml.includes('Óptima Tecnologia') && !termosHtml.includes('<style') && !/<script(?![^>]*src=)/i.test(termosHtml), 'landing/termos.html inválida ou com inline CSS/JS');
 });
 
 test('2. Direção de Arte & Zero Emojis', 'Zero emojis Unicode em landing/ e app/ (100% ícones vetoriais Lucide / SVG)', () => {
@@ -129,15 +135,24 @@ test('2. Landing Page (/landing)', 'Suporte Dual-Theme e Separação Estrita HTM
   const constJs = readFile('landing/assets/js/constants.js');
   const themeJs = readFile('landing/assets/js/modules/theme.js');
   const navJs = readFile('landing/assets/js/modules/navigation.js');
+  const widgetsJs = readFile('landing/assets/js/modules/widgets.js');
   const appJs = readFile('landing/assets/js/app.js');
 
   assert(!html.includes('<style'), 'landing/index.html não deve conter blocos <style> inline');
   assert(!/<script(?![^>]*src=)/i.test(html), 'landing/index.html não deve conter blocos <script> inline sem src');
-  assert(css.includes('html:not(.dark)'), 'Regras CSS de Modo Claro ausentes em landing/assets/css/styles.css');
+  assert(css.includes('html:not(.dark)') && css.includes('stroke-width: 1.75'), 'Regras CSS de Modo Claro ou Lucide stroke-width: 1.75 ausentes em landing/assets/css/styles.css');
   assert(constJs.includes('LANDING_CONSTANTS'), 'LANDING_CONSTANTS ausente em landing/assets/js/constants.js');
   assert(themeJs.includes('LandingThemeModule'), 'LandingThemeModule ausente em landing/assets/js/modules/theme.js');
   assert(navJs.includes('LandingNavigationModule'), 'LandingNavigationModule ausente em landing/assets/js/modules/navigation.js');
+  assert(widgetsJs.includes('LandingWidgetsModule') && widgetsJs.includes('scroll-to-top-btn') && widgetsJs.includes('whatsapp-bubble'), 'LandingWidgetsModule (Scroll-to-Top + Balão WhatsApp) ausente em landing/assets/js/modules/widgets.js');
   assert(appJs.includes('window.toggleLandingTheme'), 'window.toggleLandingTheme ausente em landing/assets/js/app.js');
+
+  // Valida as 15 mensagens aleatórias do balão WhatsApp
+  const sandbox = { window: {}, document: { documentElement: { classList: { add: () => {}, remove: () => {} } } }, localStorage: { getItem: () => null } };
+  vm.createContext(sandbox);
+  vm.runInContext(constJs, sandbox);
+  const msgs = sandbox.window.LANDING_CONSTANTS && sandbox.window.LANDING_CONSTANTS.WHATSAPP_BUBBLE_MESSAGES;
+  assert(Array.isArray(msgs) && msgs.length === 15, `Esperado exatamente 15 mensagens no balão WhatsApp, encontrado: ${msgs ? msgs.length : 0}`);
 });
 
 // ============================================================================
@@ -329,6 +344,10 @@ test('4. SemVer & Módulos JS', 'Módulo DashboardModule (4 KPIs + 3 Gráficos A
   assert(typeof D.updateKPIs === 'function', 'updateKPIs ausente');
   assert(typeof D.renderWeekStrip === 'function', 'renderWeekStrip ausente');
   assert(typeof D.renderRegionSummary === 'function', 'renderRegionSummary ausente');
+  assert(typeof D.buildSparklineSvg === 'function', 'buildSparklineSvg ausente no DashboardModule');
+  assert(typeof D.renderRouteAssistant === 'function', 'renderRouteAssistant (Assistente de Rota) ausente no DashboardModule');
+  const svgOut = D.buildSparklineSvg([1, 3, 2, 5], '#00B4D8', '#3A86FF', 'test-spark', false);
+  assert(svgOut.includes('<svg') && svgOut.includes('spark-line-anim'), 'buildSparklineSvg não retornou SVG animado válido');
   assert(typeof D.renderAnalyticsCharts === 'function', 'renderAnalyticsCharts (Gráficos do Dashboard) ausente');
 });
 
@@ -398,14 +417,19 @@ test('5. PWA & Deploy Hostinger', 'Design System Apple Liquid Glass (Etapas 1 e 
     assert(css.includes('prefers-reduced-motion') && css.includes('prefers-reduced-transparency'), `Media queries de acessibilidade Apple ausentes em ${label}`);
   }
 
-  assert(appHtml.includes('glass-segmented-pill') && appHtml.includes('lg:rounded-full'), 'Cabeçalho flutuante em pílula ausente em app/index.html');
+  assert(appHtml.includes('id="kpi-spark-day"') && appHtml.includes('id="kpi-spark-revenue"') && appHtml.includes('id="quote-spark-pipeline"') && appHtml.includes('id="quote-spark-mrr"'), 'Containers de gráficos sparkline nos KPIs ausentes em app/index.html');
+  assert(appHtml.includes('id="app-sidebar"') && appHtml.includes('id="sidebar-collapse-btn"') && appHtml.includes('id="route-assistant-card"') && appHtml.includes('mobile-glass-dock'), 'Sidebar retrátil, Assistente de Rota ou Mobile Glass Dock ausente em app/index.html');
+  assert(appHtml.includes('viewport-fit=cover') && !appHtml.includes('user-scalable=no') && appHtml.includes('100dvh'), 'Configuração Mobile PWA Nativa (viewport-fit=cover, 100dvh, sem user-scalable=no) ausente em app/index.html');
+  assert(appCss.includes('safe-area-inset-bottom') && appCss.includes('pointer: coarse') && appCss.includes('overscroll-behavior: contain'), 'Regras CSS Mobile Nativo (safe areas, 16px touch input, overscroll) ausentes em app/assets/css/styles.css');
   assert(appHtml.includes('backdrop-blur-2xl') && appHtml.includes('Sua tranquilidade é a nossa missão.'), 'Login Liquid Glass / Floating Dock ausente em app/index.html');
+  assert(!appHtml.includes('Acesso Restrito • Painel do Dono') && !appHtml.includes('app.mssolucoes.com.br') && appHtml.includes('lg:grid-cols-2') && appHtml.includes('Acesso Administrativo') && appHtml.includes('login-pass-toggle') && appHtml.includes('id="login-terms-link"'), 'Login split-screen 50/50 minimalista com link de Termos e sem app.mssolucoes.com.br ausente em app/index.html');
+  assert(appCss.includes('stroke-width: 1.75'), 'Lucide stroke-width: 1.75 ausente em app/assets/css/styles.css');
   assert(uiJs.includes('timeline-stem') && dashJs.includes('ra-bar-fill'), 'Timeline da Agenda ou barras Logística DF ausentes em ui.js/dashboard.js');
 });
 
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.12.1'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.12.1');
+  assert(sw.includes('ms-solucoes-agenda-v1.15.0'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.15.0');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {
