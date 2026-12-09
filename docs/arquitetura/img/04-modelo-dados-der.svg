@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 840" width="1320" height="840" style="background:#ffffff;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,sans-serif;">
+  <defs>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d70b8"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <!-- Fundo Branco Limpo com Borda Sutil -->
+  <rect width="1320" height="840" fill="#ffffff"/>
+  <rect x="12" y="12" width="1296" height="816" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Cabeçalho Superior + Caixa Legend (Estilo Ref 2) -->
+  <g>
+    <!-- Caixa Legend no Canto Superior Esquerdo -->
+    <rect x="28" y="24" width="245" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4" filter="url(#softShadow)"/>
+    <text x="150" y="43" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Legend &amp; Notação</text>
+    <line x1="40" y1="50" x2="260" y2="50" stroke="#e2e8f0" stroke-width="1"/>
+
+    <circle cx="48" cy="66" r="8" fill="#059669"/>
+    <text x="48" y="70" text-anchor="middle" fill="#ffffff" font-size="9">🔒</text>
+    <text x="64" y="70" fill="#334155" font-size="11" font-weight="600">Segurança / Login Único / VAPID</text>
+
+    <circle cx="48" cy="88" r="8" fill="#0284c7"/>
+    <text x="48" y="92" text-anchor="middle" fill="#ffffff" font-size="9">⚡</text>
+    <text x="64" y="92" fill="#334155" font-size="11" font-weight="600">Offline-First (0ms) + Sync MySQL 4s</text>
+
+    <polygon points="48,103 56,117 40,117" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+    <text x="48" y="115" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="900">!</text>
+    <text x="64" y="115" fill="#334155" font-size="11" font-weight="600">Isolamento Domínio vs Subdomínio</text>
+
+    <!-- Título Central do Diagrama -->
+    <text x="670" y="42" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="800" letter-spacing="1.4">DIAGRAMA 04 • ENTITY-RELATIONSHIP DIAGRAM (DER) &amp; ARQUITETURA DE DADOS</text>
+    <text x="670" y="66" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="900">Modelo de Dados Relacional MySQL (app/api.php) &amp; Estruturas JSON Embutidas</text>
+    <line x1="430" y1="75" x2="910" y2="75" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="670" y="92" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="600">Modelagem das 3 tabelas físicas MySQL Hostinger (Auto-DDL) e seus relacionamentos com o Catálogo e Storage Local</text>
+
+    <!-- Caixa de Propósito da Arquitetura & Resultados Pretendidos (Canto Superior Direito) -->
+    <rect x="955" y="24" width="335" height="106" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" filter="url(#softShadow)"/>
+    <text x="970" y="43" fill="#0f172a" font-size="11.5" font-weight="800">🎯 Propósito &amp; Resultados Pretendidos</text>
+    <line x1="968" y1="50" x2="1276" y2="50" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="970" y="68" fill="#334155" font-size="10.5"><tspan font-weight="800">Propósito:</tspan> Documentar o schema MySQL antes/durante o provisionamento.</text>
+    <text x="970" y="88" fill="#0f766e" font-size="10.5"><tspan font-weight="800">Resultado 1:</tspan> Zero migrations manuais: api.php executa CREATE TABLE IF NOT EXISTS</text>
+    <text x="970" y="106" fill="#0f766e" font-size="10.5"><tspan font-weight="800">Resultado 2:</tspan> Suporte a sincronia offline via updated_at_ms e Tombstone is_deleted</text>
+    <text x="970" y="122" fill="#64748b" font-size="9.5" font-weight="700">MS Soluções • SemVer v1.4.0 • SpecKit Docs-as-Code</text>
+  </g>
+
+  <!-- Corpo do Diagrama -->
+  <g>
+    
+    <!-- COLUNA 1: TABELA FÍSICA ms_app_settings (Dono / Admin & Catálogo) -->
+    <g filter="url(#softShadow)">
+      <rect x="36" y="155" width="380" height="295" rx="8" fill="#badbff" stroke="#1d70b8" stroke-width="2.2"/>
+      <rect x="36" y="155" width="380" height="38" rx="8" fill="#1d70b8"/>
+      <text x="52" y="179" fill="#ffffff" font-size="13.5" font-weight="800">🗄️ TABELA: ms_app_settings (Admin &amp; Catálogo)</text>
+
+      <!-- Sub-cards de Colunas (Estilo IT Components Ref 2) -->
+      <rect x="52" y="208" width="348" height="48" rx="6" fill="#ffffff" stroke="#1d70b8" stroke-width="1.6"/>
+      <text x="64" y="227" fill="#0f172a" font-size="11.5" font-weight="800">🔑 PK | setting_key : VARCHAR(64) NOT NULL</text>
+      <text x="64" y="244" fill="#475569" font-size="10.5">Chave primária fixa: 'ADMIN_SETTINGS'</text>
+
+      <rect x="52" y="266" width="348" height="112" rx="6" fill="#ffffff" stroke="#1d70b8" stroke-width="1.6"/>
+      <text x="64" y="285" fill="#0f172a" font-size="11.5" font-weight="800">📦 JSON | setting_json : LONGTEXT NOT NULL</text>
+      <text x="64" y="304" fill="#334155" font-size="10.5">• ownerName: Nome do Dono / Gestor MS</text>
+      <text x="64" y="321" fill="#334155" font-size="10.5">• ADMIN_AUTH: Hash bcrypt + segredo HMAC</text>
+      <text x="64" y="338" fill="#334155" font-size="10.5">• alarmLeadMinutes: Antecedência do alarme (15m)</text>
+      <text x="64" y="355" fill="#0d9488" font-size="10.5" font-weight="700">• services[]: Catálogo de Serviços &amp; Preços Base</text>
+      <text x="64" y="371" fill="#0d9488" font-size="10.5" font-weight="700">• technicians[]: Equipes Técnicas &amp; Plantão NOC</text>
+
+      <rect x="52" y="388" width="348" height="46" rx="6" fill="#ffffff" stroke="#1d70b8" stroke-width="1.6"/>
+      <text x="64" y="407" fill="#0f172a" font-size="11.5" font-weight="800">🔄 SYNC | updated_at_ms : BIGINT NOT NULL</text>
+      <text x="64" y="424" fill="#475569" font-size="10.5">Timestamp epoch (ms) + updated_at TIMESTAMP</text>
+    </g>
+
+    <!-- COLUNA 1 INFERIOR: TABELA FÍSICA ms_push_subscriptions -->
+    <g filter="url(#softShadow)">
+      <rect x="36" y="478" width="380" height="240" rx="8" fill="#c7d2fe" stroke="#4f46e5" stroke-width="2.2"/>
+      <rect x="36" y="478" width="380" height="38" rx="8" fill="#4f46e5"/>
+      <text x="52" y="502" fill="#ffffff" font-size="13.5" font-weight="800">🔔 TABELA: ms_push_subscriptions (WebPush)</text>
+
+      <rect x="52" y="530" width="348" height="44" rx="6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+      <text x="64" y="549" fill="#0f172a" font-size="11.5" font-weight="800">🔑 PK | id : INT AUTO_INCREMENT</text>
+      <text x="64" y="565" fill="#475569" font-size="10.5">⚡ IDX | user_key : VARCHAR(30) DEFAULT 'admin'</text>
+
+      <rect x="52" y="582" width="348" height="68" rx="6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+      <text x="64" y="601" fill="#0f172a" font-size="11.5" font-weight="800">🔒 CRYPTO | endpoint, p256dh, auth</text>
+      <text x="64" y="618" fill="#334155" font-size="10.5">• endpoint: TEXT (URL FCM / Apple Push Service)</text>
+      <text x="64" y="635" fill="#334155" font-size="10.5">• p256dh &amp; auth: VARCHAR(255) (Chaves RFC 8291)</text>
+
+      <rect x="52" y="658" width="348" height="44" rx="6" fill="#ffffff" stroke="#4f46e5" stroke-width="1.6"/>
+      <text x="64" y="677" fill="#0f172a" font-size="11.5" font-weight="800">🕒 AUDIT | created_at : TIMESTAMP</text>
+      <text x="64" y="693" fill="#475569" font-size="10.5">Auto-remove inscrições expiradas (HTTP 404/410)</text>
+    </g>
+
+    <!-- COLUNA CENTRAL: TABELA PRINCIPAL ms_appointments -->
+    <g filter="url(#softShadow)">
+      <rect x="478" y="155" width="445" height="563" rx="8" fill="#d5fbf6" stroke="#0d9488" stroke-width="2.2"/>
+      <rect x="478" y="155" width="445" height="38" rx="8" fill="#0d9488"/>
+      <text x="496" y="179" fill="#ffffff" font-size="13.5" font-weight="800">📅 TABELA CENTRAL: ms_appointments (Agenda DF)</text>
+
+      <rect x="496" y="208" width="410" height="48" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="508" y="227" fill="#0f172a" font-size="11.5" font-weight="800">🔑 PK | id : VARCHAR(64) NOT NULL</text>
+      <text x="508" y="244" fill="#475569" font-size="10.5">Ex: 'apt_1732710000_ab12' (Gerador do Protocolo #MS-2026-XXXX)</text>
+
+      <rect x="496" y="266" width="410" height="96" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="508" y="285" fill="#0f172a" font-size="11.5" font-weight="800">🏢 DADOS DO CLIENTE &amp; LOCALIZAÇÃO (DF)</text>
+      <text x="508" y="303" fill="#334155" font-size="10.5">• client_name : VARCHAR(180) NOT NULL (Condomínio / Empresa)</text>
+      <text x="508" y="320" fill="#334155" font-size="10.5">• contact_name : VARCHAR(150) (Síndico / Gestor Responsável)</text>
+      <text x="508" y="337" fill="#334155" font-size="10.5">• phone : VARCHAR(40) (WhatsApp para envio do Card PNG)</text>
+      <text x="508" y="353" fill="#0f766e" font-size="10.5" font-weight="700">⚡ IDX | region_df : VARCHAR(120) + address : VARCHAR(255)</text>
+
+      <rect x="496" y="372" width="410" height="114" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="508" y="391" fill="#0f172a" font-size="11.5" font-weight="800">🔧 ESCOPO TÉCNICO, AGENDAMENTO &amp; STATUS</text>
+      <text x="508" y="409" fill="#334155" font-size="10.5">• service_type : VARCHAR(120) NOT NULL (Portaria, CFTV, Acesso...)</text>
+      <text x="508" y="426" fill="#0f766e" font-size="10.5" font-weight="700">⚡ IDX | date_key : VARCHAR(10) (YYYY-MM-DD) + time_slot (HH:mm)</text>
+      <text x="508" y="443" fill="#334155" font-size="10.5">• duration_min : INT DEFAULT 60 | technician : VARCHAR(120)</text>
+      <text x="508" y="460" fill="#334155" font-size="10.5">• price : DECIMAL(10,2) | priority : VARCHAR(20) (normal|alta|urgente)</text>
+      <text x="508" y="476" fill="#0f766e" font-size="10.5" font-weight="700">⚡ IDX | status : VARCHAR(30) (scheduled|in_progress|completed|cancelled)</text>
+
+      <rect x="496" y="496" width="410" height="102" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="508" y="515" fill="#0f172a" font-size="11.5" font-weight="800">🔄 CONTROLE DE SINCRONIA HÍBRIDA &amp; TOMBSTONE</text>
+      <text x="508" y="533" fill="#334155" font-size="10.5">• notes : TEXT (Observações técnicas e equipamentos)</text>
+      <text x="508" y="550" fill="#334155" font-size="10.5">• payload_json : LONGTEXT NOT NULL (Espelho completo do objeto JS)</text>
+      <text x="508" y="567" fill="#1d70b8" font-size="10.5" font-weight="700">⚡ IDX | updated_at_ms : BIGINT NOT NULL (Resolução Last-Write-Wins)</text>
+      <text x="508" y="584" fill="#be123c" font-size="10.5" font-weight="700">🗑️ IDX | is_deleted : TINYINT(1) DEFAULT 0 (Soft Delete Tombstone)</text>
+
+      <rect x="496" y="608" width="410" height="94" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.4"/>
+      <text x="508" y="627" fill="#166534" font-size="11" font-weight="800">ÍNDICES COMPOSTOS DE ALTA PERFORMANCE:</text>
+      <text x="508" y="645" fill="#14532d" font-size="10.5">• INDEX idx_date_status (date_key, status, is_deleted)</text>
+      <text x="508" y="662" fill="#14532d" font-size="10.5">• INDEX idx_region (region_df)</text>
+      <text x="508" y="679" fill="#14532d" font-size="10.5">• INDEX idx_updated_ms (updated_at_ms)</text>
+    </g>
+
+    <!-- Setas de Relacionamento Lógico (Estilo Ref 2) -->
+    <line x1="416" y1="335" x2="472" y2="410" stroke="#1d70b8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBlue)"/>
+    <line x1="416" y1="590" x2="472" y2="540" stroke="#4f46e5" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowDark)"/>
+
+    <!-- COLUNA DIREITA: ESPELHAMENTO LOCALSTORAGE & ARTEFATOS DE SAÍDA -->
+    
+    <g filter="url(#softShadow)">
+      <rect x="965" y="155" width="320" height="120" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+      <text x="979" y="177" fill="#0f172a" font-size="13" font-weight="800">Client-Side Cache Mirror</text>
+      <text x="979" y="199" fill="#1e293b" font-size="11.5"><tspan font-weight="800">Name:</tspan> LocalStorage (storage.js)</text>
+      <text x="979" y="217" fill="#334155" font-size="11"><tspan font-weight="800">Description:</tspan> ms_solucoes_agenda_state_v1</text>
+      
+      <g transform="translate(1273, 161)">
+        <circle cx="0" cy="0" r="13" fill="#0284c7" stroke="#ffffff" stroke-width="2"/>
+        <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">⚡</text>
+      </g>
+    
+    </g>
+  
+
+    
+    <g filter="url(#softShadow)">
+      <rect x="965" y="300" width="320" height="120" rx="7" fill="#badbff" stroke="#1d70b8" stroke-width="2.2"/>
+      <text x="979" y="322" fill="#0f172a" font-size="13" font-weight="800">Output Artifact 1 (Canvas 2D)</text>
+      <text x="979" y="344" fill="#1e293b" font-size="11.5"><tspan font-weight="800">Name:</tspan> Card Visual do Cliente (.PNG)</text>
+      <text x="979" y="362" fill="#334155" font-size="11"><tspan font-weight="800">Description:</tspan> Voucher 1080x1280 p/ WhatsApp</text>
+      
+      <g transform="translate(1273, 306)">
+        <circle cx="0" cy="0" r="13" fill="#059669" stroke="#ffffff" stroke-width="2"/>
+        <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="900">🔒</text>
+      </g>
+    
+    </g>
+  
+
+    
+    <g filter="url(#softShadow)">
+      <rect x="965" y="445" width="320" height="120" rx="7" fill="#d5fbf6" stroke="#0d9488" stroke-width="2.2"/>
+      <text x="979" y="467" fill="#0f172a" font-size="13" font-weight="800">Output Artifact 2 (jsPDF)</text>
+      <text x="979" y="489" fill="#1e293b" font-size="11.5"><tspan font-weight="800">Name:</tspan> Nota Visita &amp; Backup (.PDF)</text>
+      <text x="979" y="507" fill="#334155" font-size="11"><tspan font-weight="800">Description:</tspan> OS Individual A4 + Backup Geral</text>
+      
+    </g>
+  
+
+    
+    <g filter="url(#softShadow)">
+      <polygon points="965,588 1271,588 1285,602 1285,718 965,718" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+      <polygon points="1271,588 1271,602 1285,602" fill="#fde047" stroke="#eab308" stroke-width="1.2"/>
+      <text x="977" y="608" fill="#854d0e" font-size="11" font-weight="800">⚙️ Variáveis de Ambiente (api.php)</text>
+      <text x="977" y="625" fill="#713f12" font-size="10.5" font-weight="500">• MS_DB_HOST (env / config.php)</text><text x="977" y="640" fill="#713f12" font-size="10.5" font-weight="500">• MS_DB_NAME (env / config.php)</text><text x="977" y="655" fill="#713f12" font-size="10.5" font-weight="500">• MS_DB_USER (env / config.php)</text><text x="977" y="670" fill="#713f12" font-size="10.5" font-weight="500">• MS_DB_PASS (env / config.php)</text><text x="977" y="685" fill="#713f12" font-size="10.5" font-weight="500">• MS_VAPID_* &amp;amp; Fallback 127.0.0.1:3306</text>
+    </g>
+  
+
+    <line x1="923" y1="360" x2="958" y2="220" stroke="#d97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowDark)"/>
+    <line x1="923" y1="360" x2="958" y2="360" stroke="#1d70b8" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowBlue)"/>
+    <line x1="923" y1="360" x2="958" y2="500" stroke="#0d9488" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrowTeal)"/>
+
+    <!-- Rodapé de Resumo de Governança de Dados -->
+    <rect x="36" y="742" width="1250" height="68" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="54" y="766" fill="#0f172a" font-size="12" font-weight="800">📌 Resumo da Estratégia de Persistência Híbrida (Sem Servidor Node / Zero Migrations Manuais):</text>
+    <text x="54" y="786" fill="#334155" font-size="11">1. Na primeira chamada HTTP ao <tspan font-weight="700">app/api.php</tspan>, o PHP PDO executa <tspan font-weight="700">CREATE TABLE IF NOT EXISTS</tspan> criando as 3 tabelas automaticamente no MySQL da Hostinger.</text>
+    <text x="54" y="802" fill="#334155" font-size="11">2. O campo <tspan font-weight="700">payload_json</tspan> preserva 100% dos atributos do objeto JS enquanto as colunas indexadas (<tspan font-weight="700">date_key, status, region_df, updated_at_ms</tspan>) garantem consultas rápidas.</text>
+  
+  </g>
+</svg>

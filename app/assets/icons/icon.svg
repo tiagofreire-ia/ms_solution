@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="msIconGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#060d16"/>
+  <path d="M256 76L108 140V244C108 345 171 436 256 466C341 436 404 345 404 244V140L256 76Z"
+        fill="url(#msIconGrad)" fill-opacity="0.2" stroke="url(#msIconGrad)" stroke-width="24" stroke-linejoin="round"/>
+  <path d="M196 258L238 300L322 212" stroke="#2dd4bf" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

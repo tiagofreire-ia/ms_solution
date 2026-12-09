@@ -1,0 +1,384 @@
+// scripts/test-suite.mjs
+// Suíte Oficial de Testes Automatizados — MS Soluções em Segurança (SpecKit / SemVer Verification)
+// Execução obrigatória a cada nova funcionalidade: node scripts/test-suite.mjs
+
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT = path.resolve(__dirname, '..');
+
+const results = [];
+let passed = 0;
+let failed = 0;
+
+function test(category, name, fn) {
+  try {
+    fn();
+    passed++;
+    results.push({ status: 'PASS', category, name });
+  } catch (err) {
+    failed++;
+    results.push({ status: 'FAIL', category, name, error: err.message });
+  }
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message || 'Asserção falhou');
+  }
+}
+
+function readFile(relPath) {
+  const full = path.join(ROOT, relPath);
+  assert(fs.existsSync(full), `Arquivo obrigatório ausente: ${relPath}`);
+  return fs.readFileSync(full, 'utf8');
+}
+
+// ============================================================================
+// 1. TESTES DE GOVERNANÇA SPECKIT, SEMVER & DIAGRAMAS ARQUITETURAIS
+// ============================================================================
+test('1. SpecKit & Governança', 'Constituição (.specify/memory/constitution.md) exige Testes Automatizados e SemVer', () => {
+  const content = readFile('.specify/memory/constitution.md');
+  assert(content.includes('Testes Automatizados Obrigatórios'), 'Cláusula de Testes Automatizados ausente na Constituição');
+  assert(content.includes('MAJOR.MINOR.PATCH'), 'Cláusula de Versionamento Semântico ausente na Constituição');
+  assert(content.includes('Diagramas Arquiteturais C4 / UML'), 'Cláusula de Diagramas C4/UML ausente na Constituição');
+});
+
+test('1. SpecKit & Governança', 'Especificação SpecKit (specs/001-ms-solucoes-agenda/spec.md, plan.md, tasks.md) completa', () => {
+  const spec = readFile('specs/001-ms-solucoes-agenda/spec.md');
+  const plan = readFile('specs/001-ms-solucoes-agenda/plan.md');
+  const tasks = readFile('specs/001-ms-solucoes-agenda/tasks.md');
+  assert(spec.includes('FR-007') && spec.includes('FR-008') && spec.includes('FR-009'), 'Requisitos FR-007..FR-009 ausentes em spec.md');
+  assert(plan.includes('reports.js'), 'Módulo reports.js ausente em plan.md');
+  assert(tasks.includes('Phase 4'), 'Phase 4 ausente em tasks.md');
+});
+
+test('1. SpecKit & Governança', 'Apenas os 4 diagramas essenciais em docs/arquitetura/ existem (pasta legada docs/diagrams removida)', () => {
+  const arqDocs = [
+    { md: 'docs/arquitetura/README.md', token: '01-contexto-c4.md' },
+    { md: 'docs/arquitetura/01-contexto-c4.md', token: '```mermaid', svg: 'docs/arquitetura/img/01-contexto-c4.svg' },
+    { md: 'docs/arquitetura/02-conteineres-c4.md', token: '```mermaid', svg: 'docs/arquitetura/img/02-conteineres-c4.svg' },
+    { md: 'docs/arquitetura/03-sequencia-fluxos.md', token: 'sequenceDiagram', svg: 'docs/arquitetura/img/03-sequencia-fluxos.svg' },
+    { md: 'docs/arquitetura/04-modelo-dados-der.md', token: 'erDiagram', svg: 'docs/arquitetura/img/04-modelo-dados-der.svg' }
+  ];
+
+  for (const item of arqDocs) {
+    const mdContent = readFile(item.md);
+    assert(mdContent.includes(item.token), `Token esperado (${item.token}) ausente em ${item.md}`);
+    if (item.svg) {
+      const svgContent = readFile(item.svg);
+      assert(svgContent.includes('<svg') && svgContent.includes('Legend &amp; Notação') && svgContent.includes('Propósito &amp; Resultados Pretendidos'), `SVG inválido ou sem Legend/Propósito: ${item.svg}`);
+    }
+  }
+  assert(!fs.existsSync(path.join(ROOT, 'docs/diagrams')), 'A pasta legada docs/diagrams não deveria existir');
+  const imgFiles = fs.readdirSync(path.join(ROOT, 'docs/arquitetura/img'));
+  assert(imgFiles.length === 4, `Esperado exatamente 4 imagens em docs/arquitetura/img, encontrado: ${imgFiles.length}`);
+});
+
+// ============================================================================
+// 2. TESTES DA LANDING PAGE (/landing/index.html)
+// ============================================================================
+test('2. Landing Page (/landing)', 'Seções institucionais MS Soluções, CTAs WhatsApp, botão Admin e créditos Óptima Tecnologia presentes', () => {
+  const html = readFile('landing/index.html');
+  assert(html.includes('Portaria Remota'), 'Seção Portaria Remota ausente');
+  assert(html.includes('Monitoramento por Câmeras 24h'), 'Seção Monitoramento 24h ausente');
+  assert(html.includes('Controle de Acesso Inteligente'), 'Seção Controle de Acesso ausente');
+  assert(html.includes('id="admin-app-link"'), 'Botão de acesso ao subdomínio Admin ausente');
+  assert(html.includes('wa.me/5561999999999'), 'Links de CTA WhatsApp ausentes');
+  assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos e link Óptima Tecnologia ausentes no rodapé da Landing Page');
+});
+
+test('2. Landing Page (/landing)', 'Suporte Dual-Theme e Separação Estrita HTML/CSS/JS em /landing/assets/', () => {
+  const html = readFile('landing/index.html');
+  const css = readFile('landing/assets/css/styles.css');
+  const constJs = readFile('landing/assets/js/constants.js');
+  const themeJs = readFile('landing/assets/js/modules/theme.js');
+  const navJs = readFile('landing/assets/js/modules/navigation.js');
+  const appJs = readFile('landing/assets/js/app.js');
+
+  assert(!html.includes('<style'), 'landing/index.html não deve conter blocos <style> inline');
+  assert(!/<script(?![^>]*src=)/i.test(html), 'landing/index.html não deve conter blocos <script> inline sem src');
+  assert(css.includes('html:not(.dark)'), 'Regras CSS de Modo Claro ausentes em landing/assets/css/styles.css');
+  assert(constJs.includes('LANDING_CONSTANTS'), 'LANDING_CONSTANTS ausente em landing/assets/js/constants.js');
+  assert(themeJs.includes('LandingThemeModule'), 'LandingThemeModule ausente em landing/assets/js/modules/theme.js');
+  assert(navJs.includes('LandingNavigationModule'), 'LandingNavigationModule ausente em landing/assets/js/modules/navigation.js');
+  assert(appJs.includes('window.toggleLandingTheme'), 'window.toggleLandingTheme ausente em landing/assets/js/app.js');
+});
+
+// ============================================================================
+// 3. TESTES DO BACKEND MYSQL HOSTINGER (/app/api.php)
+// ============================================================================
+test('3. Backend MySQL (/app/api.php)', 'Auto-criação das 4 tabelas MySQL via PDO (CREATE TABLE IF NOT EXISTS)', () => {
+  const php = readFile('app/api.php');
+  assert(php.includes('CREATE TABLE IF NOT EXISTS ms_appointments'), 'DDL ms_appointments ausente');
+  assert(php.includes('CREATE TABLE IF NOT EXISTS ms_app_settings'), 'DDL ms_app_settings ausente');
+  assert(php.includes('CREATE TABLE IF NOT EXISTS ms_push_subscriptions'), 'DDL ms_push_subscriptions ausente');
+  assert(php.includes('CREATE TABLE IF NOT EXISTS ms_quotes'), 'DDL ms_quotes (Orçamentos) ausente');
+});
+
+test('3. Backend MySQL (/app/api.php)', 'Endpoints REST, autenticação segura (password_hash/HMAC) e criptografia WebPush VAPID RFC 8291 implementados', () => {
+  const php = readFile('app/api.php');
+  const requiredActions = [
+    'auth_status', 'setup_admin', 'login', 'change_password',
+    'ping', 'get_vapid_key', 'subscribe_push', 'test_push',
+    'load', 'save_state', 'upsert_appointment', 'delete_appointment', 'reset_all_data'
+  ];
+  for (const act of requiredActions) {
+    assert(php.includes(`$action === '${act}'`), `Endpoint ?action=${act} ausente em api.php`);
+  }
+  assert(php.includes('password_hash(') && php.includes('password_verify('), 'Autenticação segura com password_hash/password_verify ausente em api.php');
+  assert(php.includes('requireAdminAuth('), 'Proteção requireAdminAuth ausente nos endpoints privados de api.php');
+  assert(php.includes('aes-128-gcm') && php.includes('prime256v1'), 'Criptografia WebPush VAPID ausente em api.php');
+  assert(fs.existsSync(path.join(ROOT, 'app/config.example.php')), 'Template app/config.example.php ausente');
+});
+
+test('3. Segurança & Higiene do Repositório', 'Zero credenciais hardcoded, senhas padrão ou nomes reais de banco expostos no código/docs', () => {
+  const forbiddenPatterns = [
+    { label: 'prefixo real de banco Hostinger (u<digits>_...)', regex: /\bu\d{6,}_[a-z0-9_]+/i },
+    { label: 'constante DEFAULT_ADMIN_PASS', regex: /\bDEFAULT_ADMIN_PASS\b/ },
+    { label: 'constante FALLBACK_ADMIN_PASS', regex: /\bFALLBACK_ADMIN_PASS\b/ },
+    { label: 'dica de senha padrão no README/HTML', regex: /Senha Padr[aã]o de Administrador|Padr[aã]o inicial:/i }
+  ];
+
+  const filesToAudit = [
+    'README.md',
+    'app/api.php',
+    'app/config.example.php',
+    'app/index.html',
+    'app/assets/js/constants.js',
+    'app/assets/js/storage.js',
+    'app/assets/js/app.js',
+    'app/assets/js/modules/auth.js',
+    'docs/ARCHITECTURE.md',
+    'docs/SPEC.md',
+    'docs/arquitetura/01-contexto-c4.md',
+    'docs/arquitetura/03-sequencia-fluxos.md',
+    'docs/arquitetura/04-modelo-dados-der.md',
+    'docs/arquitetura/img/01-contexto-c4.svg',
+    'docs/arquitetura/img/03-sequencia-fluxos.svg',
+    'docs/arquitetura/img/04-modelo-dados-der.svg',
+    'scripts/generate-architecture-diagrams.mjs',
+    'specs/001-ms-solucoes-agenda/spec.md'
+  ];
+
+  for (const rel of filesToAudit) {
+    const content = readFile(rel);
+    for (const rule of forbiddenPatterns) {
+      assert(!rule.regex.test(content), `Vazamento detectado (${rule.label}) em ${rel}`);
+    }
+  }
+
+  // Garante que api.php não contém valores literais hardcoded para DB ou chave privada VAPID
+  const apiPhp = readFile('app/api.php');
+  assert(!/\$db_pass\s*=\s*getenv\([^)]+\)\s*\?:\s*'[^']+'/i.test(apiPhp), 'Senha MySQL hardcoded detectada em app/api.php');
+  assert(!/\$vapidPrivateKey\s*=\s*'[A-Za-z0-9_-]{20,}'/i.test(apiPhp), 'Chave privada VAPID hardcoded detectada em app/api.php');
+  assert(!fs.existsSync(path.join(ROOT, 'app-deploy.zip')), 'Pacote app-deploy.zip não deve ser versionado no repositório');
+});
+
+// ============================================================================
+// 4. TESTES DE VERSIONAMENTO SEMVER & MÓDULOS JS DO WEBAPP (/app/assets/js/)
+// ============================================================================
+test('4. SemVer & Módulos JS', 'Versionamento Semântico MAJOR.MINOR.PATCH válido em constants.js', () => {
+  const code = readFile('app/assets/js/constants.js');
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(code, sandbox);
+
+  const C = sandbox.window.APP_CONSTANTS;
+  assert(C && typeof C === 'object', 'APP_CONSTANTS não exportado em window');
+  assert(/^\d+\.\d+\.\d+$/.test(C.VERSION), `Formato SemVer inválido: ${C.VERSION}`);
+  assert(C.SEMVER && typeof C.SEMVER.MAJOR === 'number' && typeof C.SEMVER.MINOR === 'number' && typeof C.SEMVER.PATCH === 'number', 'Objeto SEMVER {MAJOR, MINOR, PATCH} ausente');
+  assert(`${C.SEMVER.MAJOR}.${C.SEMVER.MINOR}.${C.SEMVER.PATCH}` === C.VERSION, 'Inconsistência entre SEMVER e VERSION');
+  assert(Array.isArray(C.CHANGELOG) && C.CHANGELOG.length >= 3, 'CHANGELOG SemVer incompleto');
+  assert(Array.isArray(C.DF_REGIONS) && C.DF_REGIONS.length >= 10, 'Lista DF_REGIONS incompleta');
+  assert(Array.isArray(C.DEFAULT_SERVICES) && C.DEFAULT_SERVICES.length >= 6, 'Catálogo DEFAULT_SERVICES incompleto');
+});
+
+test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os 14 arquivos JavaScript do WebApp', () => {
+  const jsFiles = [
+    'app/assets/js/constants.js',
+    'app/assets/js/storage.js',
+    'app/assets/js/audio.js',
+    'app/assets/js/modules/auth.js',
+    'app/assets/js/modules/services.js',
+    'app/assets/js/modules/appointments.js',
+    'app/assets/js/modules/dashboard.js',
+    'app/assets/js/modules/intelligence.js',
+    'app/assets/js/modules/quotes.js',
+    'app/assets/js/modules/alarms.js',
+    'app/assets/js/modules/push.js',
+    'app/assets/js/modules/reports.js',
+    'app/assets/js/modules/ui.js',
+    'app/assets/js/app.js'
+  ];
+
+  for (const rel of jsFiles) {
+    const src = readFile(rel);
+    // Verifica compilação sintática limpa na V8 engine
+    new vm.Script(src, { filename: rel });
+  }
+});
+
+test('4. SemVer & Módulos JS', 'Módulo QuotesModule (Orçamentos 360º, Kits Rápidos, Cálculo Implantação + Mensalidade NOC, PDF e PNG) funcional', () => {
+  const constCode = readFile('app/assets/js/constants.js');
+  const storageCode = readFile('app/assets/js/storage.js');
+  const quotesCode = readFile('app/assets/js/modules/quotes.js');
+  const sandbox = {
+    window: {},
+    document: { getElementById: () => null, querySelectorAll: () => [], documentElement: { classList: { add: () => {}, remove: () => {} } } },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    AudioService: { playClickSound: () => {}, playSuccessSound: () => {} },
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true }) })
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(constCode, sandbox);
+  sandbox.APP_CONSTANTS = sandbox.window.APP_CONSTANTS;
+  vm.runInContext(storageCode, sandbox);
+  sandbox.StorageManager = sandbox.window.StorageManager;
+  vm.runInContext(quotesCode, sandbox);
+
+  const Q = sandbox.window.QuotesModule;
+  assert(Q && typeof Q === 'object', 'QuotesModule não exposto no window');
+  assert(Array.isArray(sandbox.APP_CONSTANTS.DEFAULT_QUOTE_ITEMS) && sandbox.APP_CONSTANTS.DEFAULT_QUOTE_ITEMS.length >= 6, 'Kits pré-cadastrados DEFAULT_QUOTE_ITEMS ausentes em constants.js');
+
+  const totals = Q.calculateTotals([
+    { name: 'Kit Portaria', qty: 1, unitPrice: 4800, billingType: 'one_time' },
+    { name: 'Leitor Facial', qty: 2, unitPrice: 1490, billingType: 'one_time' },
+    { name: 'Mensalidade NOC', qty: 1, unitPrice: 690, billingType: 'monthly' }
+  ], 280);
+
+  assert(totals.subtotal === 7780, `Subtotal esperado 7780, obtido ${totals.subtotal}`);
+  assert(totals.discount === 280, `Desconto esperado 280, obtido ${totals.discount}`);
+  assert(totals.totalValue === 7500, `Total esperado 7500, obtido ${totals.totalValue}`);
+  assert(totals.monthlyFee === 690, `Mensalidade esperada 690, obtida ${totals.monthlyFee}`);
+
+  const state = sandbox.StorageManager.loadState();
+  assert(Array.isArray(state.quotes) && state.quotes.length >= 3, 'Seed de orçamentos iniciais ausente no StorageManager');
+  const filtered = Q.getFilteredQuotes(state);
+  assert(filtered.length === state.quotes.length, 'getFilteredQuotes falhou ao listar todos os orçamentos');
+});
+
+test('4. SemVer & Módulos JS', 'Módulo ReportsModule (Backup PDF + Card Visual PNG + Nota OS PDF) funcional', () => {
+  const reportsCode = readFile('app/assets/js/modules/reports.js');
+  const sandbox = { window: {}, document: {}, navigator: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(reportsCode, sandbox);
+
+  const R = sandbox.window.ReportsModule;
+  assert(R && typeof R === 'object', 'ReportsModule não exposto no window');
+  const expectedFns = [
+    'exportScheduleBackupPdf',
+    'openClientVoucherModal',
+    'closeClientVoucherModal',
+    'downloadVoucherPng',
+    'copyVoucherImageAndOpenWhatsApp',
+    'shareVoucherViaWhatsApp',
+    'downloadClientOrderPdf'
+  ];
+  for (const fnName of expectedFns) {
+    assert(typeof R[fnName] === 'function', `Método ReportsModule.${fnName} ausente`);
+  }
+});
+
+// ============================================================================
+// 5. TESTES DE INTERFACE PWA, SERVICE WORKER & PACOTES DE DEPLOY HOSTINGER
+// ============================================================================
+test('4. SemVer & Módulos JS', 'Módulo DashboardModule (4 KPIs + 3 Gráficos Analíticos + Tira 7 Dias + RAs DF) funcional', () => {
+  const dashCode = readFile('app/assets/js/modules/dashboard.js');
+  const sandbox = { window: {}, document: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(dashCode, sandbox);
+
+  const D = sandbox.window.DashboardModule;
+  assert(D && typeof D === 'object', 'DashboardModule não exposto no window');
+  assert(typeof D.updateKPIs === 'function', 'updateKPIs ausente');
+  assert(typeof D.renderWeekStrip === 'function', 'renderWeekStrip ausente');
+  assert(typeof D.renderRegionSummary === 'function', 'renderRegionSummary ausente');
+  assert(typeof D.renderAnalyticsCharts === 'function', 'renderAnalyticsCharts (Gráficos do Dashboard) ausente');
+});
+
+test('4. SemVer & Módulos JS', 'Módulo IntelligenceModule (Central de Inteligência: Como Agir & Prever) funcional', () => {
+  const constCode = readFile('app/assets/js/constants.js');
+  const storageCode = readFile('app/assets/js/storage.js');
+  const intelCode = readFile('app/assets/js/modules/intelligence.js');
+  const sandbox = {
+    window: {},
+    document: { getElementById: () => null, documentElement: { classList: { add: () => {}, remove: () => {} } } },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true }) })
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(constCode, sandbox);
+  vm.runInContext(storageCode, sandbox);
+  sandbox.StorageManager = sandbox.window.StorageManager;
+  vm.runInContext(intelCode, sandbox);
+
+  const I = sandbox.window.IntelligenceModule;
+  assert(I && typeof I === 'object', 'IntelligenceModule não exposto no window');
+  assert(typeof I.analyzeOperationalIntelligence === 'function', 'analyzeOperationalIntelligence ausente');
+  assert(typeof I.renderIntelligenceCenter === 'function', 'renderIntelligenceCenter ausente');
+
+  const sampleState = sandbox.StorageManager.loadState();
+  const report = I.analyzeOperationalIntelligence(sampleState);
+  assert(typeof report.score === 'number' && report.score >= 60, 'Score operacional preditivo inválido');
+  assert(typeof report.projectedRevenue === 'number', 'Projeção de receita ausente');
+  assert(typeof report.bestFreeSlot === 'string', 'Janela livre recomendada ausente');
+});
+
+test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, Central de Inteligência, Responsividade Mobile, Créditos Óptima e zero inline CSS/JS', () => {
+  const html = readFile('app/index.html');
+  const css = readFile('app/assets/css/styles.css');
+  const uiJs = readFile('app/assets/js/modules/ui.js');
+  assert(!html.includes('<style'), 'app/index.html não deve conter blocos <style> inline');
+  assert(!/<script(?![^>]*src=)/i.test(html), 'app/index.html não deve conter blocos <script> inline sem src');
+  assert(html.includes('id="login-screen"'), 'Tela de Login Único Admin ausente');
+  assert(html.includes('id="analytics-dashboard-section"'), 'Seção de Gráficos do Dashboard ausente');
+  assert(html.includes('id="intelligence-center-section"') && html.includes('id="intelligence-cards-grid"'), 'Seção Central de Inteligência (Como Agir & Prever) ausente em app/index.html');
+  assert(html.includes('id="chart-weekly-bars"') && html.includes('id="chart-services-donut"') && html.includes('id="chart-status-funnel"'), 'Containers dos 3 gráficos ausentes em app/index.html');
+  assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos e link Óptima Tecnologia ausentes no rodapé do WebApp');
+  assert(uiJs.includes('min-w-0') && uiJs.includes('break-words') && uiJs.includes('grid-cols-2'), 'Classes de contenção responsiva mobile ausentes em ui.js');
+  assert(html.includes('id="app-top-navbar"') && html.includes('id="app-mobile-bottom-nav"'), 'Navbar Desktop e Bottom Bar Mobile de módulos ausentes em app/index.html');
+  assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'quotes\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 5 módulos (incluindo Orçamentos) ausentes em app/index.html');
+  assert(html.includes('id="quotes-module-section"') && html.includes('id="quote-modal"') && html.includes('id="quote-modal-body"') && html.includes('id="quote-preview-modal"'), 'Seção e modais roláveis do Módulo de Orçamentos ausentes em app/index.html');
+  assert(html.includes('id="mobile-menu-btn"') && html.includes('id="mobile-drawer-menu"') && html.includes('← Voltar para Agenda'), 'Menu Mobile no topo e botões Voltar ausentes em app/index.html');
+  assert(uiJs.includes('switchTab') && uiJs.includes('initTabs'), 'Funções de roteamento de abas switchTab/initTabs ausentes em ui.js');
+  assert(html.includes('id="client-voucher-modal"'), 'Modal de Comprovante do Cliente ausente');
+  assert(html.includes('window.exportAgendaBackupPdf()'), 'Botão de Backup da Agenda em PDF ausente');
+  assert(css.includes('html:not(.dark)'), 'Estilos de Modo Claro ausentes em styles.css');
+});
+
+test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
+  const sw = readFile('app/sw.js');
+  assert(sw.includes('ms-solucoes-agenda-v1.8.3'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.8.3');
+  const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
+  assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
+  for (const rel of localMatches) {
+    const full = path.join(ROOT, 'app', rel);
+    assert(fs.existsSync(full), `Asset listado no sw.js não existe em /app: ${rel}`);
+  }
+});
+
+// ============================================================================
+// RELATÓRIO FINAL
+// ============================================================================
+console.log('======================================================================');
+console.log('🛡️  MS SOLUÇÕES EM SEGURANÇA — RELATÓRIO DE TESTES AUTOMATIZADOS');
+console.log('======================================================================');
+for (const r of results) {
+  const icon = r.status === 'PASS' ? '✅ [PASS]' : '❌ [FAIL]';
+  console.log(`${icon} (${r.category}) ${r.name}`);
+  if (r.error) {
+    console.log(`   ↳ Erro: ${r.error}`);
+  }
+}
+console.log('----------------------------------------------------------------------');
+console.log(`Total de Testes: ${results.length}  |  Aprovados: ${passed}  |  Falhas: ${failed}`);
+console.log('======================================================================');
+
+if (failed > 0) {
+  process.exit(1);
+}

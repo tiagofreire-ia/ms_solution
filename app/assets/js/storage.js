@@ -1,0 +1,659 @@
+// assets/js/storage.js
+// Gerenciador de Armazenamento Local (Offline-First) + Sincronização em Nuvem MySQL Hostinger
+const StorageManager = (function() {
+  const STORAGE_KEY = 'ms_solucoes_agenda_state_v1';
+  const SESSION_KEY = 'ms_solucoes_admin_logged_in';
+  const TOKEN_KEY = 'ms_solucoes_admin_token';
+  const LOCAL_HASH_KEY = 'ms_solucoes_local_pass_hash';
+
+  function sanitizeSettings(settings) {
+    if (!settings || typeof settings !== 'object') return {};
+    const copy = { ...settings };
+    delete copy.adminPassword;
+    delete copy.adminPasswordHash;
+    delete copy.authSecret;
+    return copy;
+  }
+
+  function getAuthToken() {
+    try {
+      return localStorage.getItem(TOKEN_KEY) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setAuthToken(token) {
+    try {
+      if (token) {
+        localStorage.setItem(TOKEN_KEY, token);
+      } else {
+        localStorage.removeItem(TOKEN_KEY);
+      }
+    } catch (e) {}
+  }
+
+  function getAuthHeaders() {
+    const token = getAuthToken();
+    if (!token) return {};
+    return {
+      'Authorization': `Bearer ${token}`,
+      'X-Admin-Token': token
+    };
+  }
+
+  function getLocalPassHash() {
+    try {
+      return localStorage.getItem(LOCAL_HASH_KEY) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function setLocalPassHash(hash) {
+    try {
+      if (hash) {
+        localStorage.setItem(LOCAL_HASH_KEY, hash);
+      } else {
+        localStorage.removeItem(LOCAL_HASH_KEY);
+      }
+    } catch (e) {}
+  }
+
+  let currentSyncStatus = 'offline'; // 'synced' | 'syncing' | 'offline' | 'error'
+  const syncListeners = [];
+
+  function onSyncStatusChange(fn) {
+    if (typeof fn === 'function') {
+      syncListeners.push(fn);
+      fn(currentSyncStatus);
+    }
+  }
+
+  function notifySyncStatus(status, details) {
+    currentSyncStatus = status;
+    syncListeners.forEach(fn => {
+      try { fn(status, details); } catch (e) {}
+    });
+  }
+
+  function getTodayKey() {
+    const d = new Date();
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function getOffsetDateKey(offsetDays) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
+  function getDefaultSeedAppointments() {
+    const today = getTodayKey();
+    const tomorrow = getOffsetDateKey(1);
+    const now = Date.now();
+    return [
+      {
+        id: 'apt_seed_1',
+        clientName: 'Condomínio Residencial Alvorada',
+        contactName: 'Dr. Carlos Eduardo (Síndico)',
+        phone: '61999991111',
+        regionDf: 'Asa Sul',
+        address: 'SQS 308 Bloco D - Asa Sul',
+        serviceType: 'Portaria Remota — Vistoria & Projeto',
+        dateKey: today,
+        timeSlot: '09:30',
+        durationMin: 90,
+        technician: 'Gestor / Dono MS Soluções',
+        price: 0,
+        priority: 'alta',
+        status: 'scheduled',
+        notes: 'Vistoria completa das eclusas de pedestres, garagem e central de interfone IP.',
+        updatedAt: now - 3600000
+      },
+      {
+        id: 'apt_seed_2',
+        clientName: 'Distribuidora Planalto Logística',
+        contactName: 'Mariana Silveira (Diretora)',
+        phone: '61999992222',
+        regionDf: 'Taguatinga',
+        address: 'QI 12 Lote 45 - Setor Industrial Taguatinga',
+        serviceType: 'Controle de Acesso Facial & Biométrico',
+        dateKey: today,
+        timeSlot: '14:00',
+        durationMin: 120,
+        technician: 'Equipe Técnica 02 (Águas Claras & Taguatinga)',
+        price: 2400,
+        priority: 'normal',
+        status: 'in_progress',
+        notes: 'Homologação de 2 terminais faciais com anti-clonagem e integração LPR na doca.',
+        updatedAt: now - 1800000
+      },
+      {
+        id: 'apt_seed_3',
+        clientName: 'Edifício Premiere Residence',
+        contactName: 'Roberto Mendes (Conselho)',
+        phone: '61999993333',
+        regionDf: 'Águas Claras',
+        address: 'Av. das Castanheiras Rua 24 Norte - Águas Claras',
+        serviceType: 'Manutenção Preventiva Trimestral',
+        dateKey: today,
+        timeSlot: '16:30',
+        durationMin: 90,
+        technician: 'Equipe Tática 01 (Plano Piloto & Lagos)',
+        price: 480,
+        priority: 'normal',
+        status: 'completed',
+        notes: 'Teste de autonomia do banco de baterias do nobreak e limpeza das Speed Domes.',
+        updatedAt: now - 900000
+      },
+      {
+        id: 'apt_seed_4',
+        clientName: 'Mansão Lago Sul QL 10',
+        contactName: 'Sr. Henrique Vasconcelos',
+        phone: '61999994444',
+        regionDf: 'Lago Sul',
+        address: 'SHIS QL 10 Conjunto 4 - Lago Sul',
+        serviceType: 'Monitoramento CFTV 24h & IA',
+        dateKey: tomorrow,
+        timeSlot: '10:00',
+        durationMin: 120,
+        technician: 'Gestor / Dono MS Soluções',
+        price: 1850,
+        priority: 'alta',
+        status: 'scheduled',
+        notes: 'Configuração de cerca virtual perimetral com alerta direto na Central NOC 24/7.',
+        updatedAt: now - 600000
+      }
+    ];
+  }
+
+  function getDefaultSeedQuotes() {
+    const today = getTodayKey();
+    const valid15 = getOffsetDateKey(15);
+    const now = Date.now();
+    return [
+      {
+        id: 'quo_seed_1',
+        code: 'PROP-2026-0101',
+        appointmentId: 'apt_seed_1',
+        clientName: 'Condomínio Residencial Alvorada',
+        contactName: 'Dr. Carlos Eduardo (Síndico)',
+        phone: '61999991111',
+        regionDf: 'Asa Sul',
+        address: 'SQS 308 Bloco D - Asa Sul',
+        serviceType: 'Portaria Remota — Vistoria & Projeto',
+        status: 'sent',
+        createdAtKey: today,
+        validUntilKey: valid15,
+        paymentTerms: '50% na Aprovação + 50% na Entrega / Homologação (PIX ou Boleto)',
+        warrantyMonths: 12,
+        items: [
+          {
+            id: 'qi_1',
+            name: 'Kit Portaria Remota IP Completa (Central SIP + Interfonia + Eclusa)',
+            qty: 1,
+            unitPrice: 4800,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_2',
+            name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
+            qty: 2,
+            unitPrice: 1490,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_3',
+            name: 'Nobreak Senoidal Tático + Banco de Baterias Autonomia 6h',
+            qty: 1,
+            unitPrice: 1250,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_4',
+            name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
+            qty: 1,
+            unitPrice: 950,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_5',
+            name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
+            qty: 1,
+            unitPrice: 690,
+            billingType: 'monthly'
+          }
+        ],
+        subtotal: 9980,
+        discount: 480,
+        totalValue: 9500,
+        monthlyFee: 690,
+        notes: 'Projeto completo para 2 acessos de pedestres e 1 eclusa veicular com link redundante NOC 24/7.',
+        updatedAt: now - 2400000
+      },
+      {
+        id: 'quo_seed_2',
+        code: 'PROP-2026-0102',
+        appointmentId: 'apt_seed_2',
+        clientName: 'Distribuidora Planalto Logística',
+        contactName: 'Mariana Silveira (Diretora)',
+        phone: '61999992222',
+        regionDf: 'Taguatinga',
+        address: 'QI 12 Lote 45 - Setor Industrial Taguatinga',
+        serviceType: 'Controle de Acesso Facial & Biométrico',
+        status: 'approved',
+        createdAtKey: today,
+        validUntilKey: valid15,
+        paymentTerms: 'À Vista no PIX com 7% de Desconto Especial',
+        warrantyMonths: 12,
+        items: [
+          {
+            id: 'qi_21',
+            name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
+            qty: 1,
+            unitPrice: 1490,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_22',
+            name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
+            qty: 1,
+            unitPrice: 950,
+            billingType: 'one_time'
+          }
+        ],
+        subtotal: 2440,
+        discount: 40,
+        totalValue: 2400,
+        monthlyFee: 0,
+        notes: 'Proposta aprovada pela diretoria. Instalação e homologação na doca principal.',
+        updatedAt: now - 1500000
+      },
+      {
+        id: 'quo_seed_3',
+        code: 'PROP-2026-0103',
+        appointmentId: '',
+        clientName: 'Condomínio Villa Lobos Residence',
+        contactName: ' Dra. Patrícia Nogueira (Síndica)',
+        phone: '61999995555',
+        regionDf: 'Sudoeste / Octogonal',
+        address: 'SQSW 304 Bloco G - Sudoeste',
+        serviceType: 'Monitoramento CFTV 24h & IA',
+        status: 'draft',
+        createdAtKey: today,
+        validUntilKey: valid15,
+        paymentTerms: 'Parcelado em até 6x Sem Juros (Boleto Condominial / Cartão)',
+        warrantyMonths: 12,
+        items: [
+          {
+            id: 'qi_31',
+            name: 'Kit CFTV 8 Câmeras IP Full HD/IA + NVR + HD Purple 2TB',
+            qty: 1,
+            unitPrice: 3450,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_32',
+            name: 'Câmera Speed Dome / Leitura de Placas LPR Perimetral',
+            qty: 1,
+            unitPrice: 1650,
+            billingType: 'one_time'
+          },
+          {
+            id: 'qi_33',
+            name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
+            qty: 1,
+            unitPrice: 690,
+            billingType: 'monthly'
+          }
+        ],
+        subtotal: 5100,
+        discount: 250,
+        totalValue: 4850,
+        monthlyFee: 690,
+        notes: 'Modernização do CFTV perimetral com leitura LPR na portaria de veículos.',
+        updatedAt: now - 500000
+      }
+    ];
+  }
+
+  function getInitialState() {
+    return {
+      isAuthenticated: localStorage.getItem(SESSION_KEY) === 'true',
+      selectedDateKey: getTodayKey(),
+      statusFilter: 'all',
+      regionFilter: 'all',
+      searchQuery: '',
+      quoteStatusFilter: 'all',
+      quoteSearchQuery: '',
+      appointments: getDefaultSeedAppointments(),
+      quotes: getDefaultSeedQuotes(),
+      deletedIds: [],
+      settings: {
+        ownerName: APP_CONSTANTS.OWNER_NAME,
+        companyPhone: APP_CONSTANTS.COMPANY_WHATSAPP,
+        alarmLeadMinutes: 15,
+        services: [...APP_CONSTANTS.DEFAULT_SERVICES],
+        technicians: [...APP_CONSTANTS.DEFAULT_TECHNICIANS]
+      },
+      lastUpdated: Date.now()
+    };
+  }
+
+  function loadState() {
+    const state = getInitialState();
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.appointments)) {
+          state.appointments = parsed.appointments;
+        }
+        if (Array.isArray(parsed.quotes)) {
+          state.quotes = parsed.quotes;
+        }
+        if (Array.isArray(parsed.deletedIds)) {
+          state.deletedIds = parsed.deletedIds;
+        }
+        if (parsed.settings && typeof parsed.settings === 'object') {
+          const cleanParsedSettings = sanitizeSettings(parsed.settings);
+          state.settings = {
+            ...state.settings,
+            ...cleanParsedSettings,
+            services: Array.isArray(cleanParsedSettings.services) && cleanParsedSettings.services.length > 0
+              ? cleanParsedSettings.services
+              : state.settings.services,
+            technicians: Array.isArray(cleanParsedSettings.technicians) && cleanParsedSettings.technicians.length > 0
+              ? cleanParsedSettings.technicians
+              : state.settings.technicians
+          };
+        }
+        if (parsed.lastUpdated) {
+          state.lastUpdated = parsed.lastUpdated;
+        }
+      } catch (e) {
+        console.warn('Falha ao ler estado local:', e);
+      }
+    }
+    state.isAuthenticated = localStorage.getItem(SESSION_KEY) === 'true';
+    return state;
+  }
+
+  let pushTimer = null;
+  function saveState(state, options = {}) {
+    if (!state) return;
+    try {
+      state.lastUpdated = Date.now();
+      const payload = {
+        appointments: state.appointments || [],
+        quotes: state.quotes || [],
+        deletedIds: state.deletedIds || [],
+        settings: sanitizeSettings(state.settings || {}),
+        lastUpdated: state.lastUpdated
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      if (!options.skipRemote) {
+        pushToServer(payload);
+      }
+    } catch (e) {
+      console.error('Erro ao salvar estado:', e);
+    }
+  }
+
+  function pushToServer(payload) {
+    if (!isAuthenticated()) return;
+    notifySyncStatus('syncing');
+    if (pushTimer) clearTimeout(pushTimer);
+    pushTimer = setTimeout(() => {
+      fetch('api.php?action=save_state', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-cache, no-store',
+          ...getAuthHeaders()
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(res => {
+          if (res.status === 401) {
+            setAuthenticated(false);
+            throw new Error('HTTP 401');
+          }
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then(data => {
+          if (data && data.success) {
+            notifySyncStatus('synced');
+          } else {
+            notifySyncStatus('error', data ? data.error : 'Erro desconhecido');
+          }
+        })
+        .catch(() => {
+          notifySyncStatus('offline');
+        });
+    }, 60);
+  }
+
+  function mergeServerData(localState, serverData) {
+    if (!serverData) return { merged: localState, changed: false };
+
+    let changed = false;
+    const deletedSet = new Set([
+      ...(localState.deletedIds || []),
+      ...(serverData.deletedIds || [])
+    ]);
+
+    if (deletedSet.size !== (localState.deletedIds || []).length) {
+      localState.deletedIds = Array.from(deletedSet);
+      changed = true;
+    }
+
+    const aptMap = new Map();
+    (localState.appointments || []).forEach(item => {
+      if (item && item.id && !deletedSet.has(item.id)) {
+        aptMap.set(String(item.id), item);
+      }
+    });
+
+    let serverHasItems = false;
+    (serverData.appointments || []).forEach(remoteApt => {
+      if (!remoteApt || !remoteApt.id) return;
+      serverHasItems = true;
+      const id = String(remoteApt.id);
+      if (deletedSet.has(id)) return;
+
+      const localApt = aptMap.get(id);
+      const remoteTs = Number(remoteApt.updatedAt) || 0;
+      const localTs = localApt ? (Number(localApt.updatedAt) || 0) : -1;
+
+      if (!localApt || remoteTs > localTs) {
+        aptMap.set(id, remoteApt);
+        changed = true;
+      }
+    });
+
+    const mergedAppointments = Array.from(aptMap.values()).sort((a, b) => {
+      const cmpDate = String(a.dateKey || '').localeCompare(String(b.dateKey || ''));
+      if (cmpDate !== 0) return cmpDate;
+      return String(a.timeSlot || '').localeCompare(String(b.timeSlot || ''));
+    });
+
+    if (JSON.stringify(mergedAppointments) !== JSON.stringify(localState.appointments || [])) {
+      localState.appointments = mergedAppointments;
+      changed = true;
+    }
+
+    // Mescla Orçamentos / Propostas Comerciais (quotes)
+    const quoteMap = new Map();
+    (localState.quotes || []).forEach(q => {
+      if (q && q.id && !deletedSet.has(q.id)) {
+        quoteMap.set(String(q.id), q);
+      }
+    });
+
+    (serverData.quotes || []).forEach(remoteQuote => {
+      if (!remoteQuote || !remoteQuote.id) return;
+      serverHasItems = true;
+      const id = String(remoteQuote.id);
+      if (deletedSet.has(id)) return;
+
+      const localQuote = quoteMap.get(id);
+      const remoteTs = Number(remoteQuote.updatedAt) || 0;
+      const localTs = localQuote ? (Number(localQuote.updatedAt) || 0) : -1;
+
+      if (!localQuote || remoteTs > localTs) {
+        quoteMap.set(id, remoteQuote);
+        changed = true;
+      }
+    });
+
+    const mergedQuotes = Array.from(quoteMap.values()).sort((a, b) => {
+      return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+    });
+
+    if (JSON.stringify(mergedQuotes) !== JSON.stringify(localState.quotes || [])) {
+      localState.quotes = mergedQuotes;
+      changed = true;
+    }
+
+    if (serverData.settings && typeof serverData.settings === 'object') {
+      const cleanRemoteSettings = sanitizeSettings(serverData.settings);
+      const remoteCfgStr = JSON.stringify(cleanRemoteSettings);
+      const localCfgStr = JSON.stringify(sanitizeSettings(localState.settings));
+      if (remoteCfgStr !== localCfgStr) {
+        localState.settings = {
+          ...sanitizeSettings(localState.settings),
+          ...cleanRemoteSettings
+        };
+        changed = true;
+      }
+    }
+
+    // Se o banco no servidor estava vazio mas temos dados locais iniciais, envia para o banco
+    if (!serverHasItems && (mergedAppointments.length > 0 || mergedQuotes.length > 0)) {
+      pushToServer({
+        appointments: localState.appointments,
+        quotes: localState.quotes,
+        deletedIds: localState.deletedIds,
+        settings: localState.settings,
+        lastUpdated: Date.now()
+      });
+    }
+
+    if (changed) {
+      saveState(localState, { skipRemote: true });
+    }
+
+    return { merged: localState, changed };
+  }
+
+  function fetchServerState(callback) {
+    if (!isAuthenticated()) return;
+    fetch(`api.php?action=load&_t=${Date.now()}`, {
+      cache: 'no-store',
+      headers: {
+        'Cache-Control': 'no-cache, no-store, must-revalidate',
+        'Pragma': 'no-cache',
+        ...getAuthHeaders()
+      }
+    })
+      .then(res => {
+        if (res.status === 401) {
+          setAuthenticated(false);
+          throw new Error('HTTP 401');
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(data => {
+        if (data && data.success) {
+          notifySyncStatus('synced');
+          const current = loadState();
+          const { merged, changed } = mergeServerData(current, data);
+          if (typeof callback === 'function') {
+            callback(merged, changed);
+          }
+        } else {
+          notifySyncStatus('error', data?.error);
+        }
+      })
+      .catch(() => {
+        notifySyncStatus('offline');
+      });
+  }
+
+  function setAuthenticated(isAuth, token) {
+    if (isAuth) {
+      localStorage.setItem(SESSION_KEY, 'true');
+      if (typeof token === 'string' && token) {
+        setAuthToken(token);
+      }
+    } else {
+      localStorage.removeItem(SESSION_KEY);
+      setAuthToken('');
+    }
+  }
+
+  function isAuthenticated() {
+    return localStorage.getItem(SESSION_KEY) === 'true';
+  }
+
+  function exportBackupJson(state) {
+    return JSON.stringify({
+      app: APP_CONSTANTS.APP_NAME,
+      version: APP_CONSTANTS.VERSION,
+      exportedAt: new Date().toISOString(),
+      appointments: state.appointments || [],
+      quotes: state.quotes || [],
+      settings: sanitizeSettings(state.settings || {})
+    }, null, 2);
+  }
+
+  function importBackupJson(rawJson, state) {
+    try {
+      const parsed = JSON.parse(rawJson);
+      if (!parsed || !Array.isArray(parsed.appointments)) {
+        return { success: false, error: 'Arquivo JSON inválido.' };
+      }
+      state.appointments = parsed.appointments;
+      if (Array.isArray(parsed.quotes)) {
+        state.quotes = parsed.quotes;
+      }
+      if (parsed.settings && typeof parsed.settings === 'object') {
+        state.settings = { ...sanitizeSettings(state.settings), ...sanitizeSettings(parsed.settings) };
+      }
+      saveState(state);
+      return { success: true };
+    } catch (e) {
+      return { success: false, error: e.message };
+    }
+  }
+
+  return {
+    getTodayKey,
+    getOffsetDateKey,
+    loadState,
+    saveState,
+    fetchServerState,
+    onSyncStatusChange,
+    setAuthenticated,
+    isAuthenticated,
+    getAuthToken,
+    setAuthToken,
+    getAuthHeaders,
+    getLocalPassHash,
+    setLocalPassHash,
+    exportBackupJson,
+    importBackupJson
+  };
+})();
+
+window.StorageManager = StorageManager;

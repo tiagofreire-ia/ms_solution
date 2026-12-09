@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 840" width="1320" height="840" style="background:#ffffff;font-family:'Plus Jakarta Sans','Segoe UI',system-ui,-apple-system,sans-serif;">
+  <defs>
+    <filter id="softShadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1d70b8"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+
+  <!-- Fundo Branco Limpo com Borda Sutil -->
+  <rect width="1320" height="840" fill="#ffffff"/>
+  <rect x="12" y="12" width="1296" height="816" rx="14" fill="none" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Cabeçalho Superior + Caixa Legend (Estilo Ref 2) -->
+  <g>
+    <!-- Caixa Legend no Canto Superior Esquerdo -->
+    <rect x="28" y="24" width="245" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.4" filter="url(#softShadow)"/>
+    <text x="150" y="43" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">Legend &amp; Notação</text>
+    <line x1="40" y1="50" x2="260" y2="50" stroke="#e2e8f0" stroke-width="1"/>
+
+    <circle cx="48" cy="66" r="8" fill="#059669"/>
+    <text x="48" y="70" text-anchor="middle" fill="#ffffff" font-size="9">🔒</text>
+    <text x="64" y="70" fill="#334155" font-size="11" font-weight="600">Segurança / Login Único / VAPID</text>
+
+    <circle cx="48" cy="88" r="8" fill="#0284c7"/>
+    <text x="48" y="92" text-anchor="middle" fill="#ffffff" font-size="9">⚡</text>
+    <text x="64" y="92" fill="#334155" font-size="11" font-weight="600">Offline-First (0ms) + Sync MySQL 4s</text>
+
+    <polygon points="48,103 56,117 40,117" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+    <text x="48" y="115" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="900">!</text>
+    <text x="64" y="115" fill="#334155" font-size="11" font-weight="600">Isolamento Domínio vs Subdomínio</text>
+
+    <!-- Título Central do Diagrama -->
+    <text x="670" y="42" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="800" letter-spacing="1.4">DIAGRAMA 02 • C4 MODEL (NÍVEL 2 — CONTÊINERES) &amp; UML DEPLOYMENT 3D</text>
+    <text x="670" y="66" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="900">Arquitetura de Contêineres, Storage &amp; Implantação (Domínio Principal vs. Subdomínio)</text>
+    <line x1="430" y1="75" x2="910" y2="75" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="670" y="92" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="600">Representação física e lógica em nós 3D («device», «execution environment», «component», «storage» e «protocol»)</text>
+
+    <!-- Caixa de Propósito da Arquitetura & Resultados Pretendidos (Canto Superior Direito) -->
+    <rect x="955" y="24" width="335" height="106" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" filter="url(#softShadow)"/>
+    <text x="970" y="43" fill="#0f172a" font-size="11.5" font-weight="800">🎯 Propósito &amp; Resultados Pretendidos</text>
+    <line x1="968" y1="50" x2="1276" y2="50" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="970" y="68" fill="#334155" font-size="10.5"><tspan font-weight="800">Propósito:</tspan> Mapear onde cada arquivo, storage e banco roda na Hostinger.</text>
+    <text x="970" y="88" fill="#0f766e" font-size="10.5"><tspan font-weight="800">Resultado 1:</tspan> Deploy por upload direto de ZIP sem servidor VPS/Node</text>
+    <text x="970" y="106" fill="#0f766e" font-size="10.5"><tspan font-weight="800">Resultado 2:</tspan> Resiliência Offline-First com LocalStorage + Service Worker</text>
+    <text x="970" y="122" fill="#64748b" font-size="9.5" font-weight="700">MS Soluções • SemVer v1.4.0 • SpecKit Docs-as-Code</text>
+  </g>
+
+  <!-- Corpo do Diagrama -->
+  <g>
+    
+    <!-- NÓ 3D 1: DISPOSITIVO DO CLIENTE / VISITANTE -->
+    
+    <g>
+      <!-- Topo 3D -->
+      <polygon points="34,170 52,152 397,152 379,170" fill="#e5e7eb" stroke="#374151" stroke-width="1.5"/>
+      <!-- Lateral Direita 3D -->
+      <polygon points="379,170 397,152 397,647 379,665" fill="#d1d5db" stroke="#374151" stroke-width="1.5"/>
+      <!-- Face Frontal -->
+      <rect x="34" y="170" width="345" height="495" fill="#f8fafc" stroke="#374151" stroke-width="1.6"/>
+      <text x="206.5" y="190" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">«device»</text>
+      <text x="206.5" y="207" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="800">Dispositivo do Cliente / Síndico</text>
+    </g>
+  
+    
+    <g>
+      <!-- Topo 3D -->
+      <polygon points="52,235 64,223 372,223 360,235" fill="#dbeafe" stroke="#1d70b8" stroke-width="1.5"/>
+      <!-- Lateral Direita 3D -->
+      <polygon points="360,235 372,223 372,633 360,645" fill="#bfdbfe" stroke="#1d70b8" stroke-width="1.5"/>
+      <!-- Face Frontal -->
+      <rect x="52" y="235" width="308" height="410" fill="#eff6ff" stroke="#1d70b8" stroke-width="1.6"/>
+      <text x="206" y="255" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">«execution environment»</text>
+      <text x="206" y="272" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="800">Browser Web / Mobile (HTTPS)</text>
+    </g>
+  
+
+    <!-- Artifact Landing Page -->
+    <rect x="72" y="295" width="268" height="72" rx="5" fill="#ffffff" stroke="#1d70b8" stroke-width="1.8"/>
+    <text x="206" y="316" text-anchor="middle" fill="#1d70b8" font-size="10.5" font-weight="700">«artifact» Domínio Principal</text>
+    <text x="206" y="335" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">landingpage.com.br (/landing)</text>
+    <text x="206" y="353" text-anchor="middle" fill="#475569" font-size="10.5">landing/index.html + favicon.svg</text>
+
+    <line x1="206" y1="367" x2="206" y2="402" stroke="#1d70b8" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrowBlue)"/>
+    <text x="246" y="388" fill="#1d70b8" font-size="10" font-weight="700">«manifests»</text>
+
+    
+    <g>
+      <rect x="82" y="408" width="252" height="52" fill="#ffffff" stroke="#1d70b8" stroke-width="1.5"/>
+      <rect x="72" y="418" width="20" height="10" fill="#ffffff" stroke="#1d70b8" stroke-width="1.4"/>
+      <rect x="72" y="434" width="20" height="10" fill="#ffffff" stroke="#1d70b8" stroke-width="1.4"/>
+      <text x="213" y="429" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» Conversão</text>
+      <text x="213" y="446" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">Vitrine CFTV/Portaria &amp; CTAs</text>
+    </g>
+  
+    
+    <g>
+      <rect x="82" y="472" width="252" height="52" fill="#ffffff" stroke="#1d70b8" stroke-width="1.5"/>
+      <rect x="72" y="482" width="20" height="10" fill="#ffffff" stroke="#1d70b8" stroke-width="1.4"/>
+      <rect x="72" y="498" width="20" height="10" fill="#ffffff" stroke="#1d70b8" stroke-width="1.4"/>
+      <text x="213" y="493" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» Redirecionamento</text>
+      <text x="213" y="510" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">Botão Admin -&gt; app.dominio</text>
+    </g>
+  
+    
+    <g transform="translate(138, 538)" filter="url(#softShadow)">
+      <path d="M 0 13 L 0 73 A 69 13 0 0 0 138 73 L 138 13 Z" fill="#dbeafe" stroke="#1d70b8" stroke-width="2"/>
+      <ellipse cx="69" cy="13" rx="69" ry="13" fill="#dbeafe" stroke="#1d70b8" stroke-width="2"/>
+      <path d="M 0 27 A 69 13 0 0 0 138 27" fill="none" stroke="#1d70b8" stroke-width="1.4" stroke-opacity="0.6"/>
+      <text x="69" y="49" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="800">LocalStorage</text>
+      <text x="69" y="66" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">ms_solucoes_theme</text>
+    </g>
+  
+
+    <!-- NÓ 3D 2: DISPOSITIVO DO DONO (WEBAPP PWA INSTALADO) -->
+    
+    <g>
+      <!-- Topo 3D -->
+      <polygon points="422,170 440,152 905,152 887,170" fill="#e5e7eb" stroke="#374151" stroke-width="1.5"/>
+      <!-- Lateral Direita 3D -->
+      <polygon points="887,170 905,152 905,647 887,665" fill="#d1d5db" stroke="#374151" stroke-width="1.5"/>
+      <!-- Face Frontal -->
+      <rect x="422" y="170" width="465" height="495" fill="#f8fafc" stroke="#374151" stroke-width="1.6"/>
+      <text x="654.5" y="190" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">«device»</text>
+      <text x="654.5" y="207" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="800">Smartphone / PC do Dono (Admin)</text>
+    </g>
+  
+    
+    <g>
+      <!-- Topo 3D -->
+      <polygon points="440,235 452,223 880,223 868,235" fill="#dcfce7" stroke="#0d9488" stroke-width="1.5"/>
+      <!-- Lateral Direita 3D -->
+      <polygon points="868,235 880,223 880,633 868,645" fill="#bbf7d0" stroke="#0d9488" stroke-width="1.5"/>
+      <!-- Face Frontal -->
+      <rect x="440" y="235" width="428" height="410" fill="#f0fdf4" stroke="#0d9488" stroke-width="1.6"/>
+      <text x="654" y="255" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">«execution environment»</text>
+      <text x="654" y="272" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="800">PWA Standalone + Service Worker (sw.js)</text>
+    </g>
+  
+
+    <rect x="460" y="290" width="388" height="58" rx="5" fill="#ffffff" stroke="#0d9488" stroke-width="1.8"/>
+    <text x="654" y="309" text-anchor="middle" fill="#0d9488" font-size="10.5" font-weight="700">«artifact» Subdomínio Privado do Dono</text>
+    <text x="654" y="328" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">app.landingpage.com.br (/app/index.html)</text>
+
+    
+    <g>
+      <rect x="468" y="362" width="182" height="48" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <rect x="458" y="372" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <rect x="458" y="388" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <text x="564" y="383" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» Auth</text>
+      <text x="564" y="400" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">auth.js (Login Único)</text>
+    </g>
+  
+    
+    <g>
+      <rect x="666" y="362" width="182" height="48" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <rect x="656" y="372" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <rect x="656" y="388" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <text x="762" y="383" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» Agenda</text>
+      <text x="762" y="400" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">appointments.js</text>
+    </g>
+  
+    
+    <g>
+      <rect x="468" y="420" width="182" height="48" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <rect x="458" y="430" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <rect x="458" y="446" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <text x="564" y="441" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» KPIs/RAs</text>
+      <text x="564" y="458" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">dashboard.js &amp; ui.js</text>
+    </g>
+  
+    
+    <g>
+      <rect x="666" y="420" width="182" height="48" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <rect x="656" y="430" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <rect x="656" y="446" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <text x="762" y="441" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» PDF/PNG</text>
+      <text x="762" y="458" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">reports.js (Canvas/PDF)</text>
+    </g>
+  
+    
+    <g>
+      <rect x="468" y="478" width="182" height="48" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <rect x="458" y="488" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <rect x="458" y="504" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <text x="564" y="499" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» Alertas</text>
+      <text x="564" y="516" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">alarms.js &amp; audio.js</text>
+    </g>
+  
+    
+    <g>
+      <rect x="666" y="478" width="182" height="48" fill="#ffffff" stroke="#0d9488" stroke-width="1.5"/>
+      <rect x="656" y="488" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <rect x="656" y="504" width="20" height="10" fill="#ffffff" stroke="#0d9488" stroke-width="1.4"/>
+      <text x="762" y="499" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» WebPush</text>
+      <text x="762" y="516" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">push.js &amp; services.js</text>
+    </g>
+  
+
+    <!-- 2 Cilindros de Storage Local no Aparelho do Dono -->
+    
+    <g transform="translate(475, 540)" filter="url(#softShadow)">
+      <path d="M 0 13 L 0 75 A 82.5 13 0 0 0 165 75 L 165 13 Z" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+      <ellipse cx="82.5" cy="13" rx="82.5" ry="13" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+      <path d="M 0 27 A 82.5 13 0 0 0 165 27" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-opacity="0.6"/>
+      <text x="82.5" y="50" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="800">LocalStorage (0ms)</text>
+      <text x="82.5" y="67" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">ms_solucoes_agenda_v1</text>
+    </g>
+  
+    
+    <g transform="translate(668, 540)" filter="url(#softShadow)">
+      <path d="M 0 13 L 0 75 A 82.5 13 0 0 0 165 75 L 165 13 Z" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+      <ellipse cx="82.5" cy="13" rx="82.5" ry="13" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+      <path d="M 0 27 A 82.5 13 0 0 0 165 27" fill="none" stroke="#0d9488" stroke-width="1.4" stroke-opacity="0.6"/>
+      <text x="82.5" y="50" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="800">Cache Storage PWA</text>
+      <text x="82.5" y="67" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">ms-solucoes-v1.4.0</text>
+    </g>
+  
+
+    <!-- NÓ 3D 3: SERVIDOR HOSPEDAGEM HOSTINGER (PHP + MYSQL) -->
+    
+    <g>
+      <!-- Topo 3D -->
+      <polygon points="930,170 948,152 1303,152 1285,170" fill="#e5e7eb" stroke="#374151" stroke-width="1.5"/>
+      <!-- Lateral Direita 3D -->
+      <polygon points="1285,170 1303,152 1303,647 1285,665" fill="#d1d5db" stroke="#374151" stroke-width="1.5"/>
+      <!-- Face Frontal -->
+      <rect x="930" y="170" width="355" height="495" fill="#f8fafc" stroke="#374151" stroke-width="1.6"/>
+      <text x="1107.5" y="190" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">«device» Shared Hosting Server</text>
+      <text x="1107.5" y="207" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="800">Hostinger Cloud (Linux / LiteSpeed)</text>
+    </g>
+  
+    
+    <g>
+      <!-- Topo 3D -->
+      <polygon points="948,235 960,223 1278,223 1266,235" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+      <!-- Lateral Direita 3D -->
+      <polygon points="1266,235 1278,223 1278,398 1266,410" fill="#c7d2fe" stroke="#4f46e5" stroke-width="1.5"/>
+      <!-- Face Frontal -->
+      <rect x="948" y="235" width="318" height="175" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.6"/>
+      <text x="1107" y="255" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">«execution environment»</text>
+      <text x="1107" y="272" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="800">PHP 8.x Runtime + OpenSSL + PDO</text>
+    </g>
+  
+
+    
+    <g>
+      <rect x="970" y="292" width="278" height="50" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+      <rect x="960" y="302" width="20" height="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4"/>
+      <rect x="960" y="318" width="20" height="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4"/>
+      <text x="1114" y="313" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» REST &amp; Sync Gateway</text>
+      <text x="1114" y="330" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">app/api.php (Auto-DDL &amp; Merge)</text>
+    </g>
+  
+    
+    <g>
+      <rect x="970" y="350" width="278" height="48" fill="#ffffff" stroke="#4f46e5" stroke-width="1.5"/>
+      <rect x="960" y="360" width="20" height="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4"/>
+      <rect x="960" y="376" width="20" height="10" fill="#ffffff" stroke="#4f46e5" stroke-width="1.4"/>
+      <text x="1114" y="371" text-anchor="middle" fill="#4b5563" font-size="10.5">«component» Push Dispatcher</text>
+      <text x="1114" y="388" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">RFC 8291 aes128gcm + VAPID</text>
+    </g>
+  
+
+    
+    <g>
+      <!-- Topo 3D -->
+      <polygon points="948,432 960,420 1278,420 1266,432" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <!-- Lateral Direita 3D -->
+      <polygon points="1266,432 1278,420 1278,633 1266,645" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+      <!-- Face Frontal -->
+      <rect x="948" y="432" width="318" height="213" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+      <text x="1107" y="452" text-anchor="middle" fill="#374151" font-size="11" font-weight="600">«execution environment»</text>
+      <text x="1107" y="469" text-anchor="middle" fill="#111827" font-size="13.5" font-weight="800">MySQL Server 8.0 (localhost:3306)</text>
+    </g>
+  
+
+    
+    <g>
+      <rect x="970" y="486" width="278" height="44" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="960" y="496" width="20" height="10" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="960" y="512" width="20" height="10" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+      <text x="1114" y="507" text-anchor="middle" fill="#4b5563" font-size="10.5">«table» InnoDB utf8mb4</text>
+      <text x="1114" y="524" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">ms_appointments (Agenda DF)</text>
+    </g>
+  
+    
+    <g>
+      <rect x="970" y="538" width="278" height="44" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="960" y="548" width="20" height="10" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="960" y="564" width="20" height="10" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+      <text x="1114" y="559" text-anchor="middle" fill="#4b5563" font-size="10.5">«table» InnoDB utf8mb4</text>
+      <text x="1114" y="576" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">ms_app_settings (Admin/Catálogo)</text>
+    </g>
+  
+    
+    <g>
+      <rect x="970" y="590" width="278" height="44" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
+      <rect x="960" y="600" width="20" height="10" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="960" y="616" width="20" height="10" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+      <text x="1114" y="611" text-anchor="middle" fill="#4b5563" font-size="10.5">«table» InnoDB utf8mb4</text>
+      <text x="1114" y="628" text-anchor="middle" fill="#111827" font-size="12" font-weight="800">ms_push_subscriptions (VAPID)</text>
+    </g>
+  
+
+    <!-- BARRAS DE PROTOCOLO INFERIORES (Estilo Ref 3) -->
+    <path d="M 206 665 L 206 725 L 640 725 L 640 665" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="315" y="704" width="215" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="422" y="720" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">«protocol»</text>
+    <text x="422" y="736" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">HTTPS Redirect (app.dominio)</text>
+
+    <path d="M 670 665 L 670 725 L 1105 725 L 1105 665" fill="none" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="755" y="704" width="270" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="890" y="720" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">«protocol»</text>
+    <text x="890" y="736" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">HTTPS REST JSON (4s) + PDO TCP 3306</text>
+
+    <!-- Anotação Inferior -->
+    
+    <g filter="url(#softShadow)">
+      <polygon points="34,752 1270,752 1284,766 1284,818 34,818" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+      <polygon points="1270,752 1270,766 1284,766" fill="#fde047" stroke="#3b82f6" stroke-width="1.2"/>
+      <text x="46" y="772" fill="#854d0e" font-size="11" font-weight="800">📋 Decisão Arquitetural de Implantação (Domínio Único + Subdomínio no Mesmo Repositório)</text>
+      <text x="46" y="789" fill="#713f12" font-size="10.5" font-weight="500">• A pasta /landing é hospedada em public_html/ (landingpage.com.br) e a pasta /app é hospedada em public_html/app/ (app.landingpage.com.br).</text><text x="46" y="804" fill="#713f12" font-size="10.5" font-weight="500">• Ambas compartilham o mesmo tema visual (Dark/Light), porém o banco MySQL só é manipulado pelo painel autenticado do Dono via app/api.php.</text>
+    </g>
+  
+  
+  </g>
+</svg>

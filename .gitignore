@@ -1,0 +1,19 @@
+# Ambientes locais e pastas de agentes/IDE
+.gemini/
+.claude/
+.cursor/
+.vscode/
+.idea/
+node_modules/
+
+# Credenciais, segredos e pacotes de deploy (NUNCA versionar)
+app/config.php
+.env
+.env.*
+*-deploy.zip
+
+# Arquivos temporários do Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
