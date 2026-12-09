@@ -13,7 +13,7 @@
   --lg-surface-light: rgba(255, 255, 255, 0.72);
   --lg-surface-light-hover: rgba(255, 255, 255, 0.86);
 
-  --lg-border-dark: rgba(255, 255, 255, 0.09);
+  --lg-border-dark: rgba(255, 255, 255, 0.08);
   --lg-border-specular: rgba(255, 255, 255, 0.16);
   --lg-border-cyan-reflect: rgba(0, 180, 216, 0.18);
   --lg-border-light: rgba(15, 23, 42, 0.08);
@@ -61,10 +61,14 @@ html:not(.dark) body {
     radial-gradient(ellipse 56% 44% at 50% 90%, rgba(16, 185, 129, 0.06) 0%, transparent 64%);
 }
 
-/* Tipografia óptica estilo Apple */
+/* Tipografia óptica estilo Apple & ícones vetoriais com traço fino */
 h1, h2, h3 {
   letter-spacing: -0.024em;
   font-optical-sizing: auto;
+}
+
+.lucide {
+  stroke-width: 1.75;
 }
 
 .tabular-nums {
@@ -495,6 +499,68 @@ html:not(.dark) .radar-grid {
 }
 .faq-chevron {
   transition: transform 0.25s var(--lg-ease-fluid);
+}
+
+/* Botão Flutuante Voltar ao Topo (Liquid Glass) */
+.scroll-top-fab {
+  background: linear-gradient(145deg, rgba(16, 30, 48, 0.72), rgba(8, 17, 30, 0.58));
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 16px 32px -12px rgba(0, 0, 0, 0.55);
+  transition: opacity 0.28s var(--lg-ease-fluid), transform 0.28s var(--lg-ease-fluid), border-color 0.22s ease, color 0.22s ease;
+}
+
+.scroll-top-fab:hover {
+  border-color: rgba(0, 180, 216, 0.35);
+  color: #67e8f9;
+  transform: translateY(-2px);
+}
+
+.scroll-top-fab:active {
+  transform: scale(0.95);
+  transition-duration: 100ms;
+}
+
+html:not(.dark) .scroll-top-fab {
+  background: rgba(255, 255, 255, 0.88);
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    0 14px 28px -10px rgba(15, 23, 42, 0.16);
+}
+
+html:not(.dark) .scroll-top-fab:hover {
+  border-color: rgba(0, 148, 184, 0.36);
+  color: #0077b6;
+}
+
+/* Balão Interativo Flutuante do WhatsApp (Liquid Glass) */
+.whatsapp-bubble {
+  background: linear-gradient(145deg, rgba(16, 30, 48, 0.84), rgba(8, 17, 30, 0.74));
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    0 18px 36px -14px rgba(0, 0, 0, 0.58);
+}
+
+html:not(.dark) .whatsapp-bubble {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 1),
+    0 16px 34px -12px rgba(15, 23, 42, 0.16);
+}
+
+.whatsapp-bubble-fade {
+  opacity: 0;
+  transform: translateY(3px);
 }
 
 /* Botão Flutuante Discreto do WhatsApp */

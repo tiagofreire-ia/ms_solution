@@ -9,7 +9,24 @@ const LANDING_CONSTANTS = {
   EMAIL: 'mssolucoes.oficialdf@gmail.com',
   INSTAGRAM: '@mssolucoes.oficialdf',
   LOCAL_ADMIN_PATH: '../app/index.html',
-  SUBDOMAIN_PREFIX: 'app.'
+  SUBDOMAIN_PREFIX: 'app.',
+  WHATSAPP_BUBBLE_MESSAGES: [
+    'Precisa de orçamento para seu condomínio? Fale conosco!',
+    'Quer reduzir até 50% dos custos com Portaria Remota?',
+    'Solicite uma vistoria técnica gratuita em Brasília e DF.',
+    'Dúvidas sobre câmeras Intelbras ou PPA? Chame no WhatsApp!',
+    'Proteja sua residência com fechadura digital e portão automático.',
+    'Conheça o controle de acesso por reconhecimento facial Control iD.',
+    'Atendimento rápido em todo o DF. Como podemos ajudar hoje?',
+    'Quer modernizar a segurança da sua empresa? Peça uma proposta.',
+    'Monitoramento 24h em tempo real direto no seu celular.',
+    'Agende uma avaliação técnica sem compromisso no seu imóvel.',
+    'Seu portão eletrônico precisa de instalação ou manutenção?',
+    'Fale agora com um especialista da MS Soluções em Segurança.',
+    'Soluções completas em CFTV, alarmes e controle de acesso.',
+    'Tire suas dúvidas sobre portaria inteligente em poucos minutos.',
+    'Sua tranquilidade é a nossa missão. Clique e converse conosco!'
+  ]
 };
 
 window.LANDING_CONSTANTS = LANDING_CONSTANTS;

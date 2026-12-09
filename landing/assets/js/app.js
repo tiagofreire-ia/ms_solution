@@ -5,8 +5,11 @@
   function initLandingApp() {
     LandingThemeModule.syncThemeIcon();
     LandingNavigationModule.resolveAdminSubdomainUrl();
+    if (window.LandingWidgetsModule && typeof window.LandingWidgetsModule.init === 'function') {
+      window.LandingWidgetsModule.init();
+    }
     if (window.lucide && typeof window.lucide.createIcons === 'function') {
-      window.lucide.createIcons();
+      window.lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
     }
   }
 

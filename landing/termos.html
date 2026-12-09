@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Termos de Serviço • Óptima Tecnologia &amp; MS Soluções em Segurança</title>
+  <meta name="description" content="Termos de Serviço e Condições de Uso da plataforma operacional desenvolvida pela Óptima Tecnologia para a MS Soluções em Segurança.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta name="theme-color" content="#040A12">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Folha de Estilos Apple Liquid Glass (Dark & Light Mode WCAG AA) -->
+  <link rel="stylesheet" href="./assets/css/styles.css">
+
+  <!-- Constantes, Configuração Tailwind e Inicialização de Tema -->
+  <script src="./assets/js/constants.js"></script>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex flex-col">
+
+  <!-- NAVBAR FLUTUANTE LIQUID GLASS -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4">
+    <div class="glass-nav max-w-5xl mx-auto rounded-full px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <img src="./assets/img/logo-ms.jpg"
+             alt="Logo Oficial MS Soluções em Segurança"
+             class="w-9 h-9 rounded-full object-cover ms-logo-ring shrink-0">
+        <div class="leading-tight min-w-0">
+          <span class="block text-sm font-extrabold tracking-tight text-white truncate">MS SOLUÇÕES</span>
+          <span class="block text-[9px] font-bold uppercase tracking-[0.16em] text-cyan-400 truncate">Em Segurança</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./privacidade.html"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full btn-glass-neutral text-slate-300 hover:text-white text-xs font-semibold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Política de Privacidade</span>
+        </a>
+
+        <button id="landing-theme-toggle"
+                type="button"
+                onclick="window.toggleLandingTheme()"
+                title="Alternar Modo Claro / Modo Escuro"
+                aria-label="Alternar Modo Claro ou Escuro"
+                class="w-9 h-9 rounded-full btn-glass-neutral text-cyan-400 flex items-center justify-center">
+          <i id="landing-theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
+        <a href="./index.html"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-glass-secondary text-xs font-bold">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Voltar ao Site</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 pt-28 sm:pt-32 pb-16 px-4 sm:px-6">
+    <article class="max-w-4xl mx-auto space-y-6">
+      <div class="space-y-3">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Termos de Serviço &amp; Condições de Uso
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Plataforma Digital &amp; WebApp Administrativo — Desenvolvido por Óptima Tecnologia para MS Soluções em Segurança &bull; Última atualização: Dezembro de 2026.
+        </p>
+      </div>
+
+      <div class="ms-card ms-card-lg p-6 sm:p-9 space-y-7 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <section class="space-y-2.5">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">1. Aceitação dos Termos</h2>
+          <p>
+            Ao acessar o site institucional da <strong class="text-white">MS Soluções em Segurança</strong> ou autenticar-se no painel operacional administrativo desenvolvido pela <strong class="text-white">Óptima Tecnologia</strong>, o usuário declara estar ciente e de acordo com estes Termos de Serviço e com a <a href="./privacidade.html" class="text-cyan-400 hover:underline font-semibold">Política de Privacidade</a>.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">2. Escopo da Plataforma &amp; Licenciamento Óptima Tecnologia</h2>
+          <p>
+            O WebApp Administrativo PWA (agenda operacional, gestão de orçamentos, gráficos analíticos, previsão operacional e emissão de comprovantes/PDFs) é um software sob medida projetado e mantido pela <strong class="text-white">Óptima Tecnologia</strong>, licenciado para uso operacional exclusivo da <strong class="text-white">MS Soluções em Segurança</strong>.
+          </p>
+          <p>
+            É vedada a cópia, engenharia reversa, redistribuição comercial ou uso não autorizado da arquitetura, código-fonte e interface da plataforma sem autorização prévia por escrito da Óptima Tecnologia.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">3. Acesso Administrativo e Segurança de Credenciais</h2>
+          <ul class="space-y-2 pl-4 list-disc text-slate-300">
+            <li>O acesso ao painel administrativo é restrito aos gestores autorizados da MS Soluções em Segurança.</li>
+            <li>O titular da credencial é integralmente responsável pela guarda de sua senha pessoal e pelo encerramento da sessão em dispositivos compartilhados.</li>
+            <li>Tentativas de acesso indevido, exploração de vulnerabilidades ou uso automatizado abusivo sujeitam o infrator às medidas técnicas de bloqueio e responsabilização legal.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">4. Orçamentos, Serviços e Garantias Comerciais</h2>
+          <p>
+            As informações institucionais exibidas no site têm caráter informativo. Valores, prazos de implantação, condições comerciais e garantias de equipamentos homologados (Intelbras, PPA e Control iD) são formalizados individualmente em proposta comercial e contrato de prestação de serviços firmado diretamente com a MS Soluções em Segurança.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">5. Disponibilidade, Backups e Limitação de Responsabilidade</h2>
+          <p>
+            A plataforma adota arquitetura offline-first com sincronização em nuvem e ferramentas nativas de backup em PDF e JSON. Eventuais indisponibilidades decorrentes de provedores de hospedagem, conectividade de terceiros ou manutenção programada serão tratadas com prioridade técnica, não gerando responsabilidade por danos indiretos decorrentes de uso fora das recomendações operacionais.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">6. Foro e Contato</h2>
+          <p>
+            Estes Termos são regidos pelas leis da República Federativa do Brasil, ficando eleito o foro da Circunscrição Judiciária de <strong class="text-white">Brasília — Distrito Federal</strong> para dirimir quaisquer questões oriundas de sua interpretação ou aplicação.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <a href="https://www.optimati.com.br"
+               target="_blank" rel="noopener noreferrer"
+               class="glass-brand-tile rounded-2xl p-4 flex items-center gap-3 hover:border-cyan-400/35">
+              <i data-lucide="globe" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+              <span class="text-xs font-bold text-white">Óptima Tecnologia • Suporte de Software</span>
+            </a>
+            <a href="mailto:mssolucoes.oficialdf@gmail.com"
+               class="glass-brand-tile rounded-2xl p-4 flex items-center gap-3 hover:border-emerald-400/35">
+              <i data-lucide="mail" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span class="text-xs font-bold text-white break-all">mssolucoes.oficialdf@gmail.com</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <!-- RODAPÉ PADRONIZADO -->
+  <footer class="glass-footer py-8 px-4 text-center text-xs text-slate-400 space-y-1">
+    <p class="font-extrabold text-white">MS Soluções em Segurança</p>
+    <p class="text-[11px] text-slate-400">
+      Desenvolvido por
+      <a href="https://www.optimati.com.br"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
+    </p>
+    <p class="text-[10px] text-slate-500">v1.15.0</p>
+  </footer>
+
+  <!-- SCRIPTS MODULARES DA LANDING PAGE -->
+  <script src="./assets/js/modules/theme.js"></script>
+  <script src="./assets/js/modules/navigation.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de Privacidade &amp; LGPD • MS Soluções em Segurança</title>
+  <meta name="description" content="Política de Privacidade, Proteção de Dados Pessoais e Compliance LGPD (Lei nº 13.709/2018) da MS Soluções em Segurança em Brasília e DF.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta name="theme-color" content="#040A12">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Folha de Estilos Apple Liquid Glass (Dark & Light Mode WCAG AA) -->
+  <link rel="stylesheet" href="./assets/css/styles.css">
+
+  <!-- Constantes, Configuração Tailwind e Inicialização de Tema -->
+  <script src="./assets/js/constants.js"></script>
+</head>
+<body class="antialiased selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex flex-col">
+
+  <!-- NAVBAR FLUTUANTE LIQUID GLASS -->
+  <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4">
+    <div class="glass-nav max-w-5xl mx-auto rounded-full px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-3">
+      <a href="./index.html" class="flex items-center gap-2.5 min-w-0 shrink-0">
+        <img src="./assets/img/logo-ms.jpg"
+             alt="Logo Oficial MS Soluções em Segurança"
+             class="w-9 h-9 rounded-full object-cover ms-logo-ring shrink-0">
+        <div class="leading-tight min-w-0">
+          <span class="block text-sm font-extrabold tracking-tight text-white truncate">MS SOLUÇÕES</span>
+          <span class="block text-[9px] font-bold uppercase tracking-[0.16em] text-cyan-400 truncate">Em Segurança</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="./termos.html"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full btn-glass-neutral text-slate-300 hover:text-white text-xs font-semibold">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span>Termos de Serviço</span>
+        </a>
+
+        <button id="landing-theme-toggle"
+                type="button"
+                onclick="window.toggleLandingTheme()"
+                title="Alternar Modo Claro / Modo Escuro"
+                aria-label="Alternar Modo Claro ou Escuro"
+                class="w-9 h-9 rounded-full btn-glass-neutral text-cyan-400 flex items-center justify-center">
+          <i id="landing-theme-icon" data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
+        <a href="./index.html"
+           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-glass-secondary text-xs font-bold">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Voltar ao Site</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="flex-1 pt-28 sm:pt-32 pb-16 px-4 sm:px-6">
+    <article class="max-w-4xl mx-auto space-y-6">
+      <div class="space-y-3">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Política de Privacidade &amp; Proteção de Dados
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400">
+          Em conformidade com a Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018) &bull; Última atualização: Dezembro de 2026.
+        </p>
+      </div>
+
+      <div class="ms-card ms-card-lg p-6 sm:p-9 space-y-7 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <section class="space-y-2.5">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">1. Controlador e Finalidade</h2>
+          <p>
+            A <strong class="text-white">MS Soluções em Segurança</strong>, atuante em Brasília e em todo o Distrito Federal, respeita a privacidade de clientes, síndicos, moradores, empresas e visitantes. Esta Política descreve como os dados pessoais são coletados, utilizados, armazenados e protegidos no site institucional e no painel administrativo operacional desenvolvido pela <strong class="text-white">Óptima Tecnologia</strong>.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">2. Dados Coletados</h2>
+          <p>Tratamos apenas os dados estritamente necessários para prestação de serviços de segurança eletrônica, agendamento de vistorias e elaboração de propostas comerciais:</p>
+          <ul class="space-y-2 pl-4 list-disc text-slate-300">
+            <li><strong class="text-white">Dados de contato e identificação:</strong> nome do responsável/síndico, nome do condomínio ou empresa, telefone/WhatsApp, e-mail e endereço de atendimento no DF.</li>
+            <li><strong class="text-white">Dados operacionais do projeto:</strong> modalidade de serviço (Portaria Remota, CFTV 24h, Reconhecimento Facial, Automatizadores, Fechaduras e Alarmes), horários agendados, observações técnicas e propostas comerciais.</li>
+            <li><strong class="text-white">Preferências locais do navegador:</strong> tema visual (Claro/Escuro), som e cache offline PWA armazenados apenas no dispositivo do usuário.</li>
+          </ul>
+        </section>
+
+        <section id="lgpd" class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">3. Bases Legais e Compliance LGPD</h2>
+          <p>
+            O tratamento de dados pessoais ocorre com fundamento nas hipóteses legais da LGPD (art. 7º), especialmente: execução de contrato ou procedimentos preliminares de orçamento/vistoria técnica, cumprimento de obrigação legal ou regulatória e legítimo interesse para continuidade e segurança das operações contratadas.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">4. Armazenamento, Segurança e Retenção</h2>
+          <p>
+            As credenciais administrativas utilizam hash criptográfico forte (<code class="text-cyan-400">password_hash</code>) e autenticação por tokens assinados (<code class="text-cyan-400">HMAC-SHA256</code>), sem exposição de senhas em texto claro. Os dados operacionais são mantidos apenas pelo prazo necessário ao atendimento, garantia técnica dos equipamentos e obrigações legais.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">5. Compartilhamento de Dados</h2>
+          <p>
+            A MS Soluções em Segurança <strong class="text-white">não vende nem comercializa dados pessoais</strong>. O compartilhamento limita-se à infraestrutura de hospedagem segura, atendimento via WhatsApp solicitado diretamente pelo titular ou cumprimento de determinação legal/judicial.
+          </p>
+        </section>
+
+        <section class="space-y-2.5 pt-5 border-t border-white/10">
+          <h2 class="text-base sm:text-lg font-extrabold text-white">6. Direitos do Titular e Canal de Atendimento</h2>
+          <p>
+            Você pode solicitar confirmação de tratamento, acesso, correção, anonimização ou eliminação de seus dados pessoais a qualquer momento pelos canais oficiais:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <a href="mailto:mssolucoes.oficialdf@gmail.com"
+               class="glass-brand-tile rounded-2xl p-4 flex items-center gap-3 hover:border-cyan-400/35">
+              <i data-lucide="mail" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+              <span class="text-xs font-bold text-white break-all">mssolucoes.oficialdf@gmail.com</span>
+            </a>
+            <a href="https://wa.me/5561985833734"
+               target="_blank" rel="noopener noreferrer"
+               class="glass-brand-tile rounded-2xl p-4 flex items-center gap-3 hover:border-emerald-400/35">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+              <span class="text-xs font-bold text-white">WhatsApp: (61) 98583-3734</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <!-- RODAPÉ PADRONIZADO -->
+  <footer class="glass-footer py-8 px-4 text-center text-xs text-slate-400 space-y-1">
+    <p class="font-extrabold text-white">MS Soluções em Segurança</p>
+    <p class="text-[11px] text-slate-400">
+      Desenvolvido por
+      <a href="https://www.optimati.com.br"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
+    </p>
+    <p class="text-[10px] text-slate-500">v1.15.0</p>
+  </footer>
+
+  <!-- SCRIPTS MODULARES DA LANDING PAGE -->
+  <script src="./assets/js/modules/theme.js"></script>
+  <script src="./assets/js/modules/navigation.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
