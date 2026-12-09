@@ -4,14 +4,26 @@ const APP_CONSTANTS = {
   APP_NAME: 'MS Soluções • Painel de Agendamentos',
   SEMVER: {
     MAJOR: 1,
-    MINOR: 15,
+    MINOR: 16,
     PATCH: 0
   },
-  VERSION: '1.15.0',
-  BUILD: '20261209.11',
+  VERSION: '1.16.0',
+  BUILD: '20261209.12',
   RELEASE_DATE: '09 de Dezembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.16.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'Módulo Completo de Faturamento & Fluxo de Caixa 360º (Gráficos Exclusivos, Recibo/Fechamento PDF e MySQL ms_transactions)',
+      items: [
+        'Novo módulo modules/finance.js com 4 KPIs financeiros + sparklines SVG animados (Recebido, A Receber/Atrasados, Despesas & Custos e Lucro Líquido com % de Margem).',
+        'Dois gráficos exclusivos para finanças (sem repetir os das demais telas): Fluxo de Caixa em Curvas Duplas (Receitas × Despesas 6 meses) e Gauge Semicircular 180° de Margem de Lucro + Barra Proporcional Segmentada de Formas de Pagamento.',
+        'Integração 360º automática ao concluir atendimentos na Agenda e aprovar Orçamentos, além de 1-toque para Marcar Pago, Cobrar no WhatsApp, emitir Recibo (.PDF) e exportar Fechamento Financeiro (.PDF).',
+        'Persistência offline-first e nova 5ª tabela MySQL auto-criada (ms_transactions) em app/api.php.'
+      ]
+    },
     {
       version: 'v1.15.0',
       type: 'MINOR',
@@ -522,6 +534,55 @@ const APP_CONSTANTS = {
       icon: 'shield-alert'
     }
   ],
+
+  // Categorias e Metadados do Módulo de Faturamento & Fluxo de Caixa
+  FINANCE_CATEGORIES: {
+    income: [
+      'Portaria Remota',
+      'Instalação CFTV 24h',
+      'Controle de Acesso Facial',
+      'Automatizador & Fechadura',
+      'Mensalidade NOC 24h',
+      'Manutenção Preventiva',
+      'Alarme & Perímetro',
+      'Outros Recebimentos'
+    ],
+    expense: [
+      'Compra de Equipamentos',
+      'Cabos, Conectores & Insumos',
+      'Combustível & Rota DF',
+      'Equipe Técnica / Terceiros',
+      'Infraestrutura NOC & Links',
+      'Impostos & Taxas',
+      'Outras Despesas'
+    ]
+  },
+
+  PAYMENT_METHODS: {
+    pix: { label: 'Pix', color: '#00B4D8' },
+    transfer: { label: 'Transferência', color: '#3A86FF' },
+    card: { label: 'Cartão', color: '#10B981' },
+    boleto: { label: 'Boleto', color: '#F59E0B' },
+    cash: { label: 'Dinheiro', color: '#818CF8' }
+  },
+
+  FINANCE_STATUS_META: {
+    paid: {
+      label: 'Pago',
+      badgeClass: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30',
+      dotClass: 'bg-emerald-400'
+    },
+    pending: {
+      label: 'A Receber',
+      badgeClass: 'bg-amber-500/15 text-amber-400 border-amber-500/30',
+      dotClass: 'bg-amber-400'
+    },
+    overdue: {
+      label: 'Atrasado',
+      badgeClass: 'bg-rose-500/15 text-rose-400 border-rose-500/30',
+      dotClass: 'bg-rose-400'
+    }
+  },
 
   // Templates de Mensagens Rápidas para WhatsApp do Cliente / Síndico
   buildWhatsAppMessage(type, apt) {

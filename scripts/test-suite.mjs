@@ -158,12 +158,13 @@ test('2. Landing Page (/landing)', 'Suporte Dual-Theme e Separação Estrita HTM
 // ============================================================================
 // 3. TESTES DO BACKEND MYSQL HOSTINGER (/app/api.php)
 // ============================================================================
-test('3. Backend MySQL (/app/api.php)', 'Auto-criação das 4 tabelas MySQL via PDO (CREATE TABLE IF NOT EXISTS)', () => {
+test('3. Backend MySQL (/app/api.php)', 'Auto-criação das 5 tabelas MySQL via PDO (CREATE TABLE IF NOT EXISTS)', () => {
   const php = readFile('app/api.php');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_appointments'), 'DDL ms_appointments ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_app_settings'), 'DDL ms_app_settings ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_push_subscriptions'), 'DDL ms_push_subscriptions ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_quotes'), 'DDL ms_quotes (Orçamentos) ausente');
+  assert(php.includes('CREATE TABLE IF NOT EXISTS ms_transactions'), 'DDL ms_transactions (Faturamento) ausente');
 });
 
 test('3. Backend MySQL (/app/api.php)', 'Endpoints REST, autenticação segura (password_hash/HMAC) e criptografia WebPush VAPID RFC 8291 implementados', () => {
@@ -244,7 +245,7 @@ test('4. SemVer & Módulos JS', 'Versionamento Semântico MAJOR.MINOR.PATCH vál
   assert(Array.isArray(C.DEFAULT_SERVICES) && C.DEFAULT_SERVICES.length >= 6, 'Catálogo DEFAULT_SERVICES incompleto');
 });
 
-test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os 14 arquivos JavaScript do WebApp', () => {
+test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os 15 arquivos JavaScript do WebApp', () => {
   const jsFiles = [
     'app/assets/js/constants.js',
     'app/assets/js/storage.js',
@@ -255,6 +256,7 @@ test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os
     'app/assets/js/modules/dashboard.js',
     'app/assets/js/modules/intelligence.js',
     'app/assets/js/modules/quotes.js',
+    'app/assets/js/modules/finance.js',
     'app/assets/js/modules/alarms.js',
     'app/assets/js/modules/push.js',
     'app/assets/js/modules/reports.js',
@@ -306,6 +308,42 @@ test('4. SemVer & Módulos JS', 'Módulo QuotesModule (Orçamentos 360º, Kits R
   assert(Array.isArray(state.quotes) && state.quotes.length >= 3, 'Seed de orçamentos iniciais ausente no StorageManager');
   const filtered = Q.getFilteredQuotes(state);
   assert(filtered.length === state.quotes.length, 'getFilteredQuotes falhou ao listar todos os orçamentos');
+});
+
+test('4. SemVer & Módulos JS', 'Módulo FinanceModule (Faturamento, Lucro Líquido, Margem, Atrasados, Curvas Duplas, Gauge e Recibo PDF) funcional', () => {
+  const constCode = readFile('app/assets/js/constants.js');
+  const storageCode = readFile('app/assets/js/storage.js');
+  const financeCode = readFile('app/assets/js/modules/finance.js');
+  const sandbox = {
+    window: {},
+    document: { getElementById: () => null, querySelectorAll: () => [], documentElement: { classList: { add: () => {}, remove: () => {} } } },
+    localStorage: { getItem: () => null, setItem: () => {} },
+    AudioService: { playClickSound: () => {}, playSuccessSound: () => {} },
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true }) })
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(constCode, sandbox);
+  sandbox.APP_CONSTANTS = sandbox.window.APP_CONSTANTS;
+  vm.runInContext(storageCode, sandbox);
+  sandbox.StorageManager = sandbox.window.StorageManager;
+  vm.runInContext(financeCode, sandbox);
+
+  const F = sandbox.window.FinanceModule;
+  assert(F && typeof F === 'object', 'FinanceModule não exposto no window');
+  const summary = F.calculateSummary([
+    { id: 't1', kind: 'income', amount: 5000, status: 'paid', dueDate: '2026-12-05', paidDate: '2026-12-05' },
+    { id: 't2', kind: 'income', amount: 1500, status: 'pending', dueDate: '2026-12-01', paidDate: '' },
+    { id: 't3', kind: 'expense', amount: 1200, status: 'paid', dueDate: '2026-12-04', paidDate: '2026-12-04' }
+  ], 'month', '2026-12-09');
+
+  assert(summary.receivedTotal === 5000, `Recebido esperado 5000, obtido ${summary.receivedTotal}`);
+  assert(summary.pendingTotal === 1500 && summary.overdueCount === 1, 'Cálculo de A Receber / Atrasados falhou');
+  assert(summary.expenseTotal === 1200, `Despesas esperadas 1200, obtido ${summary.expenseTotal}`);
+  assert(summary.netProfit === 3800, `Lucro líquido esperado 3800, obtido ${summary.netProfit}`);
+  assert(summary.marginPct === 76, `Margem esperada 76%, obtido ${summary.marginPct}`);
+
+  const state = sandbox.StorageManager.loadState();
+  assert(Array.isArray(state.transactions) && state.transactions.length >= 6, 'Seed financeiro inicial ausente em StorageManager');
 });
 
 test('4. SemVer & Módulos JS', 'Módulo ReportsModule (Backup PDF + Card Visual PNG + Nota OS PDF) funcional', () => {
@@ -395,6 +433,7 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
   assert(html.includes('id="app-top-navbar"') && html.includes('id="app-mobile-bottom-nav"'), 'Navbar Desktop e Bottom Bar Mobile de módulos ausentes em app/index.html');
   assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'quotes\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 5 módulos (incluindo Orçamentos) ausentes em app/index.html');
   assert(html.includes('id="quotes-module-section"') && html.includes('id="quote-modal"') && html.includes('id="quote-modal-body"') && html.includes('id="quote-preview-modal"'), 'Seção e modais roláveis do Módulo de Orçamentos ausentes em app/index.html');
+  assert(html.includes('id="finance-module-section"') && html.includes('id="transaction-modal"') && html.includes('id="finance-cashflow-chart"') && html.includes('id="finance-margin-payment-chart"') && html.includes("window.switchAppTab('finance')"), 'Módulo de Faturamento, gráficos exclusivos ou modal financeiro ausentes em app/index.html');
   assert(html.includes('id="mobile-menu-btn"') && html.includes('id="mobile-drawer-menu"') && html.includes('← Voltar para Agenda'), 'Menu Mobile no topo e botões Voltar ausentes em app/index.html');
   assert(uiJs.includes('switchTab') && uiJs.includes('initTabs'), 'Funções de roteamento de abas switchTab/initTabs ausentes em ui.js');
   assert(html.includes('id="client-voucher-modal"'), 'Modal de Comprovante do Cliente ausente');
@@ -429,7 +468,7 @@ test('5. PWA & Deploy Hostinger', 'Design System Apple Liquid Glass (Etapas 1 e 
 
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.15.0'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.15.0');
+  assert(sw.includes('ms-solucoes-agenda-v1.16.0') && sw.includes('./assets/js/modules/finance.js'), 'CACHE_NAME ou finance.js do Service Worker não está sincronizado com SemVer v1.16.0');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {
