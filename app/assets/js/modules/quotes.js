@@ -212,8 +212,9 @@ const QuotesModule = (function() {
                   <span class="w-1.5 h-1.5 rounded-full ${statusMeta.dotClass}"></span>
                   <span>${statusMeta.label}</span>
                 </span>
-                <span class="px-2.5 py-1 rounded-full glass-inset-panel text-cyan-300 text-[10px] font-bold">
-                  📍 ${quote.regionDf || 'Brasília - DF'}
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-inset-panel text-cyan-300 text-[10px] font-bold">
+                  <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                  <span>${quote.regionDf || 'Brasília - DF'}</span>
                 </span>
                 <span class="text-[11px] text-slate-400 font-semibold">
                   Emitido: <strong class="text-slate-200">${createdBr}</strong>
@@ -311,8 +312,9 @@ const QuotesModule = (function() {
                     <strong class="font-extrabold text-cyan-400 tabular-nums">${formatCurrency(quote.monthlyFee)}/mês</strong>
                   </div>
                 ` : ''}
-                <div class="pt-1 text-[10px] text-slate-400 truncate" title="${quote.paymentTerms || ''}">
-                  💳 ${quote.paymentTerms || '50% na aprovação + 50% na entrega'}
+                <div class="pt-1 text-[10px] text-slate-400 flex items-center gap-1.5 min-w-0" title="${quote.paymentTerms || ''}">
+                  <i data-lucide="credit-card" class="w-3 h-3 text-cyan-400 shrink-0"></i>
+                  <span class="truncate">${quote.paymentTerms || '50% na aprovação + 50% na entrega'}</span>
                 </div>
               </div>
             </div>
@@ -772,7 +774,7 @@ const QuotesModule = (function() {
     closeQuoteModal();
     AudioService.playSuccessSound();
     if (typeof window.showToast === 'function') {
-      window.showToast(`Orçamento ${savedQuote.code} salvo com sucesso! 💼`);
+      window.showToast(`Orçamento ${savedQuote.code} salvo com sucesso.`);
     }
     if (typeof onSaved === 'function') onSaved(savedQuote);
   }
@@ -834,7 +836,7 @@ const QuotesModule = (function() {
     }
 
     if (typeof window.showToast === 'function') {
-      window.showToast(`Orçamento ${quote.code} APROVADO! Defina a data da instalação. ✅`);
+      window.showToast(`Orçamento ${quote.code} aprovado. Defina a data da instalação.`);
     }
   }
 
@@ -850,13 +852,13 @@ const QuotesModule = (function() {
     }).join('\n');
 
     const discountLine = Number(quote.discount) > 0
-      ? `\n🎁 *Desconto Especial:* - ${formatCurrency(quote.discount)}`
+      ? `\n• *Desconto Especial:* - ${formatCurrency(quote.discount)}`
       : '';
     const monthlyLine = Number(quote.monthlyFee) > 0
-      ? `\n🛡️ *Monitoramento NOC 24/7:* *${formatCurrency(quote.monthlyFee)}/mês*`
+      ? `\n• *Monitoramento NOC 24/7:* *${formatCurrency(quote.monthlyFee)}/mês*`
       : '';
 
-    return `Olá${contact}! Tudo bem? 🛡️\n\nSegue a *Proposta Comercial ${quote.code}* elaborada pela *MS Soluções em Segurança* para *${quote.clientName}* (${quote.regionDf || 'DF'}):\n\n🔧 *Solução:* ${quote.serviceType}\n\n📋 *ITENS E EQUIPAMENTOS:*\n${itemsLines}\n${discountLine}\n💰 *TOTAL DE IMPLANTAÇÃO:* *${formatCurrency(quote.totalValue)}*${monthlyLine}\n💳 *Condição de Pagamento:* ${quote.paymentTerms || 'A combinar'}\n📅 *Validade da Proposta:* ${formatBrDate(quote.validUntilKey)}\n\nFicamos à disposição para aprovar e agendar a instalação!`;
+    return `Olá${contact}! Tudo bem?\n\nSegue a *Proposta Comercial ${quote.code}* elaborada pela *MS Soluções em Segurança* para *${quote.clientName}* (${quote.regionDf || 'DF'}):\n\n• *Solução:* ${quote.serviceType}\n\n*ITENS E EQUIPAMENTOS:*\n${itemsLines}\n${discountLine}\n• *TOTAL DE IMPLANTAÇÃO:* *${formatCurrency(quote.totalValue)}*${monthlyLine}\n• *Condição de Pagamento:* ${quote.paymentTerms || 'A combinar'}\n• *Validade da Proposta:* ${formatBrDate(quote.validUntilKey)}\n\nFicamos à disposição para aprovar e agendar a instalação!`;
   }
 
   function sendQuoteWhatsApp(state, quoteId) {
@@ -953,8 +955,8 @@ const QuotesModule = (function() {
 
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 23px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(`📍 ${quote.regionDf || 'Brasília - DF'}  •  ${String(quote.serviceType || '').slice(0, 42)}`, 96, 398);
-    ctx.fillText(`👤 Responsável: ${quote.contactName || 'Gestão / Síndico'}`, 96, 434);
+    ctx.fillText(`Região: ${quote.regionDf || 'Brasília - DF'}  •  ${String(quote.serviceType || '').slice(0, 42)}`, 96, 398);
+    ctx.fillText(`Responsável: ${quote.contactName || 'Gestão / Síndico'}`, 96, 434);
 
     // Bloco de Itens
     drawRoundedRect(ctx, 64, 485, W - 128, 490, 24);
@@ -1007,7 +1009,7 @@ const QuotesModule = (function() {
 
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText(`💳 ${String(quote.paymentTerms || '').slice(0, 68)}`, 96, 1192);
+    ctx.fillText(`Pagamento: ${String(quote.paymentTerms || '').slice(0, 64)}`, 96, 1192);
 
     // Rodapé
     ctx.fillStyle = '#64748b';
@@ -1040,7 +1042,7 @@ const QuotesModule = (function() {
     a.download = `proposta-${currentPreviewQuote.code || 'ms-solucoes'}.png`;
     a.click();
     if (typeof window.showToast === 'function') {
-      window.showToast('Card de Orçamento (.PNG) baixado com sucesso! 🖼️');
+      window.showToast('Card de Orçamento (.PNG) baixado com sucesso.');
     }
   }
 
@@ -1053,7 +1055,7 @@ const QuotesModule = (function() {
         try {
           const item = new ClipboardItem({ 'image/png': blob });
           await navigator.clipboard.write([item]);
-          window.showToast('Imagem do Orçamento copiada! Cole (Ctrl+V) no WhatsApp do cliente. 📋');
+          window.showToast('Imagem do Orçamento copiada. Cole (Ctrl+V) no WhatsApp do cliente.');
         } catch (err) {
           downloadQuotePng();
         }
@@ -1204,7 +1206,7 @@ const QuotesModule = (function() {
 
     doc.save(`proposta-${quote.code || 'ms-solucoes'}.pdf`);
     if (typeof window.showToast === 'function') {
-      window.showToast(`Proposta Comercial ${quote.code} exportada em PDF! 📄`);
+      window.showToast(`Proposta Comercial ${quote.code} exportada em PDF.`);
     }
   }
 

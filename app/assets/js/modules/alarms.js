@@ -67,7 +67,7 @@ const AlarmsModule = (function() {
 
     if ('Notification' in window && Notification.permission === 'granted') {
       try {
-        new Notification(`🛡️ MS Soluções • ${apt.timeSlot}`, {
+        new Notification(`MS Soluções • ${apt.timeSlot}`, {
           body: `${apt.clientName} — ${apt.serviceType} (${apt.regionDf})`,
           icon: './assets/icons/icon-192.png'
         });

@@ -49,9 +49,9 @@
         </button>
 
         <div class="text-center space-y-3 mb-7">
-          <div class="w-16 h-16 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 mx-auto">
-            <i data-lucide="shield-check" class="w-8 h-8"></i>
-          </div>
+          <img src="./assets/img/logo-ms.jpg"
+               alt="Logo Oficial MS Soluções em Segurança"
+               class="w-16 h-16 rounded-full object-cover mx-auto border border-cyan-400/40 shadow-lg shadow-cyan-950/50">
           <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold uppercase tracking-widest">
             Acesso Restrito • Painel do Dono
           </span>
@@ -96,12 +96,28 @@
         </form>
 
         <div class="mt-6 pt-5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-          <span>🌐 Subdomínio: <strong class="text-cyan-400">app.</strong></span>
+          <span class="inline-flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span>Subdomínio: <strong class="text-cyan-400">app.</strong></span>
+          </span>
           <a id="back-to-landing-login" href="../landing/index.html" class="inline-flex items-center gap-1 text-cyan-400 hover:text-cyan-300 font-bold">
             <span>Ver Landing Page</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
         </div>
+      </div>
+
+      <!-- Rodapé Padrão na Tela de Login -->
+      <div class="mt-6 text-center text-xs text-slate-400 space-y-1">
+        <p class="font-extrabold text-white">MS Soluções em Segurança</p>
+        <p class="text-[11px] text-slate-400">
+          Desenvolvido por
+          <a href="https://www.optimati.com.br"
+             target="_blank"
+             rel="noopener noreferrer"
+             class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
+        </p>
+        <p class="text-[10px] text-slate-500">v1.12.1</p>
       </div>
     </div>
   </div>
@@ -112,11 +128,11 @@
   <header class="sticky top-0 z-40 px-3 sm:px-6 pt-2.5 sm:pt-3.5 pb-1">
     <div class="glass-header max-w-7xl mx-auto rounded-[24px] lg:rounded-full px-3 sm:px-4 lg:px-5 py-2 sm:py-2.5">
       <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 sm:gap-3">
-        <!-- Esquerda: Logo Circular MS Soluções & Saudação -->
+        <!-- Esquerda: Logo Circular Oficial MS Soluções & Saudação -->
         <div class="order-1 flex items-center gap-2.5 min-w-0 shrink-0">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-            <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-          </div>
+          <img src="./assets/img/logo-ms.jpg"
+               alt="MS Soluções em Segurança"
+               class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover border border-cyan-400/40 shrink-0">
           <div class="min-w-0 leading-tight">
             <div class="flex items-center gap-1.5">
               <span class="text-xs sm:text-sm font-extrabold text-white tracking-tight truncate">MS SOLUÇÕES</span>
@@ -130,8 +146,8 @@
           </div>
         </div>
 
-        <!-- Centro: Pílula Translúcida de Navegação (5 Abas) -->
-        <nav id="app-top-navbar" aria-label="Navegação de Módulos" class="order-3 lg:order-2 w-full lg:w-auto overflow-x-auto no-scrollbar pt-1 lg:pt-0">
+        <!-- Centro: Pílula Translúcida de Navegação (5 Abas Sempre Visíveis) -->
+        <nav id="app-top-navbar" aria-label="Navegação de Módulos" class="order-3 lg:order-2 w-full lg:w-auto overflow-x-auto lg:overflow-visible no-scrollbar pt-1 lg:pt-0">
           <div class="glass-segmented-pill inline-flex items-center gap-1 p-1 rounded-full min-w-max mx-auto">
             <button type="button"
                     data-app-tab="agenda"
@@ -175,34 +191,8 @@
           </div>
         </nav>
 
-        <!-- Direita: Status MySQL + Ações Rápidas (Push, Som, Tema, Config, Sair) -->
+        <!-- Direita: Ações Rápidas Limpas (Som, Tema, Configurações e Sair) -->
         <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
-          <!-- Badge de Status MySQL Hostinger -->
-          <div id="cloud-sync-badge"
-               class="hidden xl:inline-flex items-center gap-2 px-3 py-1.5 rounded-full btn-glass-neutral text-[11px] font-bold text-slate-300">
-            <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            <span id="cloud-sync-text">MySQL Sincronizado</span>
-          </div>
-
-          <!-- Botão Instalar WebApp no Celular (PWA) -->
-          <button id="pwa-install-btn"
-                  type="button"
-                  title="Instalar WebApp no Celular"
-                  class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-full btn-glass-secondary text-xs font-bold">
-            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-            <span class="hidden 2xl:inline">Instalar App</span>
-          </button>
-
-          <!-- Botão Ativar Web Push -->
-          <button id="push-toggle-btn"
-                  type="button"
-                  onclick="window.subscribeAdminPush()"
-                  title="Notificações Push"
-                  class="inline-flex items-center gap-1.5 p-2 sm:px-3 sm:py-2 rounded-full btn-glass-neutral text-slate-200 text-xs font-bold">
-            <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-cyan-400"></i>
-            <span id="push-toggle-label" class="hidden 2xl:inline">Ativar Push</span>
-          </button>
-
           <!-- Botão de Som -->
           <button type="button"
                   onclick="window.toggleAppSound()"
@@ -219,10 +209,10 @@
             <i id="theme-toggle-icon" data-lucide="sun" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           </button>
 
-          <!-- Botão de Configurações -->
+          <!-- Botão de Configurações (contém Instalar App, Push, Sincronização e Senha) -->
           <button type="button"
                   onclick="window.openSettingsModal()"
-                  title="Configurações do Dono & Senha"
+                  title="Configurações, App &amp; Notificações"
                   class="w-8 h-8 sm:w-9 sm:h-9 rounded-full btn-glass-neutral text-slate-300 flex items-center justify-center">
             <i data-lucide="settings" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           </button>
@@ -235,7 +225,7 @@
             <i data-lucide="log-out" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i>
           </button>
 
-          <!-- Botão Menu Mobile (Hambúrguer ☰ exclusivo para Celular) -->
+          <!-- Botão Menu Mobile (exclusivo para Celular) -->
           <button id="mobile-menu-btn"
                   type="button"
                   onclick="window.toggleMobileMenu()"
@@ -480,8 +470,9 @@
           </h2>
         </div>
         <span id="intelligence-health-badge"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-950/90 border border-cyan-500/35 text-cyan-300 text-[11px] font-extrabold self-start sm:self-auto">
-          🧠 Inteligência Ativa
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-cyan-300 text-[11px] font-extrabold self-start sm:self-auto">
+          <i data-lucide="brain-circuit" class="w-3.5 h-3.5 text-cyan-400"></i>
+          <span>Inteligência Ativa</span>
         </span>
       </div>
 
@@ -859,27 +850,18 @@
     </div>
   </nav>
 
-  <!-- FOOTER -->
-  <footer class="glass-footer pt-7 pb-24 sm:pb-7 px-4 text-center text-xs text-slate-400 mt-10 space-y-1.5">
+  <!-- FOOTER PADRÃO -->
+  <footer class="glass-footer pt-7 pb-24 sm:pb-7 px-4 text-center text-xs text-slate-400 mt-10 space-y-1">
     <p class="font-extrabold text-white">MS Soluções em Segurança</p>
     <p class="text-[11px] text-slate-400">
       Desenvolvido por
       <a href="https://www.optimati.com.br"
          target="_blank"
          rel="noopener noreferrer"
-         class="text-cyan-400 hover:text-cyan-300 font-extrabold underline underline-offset-4 transition">
-        Óptima Tecnologia
-      </a>
+         class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
     </p>
     <p class="text-[10px] text-slate-500">
-      <a href="https://www.optimati.com.br"
-         target="_blank"
-         rel="noopener noreferrer"
-         class="hover:text-cyan-400 transition">
-        www.optimati.com.br
-      </a>
-      <span> • </span>
-      <span id="app-version-label">v1.11.0</span>
+      <span id="app-version-label">v1.12.1</span>
     </p>
   </footer>
 
@@ -1059,6 +1041,37 @@
           </button>
         </form>
 
+        <!-- Aplicativo (PWA), Notificações Push & Status da Nuvem -->
+        <div class="pt-5 border-t border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Aplicativo &amp; Notificações</h4>
+            <div id="cloud-sync-badge"
+                 class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-inset-panel text-[10px] font-bold text-slate-300">
+              <span id="cloud-sync-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span id="cloud-sync-text">MySQL Sincronizado</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="pwa-install-btn"
+                    type="button"
+                    title="Instalar WebApp no Celular"
+                    class="w-full py-2.5 px-4 rounded-full btn-glass-secondary text-xs font-bold flex items-center justify-center gap-2">
+              <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
+              <span>Instalar App</span>
+            </button>
+
+            <button id="push-toggle-btn"
+                    type="button"
+                    onclick="window.subscribeAdminPush()"
+                    title="Notificações Push"
+                    class="w-full py-2.5 px-4 rounded-full btn-glass-neutral text-slate-200 text-xs font-bold flex items-center justify-center gap-2">
+              <i data-lucide="bell-ring" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+              <span id="push-toggle-label">Ativar Push</span>
+            </button>
+          </div>
+        </div>
+
         <!-- Formulário Rápido: Adicionar Serviço ao Catálogo -->
         <div class="pt-5 border-t border-white/10 space-y-3">
           <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Cadastrar Novo Serviço no Catálogo</h4>
@@ -1088,7 +1101,7 @@
   <!-- ===================================================================== -->
   <div id="alarm-alert-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-xl">
     <div class="ms-card ms-card-lg w-full max-w-md p-6 sm:p-7 text-center space-y-4">
-      <div class="w-14 h-14 rounded-full bg-amber-500/18 border border-amber-400/35 flex items-center justify-center text-amber-400 mx-auto animate-bounce">
+      <div class="w-14 h-14 rounded-full bg-amber-500/18 border border-amber-400/35 flex items-center justify-center text-amber-400 mx-auto">
         <i data-lucide="bell-ring" class="w-7 h-7"></i>
       </div>
       <h3 id="alarm-alert-title" class="text-lg font-extrabold text-white">Próximo Atendimento!</h3>

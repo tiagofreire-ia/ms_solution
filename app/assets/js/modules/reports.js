@@ -133,7 +133,7 @@ const ReportsModule = (function() {
     doc.save(fileName);
     AudioService.playSuccessSound();
     if (typeof window.showToast === 'function') {
-      window.showToast('Backup da Agenda em PDF baixado com sucesso! 📄');
+      window.showToast('Backup da Agenda em PDF baixado com sucesso.');
     }
   }
 
@@ -224,7 +224,7 @@ const ReportsModule = (function() {
 
     ctx.fillStyle = '#34d399';
     ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('✓ COMPROVANTE DE AGENDAMENTO TÉCNICO', 112, 283);
+    ctx.fillText('COMPROVANTE DE AGENDAMENTO TÉCNICO', 112, 283);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = '#e2e8f0';
@@ -274,7 +274,7 @@ const ReportsModule = (function() {
 
     let curY = 572;
     curY = drawField('Condomínio / Empresa / Cliente', apt.clientName, curY, '#ffffff') + 22;
-    curY = drawField('Síndico / Responsável & Região (DF)', `${apt.contactName || 'Administração'}  •  📍 ${apt.regionDf || 'Brasília - DF'}`, curY, '#e2e8f0') + 22;
+    curY = drawField('Síndico / Responsável & Região (DF)', `${apt.contactName || 'Administração'}  •  ${apt.regionDf || 'Brasília - DF'}`, curY, '#e2e8f0') + 22;
     if (apt.address) {
       curY = drawField('Endereço de Atendimento', apt.address, curY, '#cbd5e1') + 22;
     }
@@ -287,12 +287,12 @@ const ReportsModule = (function() {
 
     ctx.fillStyle = '#22d3ee';
     ctx.font = '800 22px "Plus Jakarta Sans", sans-serif';
-    ctx.fillText('🛡️ SEGURANÇA NA PORTARIA & IDENTIFICAÇÃO TÉCNICA', 112, 1118);
+    ctx.fillText('SEGURANÇA NA PORTARIA & IDENTIFICAÇÃO TÉCNICA', 112, 1118);
 
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '500 20px "Plus Jakarta Sans", sans-serif';
     ctx.fillText('Nossa equipe técnica comparecerá devidamente uniformizada e identificada.', 112, 1152);
-    ctx.fillText('Central de Operações NOC 24/7 Brasília - DF • WhatsApp: (61) 99999-9999', 112, 1180);
+    ctx.fillText('Central de Operações NOC 24/7 Brasília - DF • WhatsApp: (61) 98583-3734', 112, 1180);
 
     return canvas;
   }
@@ -333,7 +333,7 @@ const ReportsModule = (function() {
 
     AudioService.playSuccessSound();
     if (typeof window.showToast === 'function') {
-      window.showToast('Card de Confirmação (.PNG) baixado! 🖼️');
+      window.showToast('Card de Confirmação (.PNG) baixado.');
     }
   }
 
@@ -348,7 +348,7 @@ const ReportsModule = (function() {
         await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
         AudioService.playSuccessSound();
         if (typeof window.showToast === 'function') {
-          window.showToast('Imagem copiada! No WhatsApp do cliente, pressione Ctrl+V para colar o Card! 📋');
+          window.showToast('Imagem copiada. No WhatsApp do cliente, pressione Ctrl+V para colar o Card.');
         }
       } else {
         downloadVoucherPng();
@@ -507,7 +507,7 @@ const ReportsModule = (function() {
     doc.save(`ordem-visita-ms-solucoes-${slug}.pdf`);
     AudioService.playSuccessSound();
     if (typeof window.showToast === 'function') {
-      window.showToast('Nota / Ordem de Visita (.PDF) baixada! 📄');
+      window.showToast('Nota / Ordem de Visita (.PDF) baixada.');
     }
   }
 

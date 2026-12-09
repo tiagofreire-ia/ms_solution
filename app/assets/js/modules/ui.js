@@ -31,11 +31,11 @@ const UIModule = (function() {
     document.querySelectorAll('[data-app-tab]').forEach(btn => {
       const btnTab = btn.getAttribute('data-app-tab');
       if (btnTab === activeTab) {
-        btn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow-md', 'shadow-cyan-500/20');
-        btn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/70');
+        btn.classList.add('bg-cyan-500', 'text-slate-950', 'shadow-md');
+        btn.classList.remove('text-slate-300');
       } else {
-        btn.classList.remove('bg-cyan-500', 'text-slate-950', 'shadow-md', 'shadow-cyan-500/20');
-        btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-slate-800/70');
+        btn.classList.remove('bg-cyan-500', 'text-slate-950', 'shadow-md');
+        btn.classList.add('text-slate-300');
       }
     });
 
@@ -163,8 +163,9 @@ const UIModule = (function() {
                   <span class="px-2.5 py-1 rounded-full border text-[10px] font-bold ${priorityMeta.class}">
                     ${priorityMeta.label}
                   </span>
-                  <span class="px-2.5 py-1 rounded-full glass-inset-panel text-cyan-300 text-[10px] font-bold">
-                    📍 ${apt.regionDf || 'Brasília - DF'}
+                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-inset-panel text-cyan-300 text-[10px] font-bold">
+                    <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+                    <span>${apt.regionDf || 'Brasília - DF'}</span>
                   </span>
                 </div>
 

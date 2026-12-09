@@ -833,7 +833,7 @@ if ($action === 'test_push') {
     requireAdminAuth($authRecord);
     try {
         $sentCount = dispatchWebPushToAdmin($pdo, [
-            'title' => '🛡️ MS Soluções • Central Admin',
+            'title' => 'MS Soluções • Central Admin',
             'body'  => 'Notificações Push ativas! Você receberá alertas de visitas técnicas e agendamentos mesmo com a tela bloqueada.',
             'tag'   => 'ms-test-push-' . time(),
             'url'   => './'
@@ -991,7 +991,7 @@ if ($action === 'upsert_appointment') {
             $date = $apt['dateKey'] ?? $today;
             $time = $apt['timeSlot'] ?? '';
             dispatchWebPushToAdmin($pdo, [
-                'title' => "📅 Agendamento Confirmado • {$time}",
+                'title' => "Agendamento Confirmado • {$time}",
                 'body'  => "{$client} — {$service} ({$date} às {$time})",
                 'tag'   => 'apt-' . $apt['id'],
                 'url'   => './'

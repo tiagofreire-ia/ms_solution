@@ -133,10 +133,11 @@ const IntelligenceModule = (function() {
     const intel = analyzeOperationalIntelligence(state);
 
     if (scoreBadge) {
+      const iconName = intel.conflictPair ? 'alert-triangle' : 'brain-circuit';
       const label = intel.conflictPair
-        ? `⚠️ Atenção: Sobreposição de Horário • Score ${intel.score}%`
-        : `🧠 Inteligência Ativa • Eficiência Prevista ${intel.score}%`;
-      scoreBadge.innerText = label;
+        ? `Atenção: Sobreposição de Horário • Score ${intel.score}%`
+        : `Inteligência Ativa • Eficiência Prevista ${intel.score}%`;
+      scoreBadge.innerHTML = `<i data-lucide="${iconName}" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i><span>${label}</span>`;
     }
 
     // Card 1: Previsão Financeira & Conversão de Vistorias
@@ -173,8 +174,9 @@ const IntelligenceModule = (function() {
       <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
         <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full glass-pill text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
-              📈 Previsão Financeira (30d)
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+              <i data-lucide="trending-up" class="w-3 h-3 shrink-0"></i>
+              <span>Previsão Financeira (30d)</span>
             </span>
             <div class="w-8 h-8 rounded-full bg-emerald-500/12 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -193,7 +195,7 @@ const IntelligenceModule = (function() {
         <button type="button"
                 ${card1ActionAttr}
                 class="w-full py-2.5 px-4 rounded-full btn-glass-primary text-xs font-extrabold flex items-center justify-between gap-2">
-          <span class="truncate">📲 ${card1BtnLabel}</span>
+          <span class="inline-flex items-center gap-1.5 truncate"><i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i><span class="truncate">${card1BtnLabel}</span></span>
           <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
         </button>
       </div>
@@ -202,8 +204,9 @@ const IntelligenceModule = (function() {
       <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
         <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
-              🚐 Logística &amp; Rota DF
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
+              <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
+              <span>Logística &amp; Rota DF</span>
             </span>
             <div class="w-8 h-8 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
               <i data-lucide="route" class="w-4 h-4"></i>
@@ -222,7 +225,7 @@ const IntelligenceModule = (function() {
         <button type="button"
                 onclick="window.scheduleSmartSlot('${intel.bestFreeSlot}', '${intel.topDayRegion}')"
                 class="w-full py-2.5 px-4 rounded-full btn-glass-secondary text-xs font-extrabold flex items-center justify-between gap-2">
-          <span class="truncate">📅 Encaixar às ${intel.bestFreeSlot} (${intel.topDayRegion})</span>
+          <span class="truncate">Encaixar às ${intel.bestFreeSlot} (${intel.topDayRegion})</span>
           <i data-lucide="calendar-plus" class="w-3.5 h-3.5 shrink-0"></i>
         </button>
       </div>
@@ -231,8 +234,9 @@ const IntelligenceModule = (function() {
       <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
         <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full glass-inset-panel text-indigo-300 text-[10px] font-extrabold uppercase tracking-wider">
-              🔄 Retenção &amp; Preventiva
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-inset-panel text-indigo-300 text-[10px] font-extrabold uppercase tracking-wider">
+              <i data-lucide="repeat" class="w-3 h-3 shrink-0"></i>
+              <span>Retenção &amp; Preventiva</span>
             </span>
             <div class="w-8 h-8 rounded-full bg-indigo-500/12 border border-white/10 flex items-center justify-center text-indigo-400 shrink-0">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i>
@@ -251,7 +255,7 @@ const IntelligenceModule = (function() {
         <button type="button"
                 onclick="window.scheduleSmartPreventive('${prevId}')"
                 class="w-full py-2.5 px-4 rounded-full btn-glass-neutral text-indigo-300 text-xs font-extrabold flex items-center justify-between gap-2">
-          <span class="truncate">🔧 Agendar Revisão Preventiva (+R$ 480)</span>
+          <span class="truncate">Agendar Revisão Preventiva (+R$ 480)</span>
           <i data-lucide="wrench" class="w-3.5 h-3.5 shrink-0"></i>
         </button>
       </div>
@@ -260,8 +264,9 @@ const IntelligenceModule = (function() {
       <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
         <div class="space-y-2.5 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="px-3 py-1 rounded-full glass-inset-panel text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
-              ⚡ Próxima Ação Crítica
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-inset-panel text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
+              <i data-lucide="zap" class="w-3 h-3 shrink-0"></i>
+              <span>Próxima Ação Crítica</span>
             </span>
             <div class="w-8 h-8 rounded-full bg-amber-500/12 border border-white/10 flex items-center justify-center text-amber-400 shrink-0">
               <i data-lucide="zap" class="w-4 h-4"></i>
@@ -282,7 +287,7 @@ const IntelligenceModule = (function() {
         <button type="button"
                 ${urgentActionAttr}
                 class="w-full py-2.5 px-4 rounded-full btn-glass-secondary text-xs font-extrabold flex items-center justify-between gap-2">
-          <span class="truncate">🚐 Avisar "Equipe A Caminho" (1-Toque)</span>
+          <span class="truncate">Avisar "Equipe A Caminho" (1-Toque)</span>
           <i data-lucide="navigation" class="w-3.5 h-3.5 shrink-0"></i>
         </button>
       </div>

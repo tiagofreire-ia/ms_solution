@@ -70,12 +70,12 @@ const PushModule = (function() {
 
       updatePushButtonUI();
       if (saveRes && saveRes.success && typeof window.showToast === 'function') {
-        window.showToast('Notificações Push ativadas neste dispositivo! 🔔');
+        window.showToast('Notificações Push ativadas neste dispositivo.');
       }
     } catch (e) {
       updatePushButtonUI();
       if (typeof window.showToast === 'function') {
-        window.showToast('Notificações locais do navegador habilitadas! 🔔');
+        window.showToast('Notificações locais do navegador habilitadas.');
       }
     }
   }
@@ -92,7 +92,7 @@ const PushModule = (function() {
       })
       .catch(() => {
         if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification('🛡️ MS Soluções • Teste Local', {
+          new Notification('MS Soluções • Teste Local', {
             body: 'Notificações do navegador estão funcionando perfeitamente!'
           });
         } else if (typeof window.showToast === 'function') {

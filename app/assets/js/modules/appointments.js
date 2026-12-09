@@ -162,7 +162,7 @@ const AppointmentsModule = (function() {
     AudioService.playSuccessSound();
 
     if (typeof window.showToast === 'function') {
-      window.showToast(id ? 'Agendamento atualizado com sucesso! ✅' : 'Novo serviço agendado na nuvem! 📅');
+      window.showToast(id ? 'Agendamento atualizado com sucesso.' : 'Novo serviço agendado na nuvem.');
     }
     if (typeof onSaved === 'function') {
       onSaved(record);

@@ -40,7 +40,7 @@ const AuthModule = (function() {
       }
     } else {
       if (helperEl) {
-        helperEl.textContent = 'Acesso protegido pela sua senha pessoal de administrador (alterável nas Configurações ⚙️).';
+        helperEl.textContent = 'Acesso protegido pela sua senha pessoal de administrador (alterável nas Configurações).';
       }
       if (submitLabel) {
         submitLabel.textContent = 'Acessar Painel de Agendamentos';
@@ -74,7 +74,7 @@ const AuthModule = (function() {
     if (showWelcomeToast) {
       AudioService.playSuccessSound();
       if (typeof window.showToast === 'function') {
-        window.showToast('Bem-vindo ao Painel Administrativo MS Soluções! 🛡️');
+        window.showToast('Bem-vindo ao Painel Administrativo MS Soluções.');
       }
     }
     if (typeof onAuthenticated === 'function') {

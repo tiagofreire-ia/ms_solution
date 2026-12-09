@@ -109,7 +109,7 @@
       dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
       text.innerText = 'MySQL Sincronizado';
     } else if (status === 'syncing') {
-      dot.className = 'w-2 h-2 rounded-full bg-cyan-400 animate-ping';
+      dot.className = 'w-2 h-2 rounded-full bg-cyan-400';
       text.innerText = 'Sincronizando...';
     } else if (status === 'error') {
       dot.className = 'w-2 h-2 rounded-full bg-rose-400';
@@ -142,7 +142,7 @@
     localStorage.setItem('ms_solucoes_theme', isDark ? 'dark' : 'light');
     AudioService.playClickSound();
     updateThemeButtonUI();
-    window.showToast(isDark ? 'Modo Escuro ativado 🌙' : 'Modo Claro ativado ☀️');
+    window.showToast(isDark ? 'Modo Escuro ativado.' : 'Modo Claro ativado.');
   };
 
   // Toast Global
@@ -301,7 +301,7 @@
   window.toggleAppSound = function() {
     const enabled = AudioService.toggleSound();
     updateSoundButtonUI();
-    window.showToast(enabled ? 'Sons e alarmes ativados 🔊' : 'Sons silenciados 🔇');
+    window.showToast(enabled ? 'Sons e alarmes ativados.' : 'Sons silenciados.');
   };
 
   window.openSettingsModal = function() {
@@ -344,8 +344,8 @@
     AudioService.playSuccessSound();
     window.showToast(
       newPassword
-        ? 'Senha e configurações do Administrador atualizadas com segurança! 🔐'
-        : 'Configurações do Administrador salvas na nuvem! ⚙️'
+        ? 'Senha e configurações do Administrador atualizadas com segurança.'
+        : 'Configurações do Administrador salvas na nuvem.'
     );
   };
 
@@ -374,7 +374,7 @@
     a.download = `ms-solucoes-backup-${StorageManager.getTodayKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    window.showToast('Backup JSON exportado com sucesso! 💾');
+    window.showToast('Backup JSON exportado com sucesso.');
   };
 
   window.exportAgendaBackupPdf = function() {
