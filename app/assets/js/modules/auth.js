@@ -30,23 +30,24 @@ const AuthModule = (function() {
     if (isSetupMode) {
       if (helperEl) {
         helperEl.textContent = 'Primeiro acesso: defina uma senha forte de administrador (mínimo 8 caracteres). Ela será armazenada com hash seguro.';
+        helperEl.classList.remove('hidden');
       }
       if (submitLabel) {
-        submitLabel.textContent = 'Definir Senha & Acessar Painel';
+        submitLabel.textContent = 'Definir Senha e Entrar';
       }
       if (input) {
-        input.placeholder = 'Crie sua senha de administrador (mín. 8 caracteres)...';
+        input.placeholder = 'Crie sua senha (mín. 8 caracteres)';
         input.setAttribute('autocomplete', 'new-password');
       }
     } else {
       if (helperEl) {
-        helperEl.textContent = 'Acesso protegido pela sua senha pessoal de administrador (alterável nas Configurações).';
+        helperEl.classList.add('hidden');
       }
       if (submitLabel) {
-        submitLabel.textContent = 'Acessar Painel de Agendamentos';
+        submitLabel.textContent = 'Entrar no Painel';
       }
       if (input) {
-        input.placeholder = 'Digite sua senha de administrador...';
+        input.placeholder = 'Senha de administrador';
         input.setAttribute('autocomplete', 'current-password');
       }
     }
@@ -241,12 +242,14 @@ const AuthModule = (function() {
   }
 
   function applyOwnerHeader(state) {
+    const ownerName = (state.settings && state.settings.ownerName)
+      ? state.settings.ownerName
+      : APP_CONSTANTS.OWNER_NAME;
     const nameEl = document.getElementById('owner-greeting-name');
-    if (nameEl) {
-      nameEl.innerText = (state.settings && state.settings.ownerName)
-        ? state.settings.ownerName
-        : APP_CONSTANTS.OWNER_NAME;
-    }
+    if (nameEl) nameEl.innerText = ownerName;
+    document.querySelectorAll('[data-owner-name]').forEach(el => {
+      el.innerText = ownerName;
+    });
   }
 
   function logout(state) {

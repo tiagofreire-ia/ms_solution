@@ -169,26 +169,29 @@ const IntelligenceModule = (function() {
       ? `onclick="window.sendAppointmentWhatsApp('${intel.nextUrgent.id}', 'on_way')"`
       : `onclick="window.openNewAppointmentModal()"`;
 
+    const spark = (vals, c1, c2, id) => (
+      window.DashboardModule && typeof DashboardModule.buildSparklineSvg === 'function'
+        ? DashboardModule.buildSparklineSvg(vals, c1, c2, id, true)
+        : ''
+    );
+
     container.innerHTML = `
       <!-- CARD 1: PREVISÃO DE RECEITA & CONVERSÃO COMERCIAL -->
-      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
-        <div class="space-y-2.5 min-w-0">
+      <div class="ms-card p-5 flex flex-col justify-between gap-3.5 min-w-0">
+        <div class="space-y-2 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
-              <i data-lucide="trending-up" class="w-3 h-3 shrink-0"></i>
-              <span>Previsão Financeira (30d)</span>
-            </span>
-            <div class="w-8 h-8 rounded-full bg-emerald-500/12 border border-white/10 flex items-center justify-center text-emerald-400 shrink-0">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </div>
+            <span class="text-xs font-semibold text-slate-400">Previsão Financeira (30d)</span>
+            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400 shrink-0"></i>
           </div>
 
-          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug">
-            Projeção de Fechamento: <span class="text-emerald-400 tabular-nums">${formatCurrency(intel.projectedRevenue)}</span>
+          <h4 class="text-base sm:text-lg font-extrabold text-emerald-400 tabular-nums leading-snug">
+            ${formatCurrency(intel.projectedRevenue)}
           </h4>
 
+          <div class="w-full h-9">${spark([1200, 2400, 2900, 3800, Math.max(4500, intel.projectedRevenue)], '#059669', '#34D399', 'intel-spark-1')}</div>
+
           <p class="text-[11px] text-slate-300 leading-relaxed break-words">
-            Você possui <strong>${intel.freeInspectionsCount} vistoria(s) diagnóstica(s)</strong> no funil. Com ticket médio de <strong>${formatCurrency(intel.avgTicket)}</strong>, converter essas vistorias adiciona <strong>+${formatCurrency(intel.estimatedConversionValue)}</strong> ao mês.
+            Você possui <strong>${intel.freeInspectionsCount} vistoria(s) diagnóstica(s)</strong> no funil. Converter essas vistorias adiciona <strong>+${formatCurrency(intel.estimatedConversionValue)}</strong> ao mês.
           </p>
         </div>
 
@@ -201,21 +204,18 @@ const IntelligenceModule = (function() {
       </div>
 
       <!-- CARD 2: INTELIGÊNCIA LOGÍSTICA & ROTA POR RA DO DF -->
-      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
-        <div class="space-y-2.5 min-w-0">
+      <div class="ms-card p-5 flex flex-col justify-between gap-3.5 min-w-0">
+        <div class="space-y-2 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
-              <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i>
-              <span>Logística &amp; Rota DF</span>
-            </span>
-            <div class="w-8 h-8 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-              <i data-lucide="route" class="w-4 h-4"></i>
-            </div>
+            <span class="text-xs font-semibold text-slate-400">Logística &amp; Rota DF</span>
+            <i data-lucide="route" class="w-4 h-4 text-cyan-400 shrink-0"></i>
           </div>
 
-          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug">
-            Janela Ideal às <span class="text-cyan-400 tabular-nums">${intel.bestFreeSlot}</span> em <span class="text-cyan-400">${intel.topDayRegion}</span>
+          <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug">
+            <span class="text-cyan-400 tabular-nums">${intel.bestFreeSlot}</span> &bull; ${intel.topDayRegion}
           </h4>
+
+          <div class="w-full h-9">${spark([2, 3.2, 2.4, 4.1, 3.6, 5], '#00B4D8', '#3A86FF', 'intel-spark-2')}</div>
 
           <p class="text-[11px] text-slate-300 leading-relaxed break-words">
             ${logisticsStatus}
@@ -231,24 +231,21 @@ const IntelligenceModule = (function() {
       </div>
 
       <!-- CARD 3: PREVISÃO DE MANUTENÇÃO PREVENTIVA & RECORRÊNCIA -->
-      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
-        <div class="space-y-2.5 min-w-0">
+      <div class="ms-card p-5 flex flex-col justify-between gap-3.5 min-w-0">
+        <div class="space-y-2 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-inset-panel text-indigo-300 text-[10px] font-extrabold uppercase tracking-wider">
-              <i data-lucide="repeat" class="w-3 h-3 shrink-0"></i>
-              <span>Retenção &amp; Preventiva</span>
-            </span>
-            <div class="w-8 h-8 rounded-full bg-indigo-500/12 border border-white/10 flex items-center justify-center text-indigo-400 shrink-0">
-              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
-            </div>
+            <span class="text-xs font-semibold text-slate-400">Retenção &amp; Preventiva</span>
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-400 shrink-0"></i>
           </div>
 
-          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug truncate">
-            Ciclo Preventivo: ${prevName}
+          <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug truncate">
+            ${prevName}
           </h4>
 
+          <div class="w-full h-9">${spark([480, 960, 1440, 1920, 2400], '#6366F1', '#38BDF8', 'intel-spark-3')}</div>
+
           <p class="text-[11px] text-slate-300 leading-relaxed break-words">
-            Sistemas de CFTV, Nobreaks e Controle Facial em <strong>${prevRegion}</strong> exigem revisão trimestral para evitar falhas críticas e gerar receita recorrente (R$ 480,00).
+            Revisão trimestral de CFTV, Nobreaks e Controle Facial em <strong>${prevRegion}</strong> gera receita recorrente (R$ 480,00).
           </p>
         </div>
 
@@ -261,25 +258,22 @@ const IntelligenceModule = (function() {
       </div>
 
       <!-- CARD 4: COMO AGIR AGORA (PRIORIDADE TÁTICA & SLA NOC 24/7) -->
-      <div class="ms-card p-5 sm:p-6 flex flex-col justify-between gap-4 min-w-0">
-        <div class="space-y-2.5 min-w-0">
+      <div class="ms-card p-5 flex flex-col justify-between gap-3.5 min-w-0">
+        <div class="space-y-2 min-w-0">
           <div class="flex items-center justify-between gap-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-inset-panel text-amber-300 text-[10px] font-extrabold uppercase tracking-wider">
-              <i data-lucide="zap" class="w-3 h-3 shrink-0"></i>
-              <span>Próxima Ação Crítica</span>
-            </span>
-            <div class="w-8 h-8 rounded-full bg-amber-500/12 border border-white/10 flex items-center justify-center text-amber-400 shrink-0">
-              <i data-lucide="zap" class="w-4 h-4"></i>
-            </div>
+            <span class="text-xs font-semibold text-slate-400">Próxima Ação Crítica</span>
+            <i data-lucide="zap" class="w-4 h-4 text-amber-400 shrink-0"></i>
           </div>
 
-          <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug truncate">
+          <h4 class="text-base sm:text-lg font-extrabold text-white leading-snug truncate">
             ${urgentTitle}
           </h4>
 
+          <div class="w-full h-9">${spark([85, 88, 91, 94, intel.score || 96], '#F59E0B', '#FBBF24', 'intel-spark-4')}</div>
+
           <p class="text-[11px] text-slate-300 leading-relaxed break-words">
             ${intel.urgentPendingCount > 0
-              ? `Existem <strong>${intel.urgentPendingCount} chamado(s) de prioridade Alta/Urgente</strong> aguardando execução. Notifique o deslocamento da equipe para blindar o SLA.`
+              ? `Existem <strong>${intel.urgentPendingCount} chamado(s) prioritário(s)</strong> aguardando execução. Notifique o deslocamento da equipe.`
               : `Todos os chamados prioritários estão sob controle. Antecipe o aviso de deslocamento do próximo cliente do dia.`}
           </p>
         </div>

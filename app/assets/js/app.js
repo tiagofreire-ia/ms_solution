@@ -24,6 +24,7 @@
     AudioService.loadSoundPreference();
     updateSoundButtonUI();
     updateThemeButtonUI();
+    initSidebarCollapse();
     setupPWAInstall();
     registerServiceWorker();
 
@@ -73,8 +74,10 @@
       const target = `${window.location.protocol}//${rootDomain}`;
       const l1 = document.getElementById('back-to-landing-login');
       const l2 = document.getElementById('sidebar-landing-link');
+      const lTerms = document.getElementById('login-terms-link');
       if (l1) l1.href = target;
       if (l2) l2.href = target;
+      if (lTerms) lTerms.href = `${target}/termos.html`;
     }
   }
 
@@ -131,11 +134,58 @@
     const isDark = document.documentElement.classList.contains('dark');
     const iconName = isDark ? 'sun' : 'moon';
     const navIcon = document.getElementById('theme-toggle-icon');
-    const loginIcon = document.getElementById('login-theme-icon');
+    const lightBtn = document.getElementById('login-theme-light-btn');
+    const darkBtn = document.getElementById('login-theme-dark-btn');
+    const themeColorMeta = document.getElementById('app-theme-color-meta');
+
     if (navIcon) navIcon.setAttribute('data-lucide', iconName);
-    if (loginIcon) loginIcon.setAttribute('data-lucide', iconName);
+    if (themeColorMeta) themeColorMeta.setAttribute('content', isDark ? '#040A12' : '#EDF4FC');
+    if (lightBtn && darkBtn) {
+      lightBtn.classList.toggle('login-theme-btn-active', !isDark);
+      lightBtn.classList.toggle('login-theme-btn-inactive', isDark);
+      darkBtn.classList.toggle('login-theme-btn-active', isDark);
+      darkBtn.classList.toggle('login-theme-btn-inactive', !isDark);
+    }
     UIModule.refreshIcons();
   }
+
+  window.setAppTheme = function(mode) {
+    const shouldBeDark = mode === 'dark';
+    const isCurrentlyDark = document.documentElement.classList.contains('dark');
+    if (shouldBeDark === isCurrentlyDark) return;
+    document.documentElement.classList.toggle('dark', shouldBeDark);
+    localStorage.setItem('ms_solucoes_theme', shouldBeDark ? 'dark' : 'light');
+    AudioService.playClickSound();
+    updateThemeButtonUI();
+    window.showToast(shouldBeDark ? 'Modo Escuro ativado.' : 'Modo Claro ativado.');
+  };
+
+  function applySidebarCollapseUI(collapsed) {
+    const shell = document.getElementById('app-shell');
+    const icon = document.getElementById('sidebar-collapse-icon');
+    if (shell) shell.classList.toggle('sidebar-collapsed', Boolean(collapsed));
+    if (icon) icon.setAttribute('data-lucide', collapsed ? 'panel-left-open' : 'panel-left-close');
+    UIModule.refreshIcons();
+  }
+
+  function initSidebarCollapse() {
+    let collapsed = false;
+    try {
+      collapsed = localStorage.getItem('ms_solucoes_sidebar_collapsed') === 'true';
+    } catch (e) {}
+    applySidebarCollapseUI(collapsed);
+  }
+
+  window.toggleSidebarCollapse = function() {
+    const shell = document.getElementById('app-shell');
+    if (!shell) return;
+    const next = !shell.classList.contains('sidebar-collapsed');
+    try {
+      localStorage.setItem('ms_solucoes_sidebar_collapsed', next ? 'true' : 'false');
+    } catch (e) {}
+    AudioService.playClickSound();
+    applySidebarCollapseUI(next);
+  };
 
   window.toggleAppTheme = function() {
     const isDark = document.documentElement.classList.toggle('dark');
@@ -143,6 +193,18 @@
     AudioService.playClickSound();
     updateThemeButtonUI();
     window.showToast(isDark ? 'Modo Escuro ativado.' : 'Modo Claro ativado.');
+  };
+
+  window.toggleLoginPasswordVisibility = function() {
+    const input = document.getElementById('login-pass');
+    const eyeIcon = document.getElementById('login-pass-eye-icon');
+    if (!input) return;
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    if (eyeIcon) {
+      eyeIcon.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+      UIModule.refreshIcons();
+    }
   };
 
   // Toast Global

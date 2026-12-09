@@ -140,6 +140,24 @@ const QuotesModule = (function() {
     if (elApproved) elApproved.innerText = formatCurrency(approvedTotal);
     if (elConversion) elConversion.innerText = `${conversionRate}% (${approved.length}/${all.length})`;
     if (elMrr) elMrr.innerText = `${formatCurrency(monthlyRecurring)}/mês`;
+
+    // Renderiza gráficos sparkline SVG nos 4 KPI cards comerciais de Orçamentos
+    if (window.DashboardModule && typeof DashboardModule.buildSparklineSvg === 'function') {
+      const renderQuoteSpark = (id, values, c1, c2) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = DashboardModule.buildSparklineSvg(values, c1, c2, id, true);
+      };
+      const sortedVals = active.slice(0, 6).reverse().map(q => Number(q.totalValue) || 0);
+      const pipeSeries = sortedVals.length >= 2 ? sortedVals : [3200, 4800, 4100, 6500, Math.max(7200, pipelineTotal)];
+      const appSeries = [1500, 2900, 3400, 4800, Math.max(5200, approvedTotal)];
+      const convSeries = [25, 38, 42, 55, Math.max(30, conversionRate)];
+      const mrrSeries = [450, 690, 980, 1250, Math.max(1400, monthlyRecurring)];
+
+      renderQuoteSpark('quote-spark-pipeline', pipeSeries, '#00B4D8', '#3A86FF');
+      renderQuoteSpark('quote-spark-approved', appSeries, '#059669', '#34D399');
+      renderQuoteSpark('quote-spark-conversion', convSeries, '#F59E0B', '#FBBF24');
+      renderQuoteSpark('quote-spark-mrr', mrrSeries, '#00B4D8', '#38E8FF');
+    }
   }
 
   function renderQuoteStatusPills(state) {
