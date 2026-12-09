@@ -4,14 +4,38 @@ const APP_CONSTANTS = {
   APP_NAME: 'MS Soluções • Painel de Agendamentos',
   SEMVER: {
     MAJOR: 1,
-    MINOR: 11,
-    PATCH: 0
+    MINOR: 12,
+    PATCH: 1
   },
-  VERSION: '1.11.0',
-  BUILD: '20261209.04',
+  VERSION: '1.12.1',
+  BUILD: '20261209.06',
   RELEASE_DATE: '09 de Dezembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.12.1',
+      type: 'PATCH',
+      date: '09/12/2026',
+      title: 'Refinamento UI/UX do Header, Configurações, Rodapé Unificado e Cards no Modo Claro',
+      items: [
+        'Correção da cor de seleção/hover das abas de navegação na pílula flutuante para tons translúcidos da paleta (ciano/azul-royal) no Modo Claro e Escuro.',
+        'Remoção do badge Modo Local (Cache) e migração dos botões Instalar App e Ativar Push para dentro do modal Configurações, liberando espaço para exibir todas as 5 abas sem cortes.',
+        'Padronização do rodapé em todas as telas (Landing Page, Login e WebApp Admin): link neutro "Óptima Tecnologia" sem cor destacada/sublinhado, remoção do texto "www.optimati.com.br •" e exibição limpa apenas do versionamento.',
+        'Ajuste de luminosidade e contraste dos cards (.ms-card) e modais no Modo Claro para vidro fosco branco limpo, eliminando o aspecto acinzentado.'
+      ]
+    },
+    {
+      version: 'v1.12.0',
+      type: 'MINOR',
+      date: '09/12/2026',
+      title: 'Identidade Real (img-ms), Landing Page Corporativa Completa (6 Soluções, 3 Segmentos, FAQ) e Zero Emojis Unicode',
+      items: [
+        'Integração da logo oficial MS Soluções (logo-ms.jpg) e favicons vetoriais fieis ao escudo oficial na Landing Page e no WebApp Admin.',
+        'Substituição total de fotos genéricas por imagens sob medida geradas na identidade da marca (hero-noc.jpg, about-condo.jpg, hardware-showcase.jpg).',
+        'Landing Page completa com Quem Somos Nós + 4 Pilares + Valores, 3 Segmentos (Condomínios, Empresas, Residências), 6 Soluções & Equipamentos, Marcas Homologadas (Intelbras, PPA, Control iD), Cobertura DF, Depoimentos, FAQ, Vistoria Gratuita e botão flutuante WhatsApp.',
+        'Remoção de 100% dos emojis Unicode em landing/ e app/, substituídos por ícones vetoriais Lucide Icons.'
+      ]
+    },
     {
       version: 'v1.11.0',
       type: 'MINOR',
@@ -60,9 +84,9 @@ const APP_CONSTANTS = {
       version: 'v1.8.2',
       type: 'PATCH',
       date: '30/11/2026',
-      title: 'Menu Mobile no Topo (Gaveta ☰ + Barra Deslizante) e Botão "← Voltar" nos Módulos e Modais',
+      title: 'Menu Mobile no Topo (Gaveta + Barra Deslizante) e Botão "← Voltar" nos Módulos e Modais',
       items: [
-        'Novo botão "☰ Menu" e gaveta de navegação mobile (#mobile-drawer-menu) no topo do celular, além de barra de abas deslizante sempre visível.',
+        'Novo botão "Menu" e gaveta de navegação mobile (#mobile-drawer-menu) no topo do celular, além de barra de abas deslizante sempre visível.',
         'Inclusão do botão explícito "← Voltar para Agenda" no topo dos módulos Orçamentos, Gráficos, Previsão e Serviços.',
         'Inclusão do botão fixo "← Voltar" no cabeçalho e rodapé dos modais de Novo Orçamento, Novo Agendamento, Proposta PDF/Card, Comprovante e Configurações.'
       ]
@@ -454,13 +478,13 @@ const APP_CONSTANTS = {
     const tech = apt.technician || 'Equipe Técnica MS Soluções';
 
     if (type === 'confirm') {
-      return `Olá${contact}! Tudo bem? 🛡️\n\nAqui é da *MS Soluções em Segurança*.\nConfirmamos o seu agendamento:\n\n📍 *Local:* ${client} (${region})\n🔧 *Serviço:* ${service}\n📅 *Data:* ${dateBr} às *${time}*\n👷 *Responsável:* ${tech}\n\nQualquer dúvida, estamos à disposição 24h!`;
+      return `Olá${contact}! Tudo bem?\n\nAqui é da *MS Soluções em Segurança*.\nConfirmamos o seu agendamento:\n\n• *Local:* ${client} (${region})\n• *Serviço:* ${service}\n• *Data:* ${dateBr} às *${time}*\n• *Responsável:* ${tech}\n\nQualquer dúvida, estamos à disposição 24h!`;
     }
     if (type === 'on_way') {
-      return `Olá${contact}! 🚐💨\n\nInformamos que nossa equipe técnica (*${tech}*) já está em deslocamento para *${client}* (${region}) referente ao atendimento de *${service}* agendado para hoje às *${time}*.`;
+      return `Olá${contact}!\n\nInformamos que nossa equipe técnica (*${tech}*) já está em deslocamento para *${client}* (${region}) referente ao atendimento de *${service}* agendado para hoje às *${time}*.`;
     }
     if (type === 'completed') {
-      return `Olá${contact}! ✅🛡️\n\nO atendimento de *${service}* em *${client}* foi *concluído com sucesso* pela equipe da *MS Soluções em Segurança*.\n\nAgradecemos a confiança! Nosso plantão NOC 24/7 permanece ativo para qualquer suporte.`;
+      return `Olá${contact}!\n\nO atendimento de *${service}* em *${client}* foi *concluído com sucesso* pela equipe da *MS Soluções em Segurança*.\n\nAgradecemos a confiança! Nosso plantão NOC 24/7 permanece ativo para qualquer suporte.`;
     }
     return `Olá${contact}! Aqui é da *MS Soluções em Segurança* sobre o atendimento de *${service}* em *${client}* no dia ${dateBr} às ${time}.`;
   }

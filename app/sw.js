@@ -1,5 +1,5 @@
 // Service Worker para funcionamento Offline e Cache no Servidor Web (Hostinger)
-const CACHE_NAME = 'ms-solucoes-agenda-v1.11.0';
+const CACHE_NAME = 'ms-solucoes-agenda-v1.12.1';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const ASSETS_TO_CACHE = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/apple-touch-icon.png',
+  './assets/img/logo-ms.jpg',
   'https://cdn.tailwindcss.com',
   'https://unpkg.com/lucide@latest',
   'https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js',
@@ -82,7 +83,7 @@ self.addEventListener('fetch', (event) => {
 // Listener de Notificações Push Nativas (com celular bloqueado / app fechado)
 self.addEventListener('push', (event) => {
   let pushData = {
-    title: '🛡️ MS Soluções • Alerta de Agenda',
+    title: 'MS Soluções • Alerta de Agenda',
     body: 'Você tem um atendimento técnico programado na agenda!',
     icon: './assets/icons/icon-192.png',
     badge: './assets/icons/icon-192.png',
@@ -112,7 +113,7 @@ self.addEventListener('push', (event) => {
       timestamp: Date.now()
     },
     actions: [
-      { action: 'open', title: 'Abrir Agenda 🛡️' }
+      { action: 'open', title: 'Abrir Agenda' }
     ]
   };
 

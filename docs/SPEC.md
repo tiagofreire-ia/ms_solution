@@ -2,7 +2,7 @@
 > **Projeto**: MS Soluções em Segurança — Landing Page & WebApp Administrativo de Agendamentos  
 > **Padrão**: *GitHub Spec Kit (Specify)* combinado com *C4 Model* e *KISS (Keep It Simple, Stupid)*  
 > **Paradigma**: Zero-Build Static PWA, Offline-First, Pure Vanilla ES6+, Tailwind CSS & PHP 8 PDO MySQL  
-> **Versão Atual (SemVer)**: `v1.11.0` (`MAJOR: 1`, `MINOR: 11`, `PATCH: 0`)  
+> **Versão Atual (SemVer)**: `v1.12.1` (`MAJOR: 1`, `MINOR: 12`, `PATCH: 1`)  
 > **Documentação Modular Docs-as-Code (4 Diagramas Essenciais)**: [docs/arquitetura/README.md](file:///c:/Users/tiago.rodrigues/.gemini/antigravity-ide/scratch/ms_solution/docs/arquitetura/README.md)
 
 ---
@@ -43,7 +43,9 @@ flowchart LR
 ```
 
 ### Histórico de Versões (Changelog Oficial — Resumo)
-- **`v1.11.0` (Atual — `MINOR`)**: **Landing Page Apple Liquid Glass & Identidade Oficial MS Soluções** (`@mssolucoes.oficialdf`, WhatsApp `(61) 98583-3734`, e-mail `mssolucoes.oficialdf@gmail.com`, faixa de marcas homologadas Intelbras/PPA/Control iD e 4 cards de portfólio).
+- **`v1.12.1` (Atual — `PATCH`)**: **Refinamento UI/UX do Header, Configurações, Rodapé Unificado e Cards Modo Claro** (hover das abas na paleta ciano/azul-royal, exibição sem cortes das 5 abas, migração de Modo Local/Instalar App/Ativar Push para Configurações, rodapé padronizado sem URL impressa/sublinhado em todas as telas e cards/modais em vidro fosco branco limpo no Modo Claro).
+- **`v1.12.0` (`MINOR`)**: **Identidade Real (`img-ms`) & Landing Page Oficial Completa** (logo oficial em `landing/` e `app/`, fotografias sob medida sem banco de imagens, 3 Segmentos, 6 Soluções, Quem Somos + 4 Pilares, Marcas Homologadas, Cobertura DF, FAQ, Vistoria Gratuita, WhatsApp FAB e **Zero Emojis Unicode**).
+- **`v1.11.0` (`MINOR`)**: **Landing Page Apple Liquid Glass & Identidade Oficial MS Soluções** (`@mssolucoes.oficialdf`, WhatsApp `(61) 98583-3734`, e-mail `mssolucoes.oficialdf@gmail.com`).
 - **`v1.10.0` (`MINOR`)**: **UI/UX Apple Liquid Glass Minimalista no WebApp Admin** (Floating Pill Header, Floating Bottom Dock mobile, Login com halo luminoso, KPIs minimalistas, Timeline na Agenda, Logística DF ciano→azul-royal e 6 modais refinados).
 - **`v1.9.0` (`MINOR`)**: **Design System Apple visionOS / iOS 26 Liquid Glass** (`#040A12` + aurora ciano/azul-royal, `blur(24px) saturate(160%)`, botões pílula e Modo Claro WCAG AA).
 - **`v1.8.3` (`PATCH`)**: **Blindagem de Segurança** (remoção de credenciais hardcoded, `app/config.example.php`, autenticação server-side `password_hash`/`HMAC-SHA256`).
@@ -155,5 +157,5 @@ erDiagram
 - [x] **Dual-Theme (Dark & Light Mode)**: Alternância fluida Sol/Lua na Landing Page e no WebApp.
 - [x] **Backup em PDF & JSON**: Exportação completa da agenda em PDF executivo e JSON técnico.
 - [x] **Comprovante do Cliente (Card PNG + Nota OS PDF)**: Geração instantânea em cada card de agendamento para envio no WhatsApp.
-- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.11.0` ativo no código, interface e documentação.
+- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.12.1` ativo no código, interface e documentação.
 - [x] **Testes Automatizados Verificados**: Suíte `scripts/test-suite.mjs` com 100% de aprovação reportada ao usuário.

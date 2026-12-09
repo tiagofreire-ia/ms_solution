@@ -82,19 +82,45 @@ test('1. SpecKit & Governança', 'Apenas os 4 diagramas essenciais em docs/arqui
 // ============================================================================
 // 2. TESTES DA LANDING PAGE (/landing/index.html)
 // ============================================================================
-test('2. Landing Page (/landing)', 'Seções institucionais MS Soluções, 4 soluções, marcas homologadas, contatos oficiais, botão Admin e créditos Óptima presentes', () => {
+test('2. Landing Page (/landing)', 'Identidade real (logo-ms.jpg, imagens sob medida), 3 segmentos, 6 soluções, marcas, FAQ, contatos oficiais e créditos Óptima', () => {
   const html = readFile('landing/index.html');
+  assert(html.includes('./assets/img/logo-ms.jpg'), 'Logo oficial logo-ms.jpg não referenciada em landing/index.html');
+  assert(html.includes('./assets/img/hero-noc.jpg') && html.includes('./assets/img/about-condo.jpg') && html.includes('./assets/img/hardware-showcase.jpg'), 'Imagens proprietárias sob medida ausentes em landing/index.html');
+  assert(!html.includes('unsplash.com'), 'landing/index.html não deve usar fotos genéricas de banco de imagens (Unsplash)');
+  for (const imgRel of ['landing/assets/img/logo-ms.jpg', 'landing/assets/img/hero-noc.jpg', 'landing/assets/img/about-condo.jpg', 'landing/assets/img/hardware-showcase.jpg', 'app/assets/img/logo-ms.jpg']) {
+    assert(fs.existsSync(path.join(ROOT, imgRel)), `Asset visual obrigatório ausente: ${imgRel}`);
+  }
   assert(html.includes('Sua segurança é o') && html.includes('nosso compromisso'), 'Headline oficial do Hero ausente');
   assert(html.includes('Sua tranquilidade é a nossa missão.'), 'Assinatura oficial ausente');
-  assert(html.includes('Portaria Remota'), 'Seção Portaria Remota ausente');
-  assert(html.includes('Câmeras de Segurança CFTV 24h') && html.includes('Monitoramento por Câmeras 24h'), 'Seção Câmeras CFTV 24h ausente');
-  assert(html.includes('Reconhecimento Facial') && html.includes('Controle de Acesso Inteligente'), 'Seção Reconhecimento Facial & Controle de Acesso ausente');
-  assert(html.includes('Automatizadores de Portões') && html.includes('Fechaduras Digitais'), 'Seção Automatizadores & Fechaduras Digitais ausente');
-  assert(html.includes('Intelbras') && html.includes('PPA') && html.includes('Control iD'), 'Faixa de marcas homologadas (Intelbras, PPA, Control iD) ausente');
-  assert(html.includes('id="admin-app-link"'), 'Botão de acesso ao subdomínio Admin ausente');
+  assert(html.includes('Mais do que segurança, é tranquilidade!') && html.includes('Tecnologia, monitoramento e pessoas trabalhando por você!'), 'Slogans oficiais ausentes');
+  assert(html.includes('Condomínios Verticais e Horizontais') && html.includes('Empresas &amp; Comércios') && html.includes('Residências &amp; Casas'), '3 Segmentos dedicados ausentes');
+  assert(html.includes('Sistemas de Câmeras de Segurança (CFTV 24h)') && html.includes('Reconhecimento Facial &amp; Controle de Acesso') && html.includes('Portaria Remota Inteligente') && html.includes('Automatizadores de Portões &amp; Motores') && html.includes('Fechaduras Digitais &amp; Eletromagnéticas') && html.includes('Instalação, Manutenção &amp; Centrais de Alarme'), 'Catálogo completo de 6 soluções incompleto');
+  assert(html.includes('Intelbras') && html.includes('PPA') && html.includes('Control iD'), 'Faixa de marcas homologadas ausente');
+  assert(html.includes('id="faq"') && html.includes('id="floating-whatsapp-btn"') && html.includes('id="admin-app-link"'), 'FAQ, botão flutuante WhatsApp ou acesso Admin ausente');
   assert(html.includes('wa.me/5561985833734') && html.includes('(61) 98583-3734'), 'WhatsApp oficial (61) 98583-3734 ausente');
   assert(html.includes('mssolucoes.oficialdf@gmail.com') && html.includes('@mssolucoes.oficialdf'), 'E-mail ou Instagram oficial ausente');
-  assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos e link Óptima Tecnologia ausentes no rodapé da Landing Page');
+  assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos Óptima Tecnologia ausentes no rodapé');
+  assert(!html.includes('(www.optimati.com.br)') && !html.includes('www.optimati.com.br •'), 'URL escrita www.optimati.com.br não deve aparecer no texto visível do rodapé de landing/index.html');
+});
+
+test('2. Direção de Arte & Zero Emojis', 'Zero emojis Unicode em landing/ e app/ (100% ícones vetoriais Lucide / SVG)', () => {
+  const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2300}-\u{23FF}]/gu;
+  const walk = (dir) => {
+    let out = [];
+    for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, ent.name);
+      if (ent.isDirectory()) out = out.concat(walk(p));
+      else if (/\.(html|js|css|php)$/i.test(ent.name)) out.push(p);
+    }
+    return out;
+  };
+  for (const folder of ['landing', 'app']) {
+    for (const full of walk(path.join(ROOT, folder))) {
+      const content = fs.readFileSync(full, 'utf8');
+      const found = content.match(emojiRe);
+      assert(!found, `Emoji Unicode encontrado (${found ? found.join(' ') : ''}) em ${path.relative(ROOT, full)}`);
+    }
+  }
 });
 
 test('2. Landing Page (/landing)', 'Suporte Dual-Theme e Separação Estrita HTML/CSS/JS em /landing/assets/', () => {
@@ -345,6 +371,7 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
   assert(html.includes('id="intelligence-center-section"') && html.includes('id="intelligence-cards-grid"'), 'Seção Central de Inteligência (Como Agir & Prever) ausente em app/index.html');
   assert(html.includes('id="chart-weekly-bars"') && html.includes('id="chart-services-donut"') && html.includes('id="chart-status-funnel"'), 'Containers dos 3 gráficos ausentes em app/index.html');
   assert(html.includes('Óptima Tecnologia') && html.includes('https://www.optimati.com.br'), 'Créditos e link Óptima Tecnologia ausentes no rodapé do WebApp');
+  assert(!html.includes('www.optimati.com.br •'), 'URL escrita www.optimati.com.br não deve aparecer no texto visível do rodapé de app/index.html');
   assert(uiJs.includes('min-w-0') && uiJs.includes('break-words') && uiJs.includes('grid-cols-2'), 'Classes de contenção responsiva mobile ausentes em ui.js');
   assert(html.includes('id="app-top-navbar"') && html.includes('id="app-mobile-bottom-nav"'), 'Navbar Desktop e Bottom Bar Mobile de módulos ausentes em app/index.html');
   assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'quotes\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 5 módulos (incluindo Orçamentos) ausentes em app/index.html');
@@ -378,7 +405,7 @@ test('5. PWA & Deploy Hostinger', 'Design System Apple Liquid Glass (Etapas 1 e 
 
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.11.0'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.11.0');
+  assert(sw.includes('ms-solucoes-agenda-v1.12.1'), 'CACHE_NAME do Service Worker não está sincronizado com SemVer v1.12.1');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {
