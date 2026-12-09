@@ -13,7 +13,7 @@
   --lg-surface-light: rgba(255, 255, 255, 0.72);
   --lg-surface-light-hover: rgba(255, 255, 255, 0.86);
 
-  --lg-border-dark: rgba(255, 255, 255, 0.10);
+  --lg-border-dark: rgba(255, 255, 255, 0.09);
   --lg-border-specular: rgba(255, 255, 255, 0.16);
   --lg-border-cyan-reflect: rgba(0, 180, 216, 0.18);
   --lg-border-light: rgba(15, 23, 42, 0.08);
@@ -187,12 +187,12 @@ html:not(.dark) .border-white\/10 {
 }
 
 html:not(.dark) .ms-card {
-  background: var(--lg-surface-light);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.90), rgba(247, 251, 255, 0.82));
   backdrop-filter: blur(24px) saturate(160%);
   -webkit-backdrop-filter: blur(24px) saturate(160%);
   border: 1px solid var(--lg-border-light);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
     var(--lg-shadow-light);
 }
 
@@ -482,19 +482,49 @@ html:not(.dark) .radar-grid {
     linear-gradient(to bottom, rgba(0, 119, 182, 0.10) 1px, transparent 1px);
 }
 
-@keyframes pulseRing {
-  0% { transform: scale(0.9); opacity: 0.75; }
-  70% { transform: scale(2.0); opacity: 0; }
-  100% { transform: scale(2.0); opacity: 0; }
+/* FAQ Accordion nativo Liquid Glass */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+.faq-chevron {
+  transition: transform 0.25s var(--lg-ease-fluid);
 }
 
-.pulse-dot::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 9999px;
-  background: var(--lg-emerald);
-  animation: pulseRing 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+/* Botão Flutuante Discreto do WhatsApp */
+.whatsapp-fab {
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.94) 0%, rgba(5, 150, 105, 0.94) 100%);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  color: #031912 !important;
+  border: 1px solid rgba(167, 243, 208, 0.40);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    0 16px 32px -10px rgba(16, 185, 129, 0.45);
+  transition: transform 0.22s var(--lg-ease-fluid), box-shadow 0.24s var(--lg-ease-fluid), filter 0.2s ease;
+}
+.whatsapp-fab:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.48),
+    0 20px 36px -10px rgba(16, 185, 129, 0.55);
+}
+.whatsapp-fab:active {
+  transform: scale(0.96);
+  transition-duration: 100ms;
+}
+
+/* Borda circular da logo oficial */
+.ms-logo-ring {
+  border: 1.5px solid rgba(0, 180, 216, 0.42);
+  box-shadow: 0 4px 14px -4px rgba(0, 180, 216, 0.35);
 }
 
 /* ========================================================================= */

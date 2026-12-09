@@ -1,11 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
-    <linearGradient id="msGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#10b981"/>
+    <linearGradient id="msRing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00B4D8"/>
+      <stop offset="55%" stop-color="#3A86FF"/>
+      <stop offset="100%" stop-color="#5E60CE"/>
+    </linearGradient>
+    <linearGradient id="msCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#00B4D8"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#07111e"/>
-  <path d="M32 10L14 18V31C14 43.2 21.7 54.3 32 58C42.3 54.3 50 43.2 50 31V18L32 10Z" fill="url(#msGrad)" fill-opacity="0.18" stroke="url(#msGrad)" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M25 32.5L30 37.5L40 26.5" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="60" fill="#040A12" stroke="url(#msRing)" stroke-width="5"/>
+  <!-- Escudo Oficial -->
+  <path d="M64 20 L96 31 V60 C96 82 82 98 64 106 C46 98 32 82 32 60 V31 Z" fill="none" stroke="url(#msCyan)" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Telhado / Casa discreta no topo do escudo -->
+  <path d="M54 39 L64 31 L74 39" fill="none" stroke="#00B4D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="59" y="39" width="10" height="7" rx="1" fill="#00B4D8"/>
+  <!-- Monograma MS (M branco, S ciano) -->
+  <path d="M35 80 V49 H44 L51 64 L58 49 H67 V80 H59 V62 L52.5 75 H49.5 L43 62 V80 Z" fill="#FFFFFF"/>
+  <path d="M89 56 C89 51.5 84.5 48.5 78 48.5 C71.5 48.5 67 52 67 57.5 C67 62.5 70.5 65 77 66.5 C81.5 67.5 83 68.7 83 70.8 C83 72.8 81 74 78 74 C74.5 74 72 72.5 70.5 70 L65.5 74.5 C68 78.5 72.5 80.8 78.5 80.8 C86 80.8 91 76.8 91 70.5 C91 65 87.5 62.2 80.5 60.6 C76 59.6 74.8 58.6 74.8 56.8 C74.8 55.2 76.2 54.2 78.5 54.2 C81.2 54.2 83.2 55.4 84.4 57.5 Z" fill="url(#msCyan)"/>
 </svg>

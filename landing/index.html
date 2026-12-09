@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MS Soluções em Segurança • Portaria Remota, CFTV 24h, Controle Facial e Automação no DF</title>
-  <meta name="description" content="Sua segurança é o nosso compromisso. Soluções em Portaria Remota, Câmeras de Segurança CFTV 24h, Reconhecimento Facial e Automatizadores de Portões para condomínios, empresas e residências em Brasília e DF.">
+  <title>MS Soluções em Segurança • Portaria Remota, CFTV 24h, Reconhecimento Facial e Automação no DF</title>
+  <meta name="description" content="Sua segurança é o nosso compromisso. Soluções completas em Portaria Remota, Câmeras de Segurança CFTV 24h, Reconhecimento Facial, Automatizadores de Portões e Fechaduras Digitais para condomínios, empresas e residências em Brasília e DF.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta name="theme-color" content="#040A12">
 
@@ -31,95 +31,97 @@
   <!-- NAVBAR FLUTUANTE LIQUID GLASS                                         -->
   <!-- ===================================================================== -->
   <header class="fixed top-0 inset-x-0 z-50 px-3 sm:px-6 pt-3 sm:pt-4">
-    <div class="glass-nav max-w-7xl mx-auto rounded-full px-3.5 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- Logo Circular Oficial MS Soluções -->
-      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-          <i data-lucide="shield-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-        </div>
+    <div class="glass-nav max-w-7xl mx-auto rounded-full px-3 sm:px-5 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Logo Oficial MS Soluções (img-ms) -->
+      <a href="#inicio" class="flex items-center gap-2.5 group min-w-0 shrink-0">
+        <img src="./assets/img/logo-ms.jpg"
+             alt="Logo Oficial MS Soluções em Segurança"
+             class="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover ms-logo-ring shrink-0">
         <div class="leading-tight min-w-0">
-          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-white truncate">MS SOLUÇÕES</span>
-          <span class="block text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-cyan-400 truncate">Segurança Integrada</span>
+          <span class="block text-sm font-extrabold tracking-tight text-white truncate">MS SOLUÇÕES</span>
+          <span class="block text-[9px] font-bold uppercase tracking-[0.16em] text-cyan-400 truncate">Em Segurança</span>
         </div>
       </a>
 
       <!-- Links Limpos em Cápsula Translúcida (Desktop) -->
-      <nav aria-label="Navegação Principal" class="hidden lg:flex items-center gap-1 px-2 py-1 rounded-full glass-nav-capsule text-xs font-semibold text-slate-300">
-        <a href="#servicos" class="px-3.5 py-1.5 rounded-full text-cyan-400 hover:bg-white/5 transition">Serviços</a>
-        <a href="#marcas" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Marcas</a>
-        <a href="#diferenciais" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Diferenciais</a>
-        <a href="#regioes" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Regiões DF</a>
-        <a href="#depoimentos" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Depoimentos</a>
-        <a href="#sobre" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Sobre</a>
-        <a href="#contato" class="px-3.5 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Contato</a>
+      <nav aria-label="Navegação Principal" class="hidden xl:flex items-center gap-0.5 px-1.5 py-1 rounded-full glass-nav-capsule text-[11px] font-semibold text-slate-300">
+        <a href="#inicio" class="px-3 py-1.5 rounded-full text-cyan-400 hover:bg-white/5 transition">Início</a>
+        <a href="#sobre" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Quem Somos</a>
+        <a href="#segmentos" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Segmentos</a>
+        <a href="#servicos" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Soluções</a>
+        <a href="#marcas" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Marcas</a>
+        <a href="#regioes" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Cobertura DF</a>
+        <a href="#faq" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">FAQ</a>
+        <a href="#contato" class="px-3 py-1.5 rounded-full hover:text-white hover:bg-white/5 transition">Contato</a>
       </nav>
 
-      <!-- Ações (Alternar Tema Light/Dark + Botão Pílula WhatsApp + Acesso Admin) -->
+      <!-- Ações (Tema Light/Dark + CTA Orçamento + Acesso Painel Admin) -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="landing-theme-toggle"
                 type="button"
                 onclick="window.toggleLandingTheme()"
                 title="Alternar Modo Claro / Modo Escuro"
+                aria-label="Alternar Modo Claro ou Escuro"
                 class="w-9 h-9 sm:w-10 sm:h-10 rounded-full btn-glass-neutral text-cyan-400 flex items-center justify-center">
           <i id="landing-theme-icon" data-lucide="sun" class="w-4 h-4"></i>
         </button>
 
-        <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20MS%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20ou%20visita%20t%C3%A9cnica."
+        <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20MS%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20ou%20vistoria%20t%C3%A9cnica."
            target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full btn-glass-primary font-extrabold text-xs">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
           <span class="hidden sm:inline">Solicitar Orçamento</span>
         </a>
 
-        <!-- Botão de Acesso ao WebApp Admin (app.dominio.com.br) -->
+        <!-- Acesso Discreto ao Painel Administrativo -->
         <a id="admin-app-link"
            href="../app/index.html"
-           title="Acessar WebApp Administrativo (Agenda do Dono)"
-           class="w-9 h-9 sm:w-10 sm:h-10 rounded-full btn-glass-secondary flex items-center justify-center">
-          <i data-lucide="user-check" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+           title="Acessar Painel Administrativo"
+           aria-label="Acessar Painel Administrativo"
+           class="w-9 h-9 sm:w-10 sm:h-10 rounded-full btn-glass-neutral text-slate-300 hover:text-cyan-400 flex items-center justify-center">
+          <i data-lucide="lock" class="w-4 h-4"></i>
         </a>
       </div>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- HERO SECTION MINIMALISTA DE ALTO IMPACTO                              -->
+  <!-- HERO SECTION DE ALTO IMPACTO (2 COLUNAS)                              -->
   <!-- ===================================================================== -->
-  <section class="pt-28 pb-14 sm:pt-36 sm:pb-20 md:pt-40 md:pb-24 relative overflow-hidden">
-    <!-- Feixes de luz suaves em Ciano #00B4D8 e Azul Royal #3A86FF -->
+  <section id="inicio" class="pt-28 pb-14 sm:pt-36 sm:pb-20 md:pt-40 md:pb-24 relative overflow-hidden">
     <div aria-hidden="true" class="hero-light-beams pointer-events-none absolute inset-0 -z-10"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Coluna Esquerda -->
-        <div class="lg:col-span-7 space-y-6">
+        <div class="lg:col-span-6 space-y-6">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-pill text-cyan-300 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider leading-snug">
-            <i data-lucide="shield" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
-            <span>Segurança Eletrônica Integrada em Brasília e DF</span>
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+            <span>Especialistas em Segurança Eletrônica em Brasília e DF</span>
           </div>
 
           <div class="space-y-3">
-            <h1 class="text-3xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-white leading-[1.10]">
+            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.09]">
               Sua segurança é o
               <span class="text-gradient-ms block mt-1">nosso compromisso</span>
             </h1>
 
-            <p class="text-sm sm:text-base font-bold text-cyan-300/95 tracking-tight">
+            <p class="text-sm sm:text-base font-bold text-cyan-300 tracking-tight">
               Sua tranquilidade é a nossa missão.
             </p>
           </div>
 
-          <p class="text-slate-300/90 text-xs sm:text-base leading-relaxed max-w-2xl">
-            Projetos sob medida em Portaria Remota, Câmeras de Segurança CFTV 24h, Reconhecimento Facial e Automatizadores de Portões para <strong class="text-white">condomínios, empresas e residências no Distrito Federal</strong>.
+          <p class="text-slate-300/90 text-xs sm:text-[15px] leading-relaxed max-w-xl">
+            Soluções completas em segurança eletrônica e portaria para <strong class="text-white">condomínios, empresas e residências</strong> no Distrito Federal — com monitoramento 24h, controle de acesso facial e equipamentos homologados.
           </p>
 
-          <!-- Botões CTA -->
+          <!-- Botões de Ação -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
-            <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%20uma%20visita%20t%C3%A9cnica%20ou%20or%C3%A7amento%20de%20seguran%C3%A7a%20com%20a%20MS%20Solu%C3%A7%C3%B5es."
+            <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Gostaria%20de%20falar%20com%20a%20MS%20Solu%C3%A7%C3%B5es%20sobre%20um%20projeto%20de%20seguran%C3%A7a%20eletr%C3%B4nica."
                target="_blank" rel="noopener noreferrer"
                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full btn-glass-primary font-extrabold text-xs sm:text-sm">
               <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
-              <span>WhatsApp (61) 98583-3734</span>
+              <span>Falar no WhatsApp (61) 98583-3734</span>
             </a>
 
             <a href="#servicos"
@@ -129,75 +131,85 @@
             </a>
           </div>
 
-          <!-- Badges de Confiança -->
-          <div class="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-400 font-medium">
-            <div class="flex items-center gap-2">
-              <span class="relative flex h-2 w-2 rounded-full bg-emerald-400 pulse-dot"></span>
-              <span>Central NOC 24h Ativa</span>
+          <!-- Valores Oficiais das Artes -->
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2.5 pt-2 text-xs text-slate-400 font-semibold">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="shield" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Mais Proteção</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-cyan-400"></i>
-              <span>Intelbras • PPA • Control iD</span>
+              <i data-lucide="handshake" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Mais Confiança</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <i data-lucide="zap" class="w-3.5 h-3.5 text-emerald-400"></i>
-              <span>Atendimento Ágil no DF</span>
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Mais Tranquilidade</span>
             </div>
           </div>
         </div>
 
-        <!-- Coluna Direita: Card Visual Liquid Glass — Central NOC 24/7 -->
-        <div class="lg:col-span-5 relative">
+        <!-- Coluna Direita: Composição Visual da Central NOC 24/7 -->
+        <div class="lg:col-span-6 relative">
           <div class="relative glass-media-frame overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80"
-                 alt="Central NOC 24/7 MS Soluções em Segurança"
-                 class="w-full h-[340px] sm:h-[390px] object-cover opacity-80">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040A12] via-[#040A12]/25 to-slate-950/35"></div>
+            <img src="./assets/img/hero-noc.jpg"
+                 alt="Central NOC 24/7 da MS Soluções em Segurança — Operador monitorando câmeras de condomínios e empresas"
+                 class="w-full h-[320px] sm:h-[400px] object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#040A12] via-[#040A12]/20 to-transparent"></div>
 
-            <!-- Tag Superior Esquerda -->
-            <div class="absolute top-4 left-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-overlay-chip text-[11px] font-bold text-emerald-400">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-              <span>CENTRAL NOC 24/7 ATIVA</span>
+            <!-- Selo Superior: Logo Oficial + Central NOC -->
+            <div class="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-overlay-chip text-[11px] font-bold text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span>CENTRAL NOC 24/7 ATIVA</span>
+              </div>
+
+              <div class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-overlay-chip">
+                <img src="./assets/img/logo-ms.jpg" alt="MS Soluções" class="w-5 h-5 rounded-full object-cover">
+                <span class="text-[10px] font-extrabold text-white tracking-wider uppercase">MS Soluções DF</span>
+              </div>
             </div>
 
-            <!-- Card Flutuante Inferior em Vidro Translúcido -->
-            <div class="absolute bottom-4 inset-x-4 glass-overlay-chip rounded-[22px] p-4 flex items-center justify-between gap-3">
+            <!-- Card Flutuante Inferior em Liquid Glass -->
+            <div class="absolute bottom-4 inset-x-4 glass-overlay-chip rounded-[22px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-                  <i data-lucide="clock" class="w-5 h-5"></i>
+                  <i data-lucide="activity" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
                   <span class="block text-[11px] text-slate-400 font-medium">Tempo Médio de Resposta</span>
                   <span class="block text-sm sm:text-base font-extrabold text-white tabular-nums">&lt; 3 minutos no DF</span>
                 </div>
               </div>
-              <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full glass-pill text-[10px] font-extrabold text-cyan-300 shrink-0">
-                SLA 24/7
-              </span>
+              <div class="text-left sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-white/10">
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">Monitoramento Contínuo</span>
+                <span class="block text-[11px] text-slate-300 font-medium">Tecnologia, monitoramento e pessoas</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- FAIXA DE 4 INDICADORES MINIMALISTAS -->
+      <!-- ================================================================= -->
+      <!-- FAIXA DE MÉTRICAS E CREDIBILIDADE (4 INDICADORES LIMPOS)          -->
+      <!-- ================================================================= -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
         <div class="ms-card p-5 flex items-center gap-3.5">
           <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
             <i data-lucide="clock-4" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-xs font-extrabold text-white">Atendimento 24h</h3>
-            <p class="text-[11px] text-slate-400">Monitoramento 365 dias/ano</p>
+            <h2 class="text-xs font-extrabold text-white">Atendimento &amp; Plantão 24h</h2>
+            <p class="text-[11px] text-slate-400">Suporte contínuo 365 dias/ano</p>
           </div>
         </div>
 
         <div class="ms-card p-5 flex items-center gap-3.5">
           <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-            <i data-lucide="video" class="w-5 h-5"></i>
+            <i data-lucide="eye" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-xs font-extrabold text-white">CFTV com IA</h3>
-            <p class="text-[11px] text-slate-400">Detecção inteligente em tempo real</p>
+            <h2 class="text-xs font-extrabold text-white">Monitoramento em Tempo Real</h2>
+            <p class="text-[11px] text-slate-400">Imagens nítidas dia e noite no app</p>
           </div>
         </div>
 
@@ -206,18 +218,18 @@
             <i data-lucide="award" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-xs font-extrabold text-white">Equipamentos Homologados</h3>
-            <p class="text-[11px] text-slate-400">Garantia oficial de fábrica</p>
+            <h2 class="text-xs font-extrabold text-white">Equipamentos com Garantia</h2>
+            <p class="text-[11px] text-slate-400">Intelbras, PPA e Control iD</p>
           </div>
         </div>
 
         <div class="ms-card p-5 flex items-center gap-3.5">
           <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-            <i data-lucide="users" class="w-5 h-5"></i>
+            <i data-lucide="user-check" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-xs font-extrabold text-white">Equipe Especializada</h3>
-            <p class="text-[11px] text-slate-400">Técnicos certificados no DF</p>
+            <h2 class="text-xs font-extrabold text-white">Equipe Certificada no DF</h2>
+            <p class="text-[11px] text-slate-400">Qualidade, agilidade e confiança</p>
           </div>
         </div>
       </div>
@@ -225,52 +237,102 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- FAIXA ELEGANTE: MARCAS HOMOLOGADAS (#marcas)                          -->
+  <!-- SEÇÃO: QUEM SOMOS NÓS & PILARES INSTITUCIONAIS (#sobre)               -->
   <!-- ===================================================================== -->
-  <section id="marcas" class="py-10 sm:py-14 glass-section-band">
+  <section id="sobre" class="py-16 md:py-24 glass-section-band">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-1 max-w-sm">
-          <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-cyan-400">Tecnologia Certificada</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">
-            Trabalhamos com marcas líderes e homologadas
-          </h2>
-          <p class="text-xs text-slate-400">
-            Performance, durabilidade e garantia oficial em cada projeto instalado.
-          </p>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Narrativa Institucional & 4 Pilares Oficiais -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="space-y-3">
+            <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">
+              Quem Somos Nós
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+              Mais do que segurança, é tranquilidade!
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
+              A <strong class="text-white">MS Soluções em Segurança</strong> é uma empresa especializada em soluções completas para proteger o que realmente importa: <strong class="text-cyan-300">pessoas, patrimônios e o seu bem-estar</strong> no Distrito Federal.
+            </p>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Nossa missão é oferecer tecnologia, profissionais qualificados e um atendimento personalizado, garantindo mais segurança e tranquilidade para condomínios, empresas e residências. <strong class="text-slate-200">Tecnologia, monitoramento e pessoas trabalhando por você!</strong>
+            </p>
+          </div>
+
+          <!-- 4 Pilares Oficiais das Peças Gráficas -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="ms-card p-5 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
+                <i data-lucide="cpu" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-white mb-1">Tecnologia de Ponta</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Sistemas modernos de monitoramento, controle de acesso e portaria remota.</p>
+              </div>
+            </div>
+
+            <div class="ms-card p-5 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-white mb-1">Profissionais Qualificados</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Equipe treinada e preparada para agir com rapidez, rigor técnico e eficiência.</p>
+              </div>
+            </div>
+
+            <div class="ms-card p-5 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="headphones" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-white mb-1">Atendimento Especializado</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Suporte próximo e consultoria personalizada para cada necessidade.</p>
+              </div>
+            </div>
+
+            <div class="ms-card p-5 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="shield-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-extrabold text-white mb-1">Segurança em Tempo Real 24h</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">Monitoramento 24h contínuo para uma proteção confiável e ininterrupta.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Valores Institucionais: Qualidade, Agilidade e Confiança -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mr-1">Nossos Valores:</span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-white">
+              <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Qualidade</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-white">
+              <i data-lucide="zap" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Agilidade</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full glass-pill text-xs font-bold text-white">
+              <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Confiança</span>
+            </span>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 flex-1">
-          <!-- Marca 1: Intelbras -->
-          <div class="glass-brand-tile rounded-[22px] px-5 py-4 flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
-              <i data-lucide="cctv" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0">
-              <strong class="block text-base font-black tracking-tight text-white">Intelbras</strong>
-              <span class="block text-[11px] text-slate-400 truncate">CFTV IP, Alarmes &amp; Portaria</span>
-            </div>
-          </div>
-
-          <!-- Marca 2: PPA -->
-          <div class="glass-brand-tile rounded-[22px] px-5 py-4 flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-              <i data-lucide="door-open" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0">
-              <strong class="block text-base font-black tracking-tight text-white">PPA</strong>
-              <span class="block text-[11px] text-slate-400 truncate">Automatizadores &amp; Perímetro</span>
-            </div>
-          </div>
-
-          <!-- Marca 3: Control iD -->
-          <div class="glass-brand-tile rounded-[22px] px-5 py-4 flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-              <i data-lucide="scan-face" class="w-5 h-5"></i>
-            </div>
-            <div class="min-w-0">
-              <strong class="block text-base font-black tracking-tight text-white">Control iD</strong>
-              <span class="block text-[11px] text-slate-400 truncate">Reconhecimento Facial &amp; Acesso</span>
+        <!-- Fotografia Arquitetônica de Portaria Moderna no DF -->
+        <div class="lg:col-span-5 relative">
+          <div class="relative glass-media-frame overflow-hidden">
+            <img src="./assets/img/about-condo.jpg"
+                 alt="Portaria moderna de condomínio protegida com segurança eletrônica em Brasília DF"
+                 class="w-full h-[360px] sm:h-[440px] object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#040A12] via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 inset-x-4 glass-overlay-chip rounded-[22px] p-4 flex items-center gap-3.5">
+              <img src="./assets/img/logo-ms.jpg" alt="MS Soluções em Segurança" class="w-11 h-11 rounded-full object-cover ms-logo-ring shrink-0">
+              <div class="min-w-0">
+                <strong class="block text-xs font-extrabold text-white">Engenharia &amp; Acabamento Técnico</strong>
+                <span class="block text-[11px] text-slate-400">Instalações limpas em conformidade com normas técnicas e garantia oficial no DF.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -279,183 +341,106 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SEÇÃO: PORTFÓLIO DE ALTA PROTEÇÃO — 4 CARDS LIQUID GLASS (#servicos)  -->
+  <!-- SEÇÃO: SEGMENTOS ATENDIDOS — 3 CARDS DEDICADOS (#segmentos)           -->
   <!-- ===================================================================== -->
-  <section id="servicos" class="py-16 md:py-24 border-t border-white/10">
+  <section id="segmentos" class="py-16 md:py-24 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">
-          Portfólio de Alta Proteção
+          Segmentos Atendidos
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Soluções completas para condomínios, empresas e residências
+          Proteção sob medida para cada ambiente
         </h2>
         <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Arquitetura de segurança eletrônica de alto padrão com instalação limpa, suporte técnico local e tecnologia homologada no Distrito Federal.
+          Projetos dimensionados para a rotina e o nível de criticidade de condomínios, empresas e residências no Distrito Federal.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Card 1: Portaria Remota -->
-        <div class="ms-card ms-card-lg p-7 sm:p-8 flex flex-col justify-between">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Segmento 1: Condomínios -->
+        <div class="ms-card ms-card-lg p-7 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-6">
               <div class="w-12 h-12 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
-                <i data-lucide="monitor-speaker" class="w-6 h-6"></i>
+                <i data-lucide="building-2" class="w-6 h-6"></i>
               </div>
-              <span class="px-3.5 py-1 rounded-full glass-pill text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
-                Redução de até 50% de custos
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                Até 50% de economia
               </span>
             </div>
-
-            <h3 class="text-xl font-extrabold text-white mb-3">Portaria Remota</h3>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Condomínios Verticais e Horizontais</h3>
             <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed mb-6">
-              Controle de entrada e saída de moradores e visitantes 24h com gravação em tempo real, eclusas inteligentes e redução expressiva da taxa condominial sem abrir mão da segurança.
+              Portaria remota, eclusas de pedestres e veículos, controle rigoroso de moradores e visitantes e redução de até 50% nos custos condominiais.
             </p>
-
-            <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Atendimento humanizado via interfonia IP de alta definição</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Redundância dupla de energia (nobreak) e link de dados</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Aplicativo integrado para moradores e convites por QR Code</span>
-              </li>
+            <ul class="space-y-2 text-xs text-slate-300 mb-7">
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Portaria Remota 24h e interfonia IP</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Reconhecimento facial e tags veiculares</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Eclusas com sensores e auditoria completa</span></li>
             </ul>
           </div>
-
-          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Portaria%20Remota%20da%20MS%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20uma%20proposta."
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Sou%20s%C3%ADndico%20ou%20administrador%20e%20quero%20um%20diagn%C3%B3stico%20para%20meu%20condom%C3%ADnio."
              target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-between gap-2 px-5 py-3 rounded-full btn-glass-secondary text-xs font-extrabold">
-            <span>Solicitar proposta de Portaria Remota</span>
+             class="inline-flex items-center justify-between px-5 py-2.5 rounded-full btn-glass-secondary text-xs font-extrabold">
+            <span>Projeto para Condomínios</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
 
-        <!-- Card 2: Câmeras de Segurança CFTV 24h -->
-        <div class="ms-card ms-card-lg p-7 sm:p-8 flex flex-col justify-between">
+        <!-- Segmento 2: Empresas & Comércios -->
+        <div class="ms-card ms-card-lg p-7 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-6">
               <div class="w-12 h-12 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
-                <i data-lucide="cctv" class="w-6 h-6"></i>
+                <i data-lucide="briefcase" class="w-6 h-6"></i>
               </div>
-              <span class="px-3.5 py-1 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
-                Vigilância Ativa 24h
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">
+                Auditoria &amp; Controle
               </span>
             </div>
-
-            <h3 class="text-xl font-extrabold text-white mb-3">Câmeras de Segurança CFTV 24h</h3>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Empresas &amp; Comércios</h3>
             <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed mb-6">
-              Monitoramento por Câmeras 24h em ultra-definição com inteligência analítica, detecção de intrusão perimetral, leitura de placas LPR e visualização instantânea pelo celular.
+              Monitoramento CFTV 24h, controle de acesso de colaboradores por área restrita, auditoria de horários e blindagem patrimonial corporativa.
             </p>
-
-            <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Câmeras IP Full HD/4K e Speed Dome com visão noturna colorida</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Cerca virtual perimetral com alertas imediatos na Central NOC</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Gravação contínua local (NVR) e backup seguro em nuvem</span>
-              </li>
+            <ul class="space-y-2 text-xs text-slate-300 mb-7">
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>CFTV IP de alta definição e leitura LPR</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Controle de acesso facial de colaboradores</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Alarmes monitorados e gestão pelo celular</span></li>
             </ul>
           </div>
-
-          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20C%C3%A2meras%20de%20Seguran%C3%A7a%20CFTV%2024h%20da%20MS%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20solicitar%20uma%20proposta."
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20seguran%C3%A7a%20eletr%C3%B4nica%20para%20minha%20empresa."
              target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-between gap-2 px-5 py-3 rounded-full btn-glass-secondary text-xs font-extrabold">
-            <span>Solicitar projeto de CFTV 24h</span>
+             class="inline-flex items-center justify-between px-5 py-2.5 rounded-full btn-glass-secondary text-xs font-extrabold">
+            <span>Projeto para Empresas</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
 
-        <!-- Card 3: Reconhecimento Facial & Controle de Acesso -->
-        <div class="ms-card ms-card-lg p-7 sm:p-8 flex flex-col justify-between">
+        <!-- Segmento 3: Residências -->
+        <div class="ms-card ms-card-lg p-7 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-2 mb-6">
-              <div class="w-12 h-12 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
-                <i data-lucide="scan-face" class="w-6 h-6"></i>
+              <div class="w-12 h-12 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400">
+                <i data-lucide="home" class="w-6 h-6"></i>
               </div>
-              <span class="px-3.5 py-1 rounded-full glass-pill text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
-                Tecnologia Anti-Clonagem
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                Conforto &amp; Proteção
               </span>
             </div>
-
-            <h3 class="text-xl font-extrabold text-white mb-3">Reconhecimento Facial &amp; Controle de Acesso</h3>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Residências &amp; Casas</h3>
             <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed mb-6">
-              Controle de Acesso Inteligente com leitores faciais Control iD de alta precisão, tags veiculares criptografadas e cadastro rápido de prestadores com auditoria completa.
+              Fechaduras digitais, automatizadores de portões rápidos, alarmes perimetrais e câmeras inteligentes com acompanhamento ao vivo no celular.
             </p>
-
-            <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Reconhecimento facial ultrarrápido com detecção de vivacidade</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Liberação veicular e de pedestres sem filas e sem contato</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Relatórios detalhados de entrada e saída em tempo real</span>
-              </li>
+            <ul class="space-y-2 text-xs text-slate-300 mb-7">
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Fechaduras digitais com senha e biometria</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Motores PPA rápidos para portões residenciais</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>Câmeras visão noturna com acesso mobile</span></li>
             </ul>
           </div>
-
-          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Reconhecimento%20Facial%20e%20Controle%20de%20Acesso%20da%20MS%20Solu%C3%A7%C3%B5es."
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20de%20seguran%C3%A7a%20para%20minha%20resid%C3%AAncia."
              target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-between gap-2 px-5 py-3 rounded-full btn-glass-secondary text-xs font-extrabold">
-            <span>Solicitar proposta de Controle de Acesso</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
-        </div>
-
-        <!-- Card 4: Automatizadores de Portões & Fechaduras Digitais -->
-        <div class="ms-card ms-card-lg p-7 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-6">
-              <div class="w-12 h-12 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
-                <i data-lucide="key-round" class="w-6 h-6"></i>
-              </div>
-              <span class="px-3.5 py-1 rounded-full glass-pill text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider">
-                Automação PPA &amp; Digital
-              </span>
-            </div>
-
-            <h3 class="text-xl font-extrabold text-white mb-3">Automatizadores de Portões &amp; Fechaduras Digitais</h3>
-            <p class="text-xs sm:text-sm text-slate-300/85 leading-relaxed mb-6">
-              Motores de abertura ultra-rápida PPA para portões deslizantes, basculantes e pivotantes, integrados a fechaduras digitais biométricas e eletromagnéticas para residências e condomínios.
-            </p>
-
-            <ul class="space-y-2.5 text-xs text-slate-300 mb-8">
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Motores PPA JetFlex de alta velocidade para menos tempo de exposição</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Fechaduras digitais Intelbras com senha, biometria e abertura por app</span>
-              </li>
-              <li class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span>Manutenção preventiva e corretiva com peças originais</span>
-              </li>
-            </ul>
-          </div>
-
-          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Tenho%20interesse%20em%20Automatizadores%20de%20Port%C3%B5es%20e%20Fechaduras%20Digitais%20da%20MS%20Solu%C3%A7%C3%B5es."
-             target="_blank" rel="noopener noreferrer"
-             class="inline-flex items-center justify-between gap-2 px-5 py-3 rounded-full btn-glass-secondary text-xs font-extrabold">
-            <span>Solicitar orçamento de Automação</span>
+             class="inline-flex items-center justify-between px-5 py-2.5 rounded-full btn-glass-secondary text-xs font-extrabold">
+            <span>Projeto para Residências</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
@@ -464,90 +449,290 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SEÇÃO: PRONTIDÃO E EXCELÊNCIA (#diferenciais)                         -->
+  <!-- CATÁLOGO COMPLETO DE SOLUÇÕES & EQUIPAMENTOS (6 CARDS) (#servicos)    -->
   <!-- ===================================================================== -->
-  <section id="diferenciais" class="py-16 md:py-24 glass-section-band">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12">
-        <div class="lg:col-span-7 space-y-2">
-          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">Prontidão e Excelência</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Tecnologia que protege, equipe que resolve rápido
-          </h2>
-        </div>
-        <div class="lg:col-span-5">
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Combinamos engenharia de segurança eletrônica de última geração com suporte operacional ágil estrategicamente distribuído por Brasília e DF.
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="ms-card p-6 sm:p-7 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-            <i data-lucide="truck" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-white mb-1.5">Resposta Rápida no DF</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Suporte técnico com deslocamento ágil em todas as Regiões Administrativas de Brasília para instalação, manutenção preventiva e chamados emergenciais.
-            </p>
-          </div>
-        </div>
-
-        <div class="ms-card p-6 sm:p-7 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-full glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
-            <i data-lucide="cpu" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-white mb-1.5">Equipamentos de Ponta</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Ecossistema homologado Intelbras, PPA e Control iD com analíticos de vídeo, detecção de intrusão e redundância de energia e conectividade.
-            </p>
-          </div>
-        </div>
-
-        <div class="ms-card p-6 sm:p-7 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
-            <i data-lucide="headphones" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-white mb-1.5">Atendimento Humanizado 24h</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Operadores reais e capacitados na central de monitoramento, preparados para cordialidade e agilidade em situações críticas, sem esperas robóticas.
-            </p>
-          </div>
-        </div>
-
-        <div class="ms-card p-6 sm:p-7 flex items-start gap-4">
-          <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
-            <i data-lucide="trending-down" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-white mb-1.5">Economia Inteligente</h3>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Redução comprovada de até 50% nos custos operacionais recorrentes em comparação a portarias presenciais tradicionais, com previsibilidade total.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- SEÇÃO: COBERTURA NAS REGIÕES ADMINISTRATIVAS DO DF (#regioes)         -->
-  <!-- ===================================================================== -->
-  <section id="regioes" class="py-16 md:py-24 border-t border-white/10">
+  <section id="servicos" class="py-16 md:py-24 glass-section-band">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
         <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">
-          Logística e Cobertura
+          Catálogo Completo de Soluções
         </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Atuação Completa em Brasília e Regiões Administrativas do DF
+          Soluções e equipamentos de alta performance
         </h2>
         <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-          Estrutura operacional dedicada com técnicos de prontidão nas principais RAs do Distrito Federal e entorno.
+          Do projeto técnico à instalação e manutenção preventiva: ecossistema integrado com suporte direto em Brasília e DF.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 1. Sistemas de Câmeras de Segurança (CFTV 24h) -->
+        <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
+                <i data-lucide="cctv" class="w-5 h-5"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">
+                Intelbras &amp; PPA
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Sistemas de Câmeras de Segurança (CFTV 24h)</h3>
+            <p class="text-xs text-slate-300/85 leading-relaxed mb-5">
+              Monitoramento por Câmeras 24h em tempo real com imagens nítidas dia e noite, inteligência analítica, DVRs/NVRs e acesso direto pelo celular.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Câmeras Bullet, Dome e Speed Dome Full HD/4K</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Visão noturna colorida e linha perimetral virtual</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Visualização ao vivo e gravações pelo smartphone</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Sistemas%20de%20C%C3%A2meras%20de%20Seguran%C3%A7a%20(CFTV%2024h)."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between px-4 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold">
+            <span>Solicitar Orçamento</span>
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 2. Reconhecimento Facial & Controle de Acesso -->
+        <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
+                <i data-lucide="scan-face" class="w-5 h-5"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                Control iD &amp; Intelbras
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Reconhecimento Facial &amp; Controle de Acesso</h3>
+            <p class="text-xs text-slate-300/85 leading-relaxed mb-5">
+              Controle de Acesso Inteligente com terminais faciais de alta precisão Control iD e Intelbras, biometria, tags veiculares e QR Code temporário.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Leitura facial ultrarrápida com detecção de vivacidade</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Tags veiculares criptografadas anti-clonagem</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Relatórios auditáveis de visitantes e prestadores</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Reconhecimento%20Facial%20e%20Controle%20de%20Acesso."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between px-4 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold">
+            <span>Solicitar Orçamento</span>
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 3. Portaria Remota Inteligente -->
+        <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
+                <i data-lucide="monitor-speaker" class="w-5 h-5"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                Central NOC 24h
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Portaria Remota Inteligente</h3>
+            <p class="text-xs text-slate-300/85 leading-relaxed mb-5">
+              Atendimento humanizado 24h via interfone IP com gravação integral de áudio e vídeo, protocolos rígidos e redundância dupla de energia e internet.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Redução de até 50% nos custos fixos do condomínio</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Nobreaks dedicados e link redundante de internet</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Aplicativo exclusivo para liberação de visitantes</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Portaria%20Remota%20Inteligente."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between px-4 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold">
+            <span>Solicitar Orçamento</span>
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 4. Automatizadores de Portões & Motores -->
+        <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
+                <i data-lucide="door-open" class="w-5 h-5"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">
+                Motores PPA
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Automatizadores de Portões &amp; Motores</h3>
+            <p class="text-xs text-slate-300/85 leading-relaxed mb-5">
+              Motores de alto desempenho para portões deslizantes e basculantes, cremalheiras reforçadas, centrais e placas eletrônicas de abertura rápida.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Automatizadores PPA rápidos para alto fluxo</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Cremalheiras, fotocélulas antiesmagamento e controles</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Substituição e reparo de centrais e placas eletrônicas</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Automatizadores%20de%20Port%C3%B5es%20e%20Motores."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between px-4 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold">
+            <span>Solicitar Orçamento</span>
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 5. Fechaduras Digitais & Eletromagnéticas -->
+        <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">
+                Acesso Sem Chaves
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Fechaduras Digitais &amp; Eletromagnéticas</h3>
+            <p class="text-xs text-slate-300/85 leading-relaxed mb-5">
+              Fechaduras digitais com senha, biometria e tag para casas e escritórios, além de eletroímãs de alta retenção com fonte carregadora e sensor de porta.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Fechaduras digitais Intelbras para portas de madeira e vidro</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Eletroímãs 150kgf/300kgf com intertravamento de eclusas</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Integração total com leitores faciais e aplicativos</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Fechaduras%20Digitais%20e%20Eletromagn%C3%A9ticas."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between px-4 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold">
+            <span>Solicitar Orçamento</span>
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 6. Instalação, Manutenção & Centrais de Alarme -->
+        <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="w-11 h-11 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400">
+                <i data-lucide="wrench" class="w-5 h-5"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+                Suporte Preventivo
+              </span>
+            </div>
+            <h3 class="text-lg font-extrabold text-white mb-2.5">Instalação, Manutenção &amp; Centrais de Alarme</h3>
+            <p class="text-xs text-slate-300/85 leading-relaxed mb-5">
+              Projetos sob medida, centrais de alarme monitoradas, sensores perimetrais IVA e contratos de manutenção preventiva e corretiva ágil no DF.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-300 mb-6">
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Centrais de alarme com notificação instantânea no celular</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Revisão periódica de nobreaks, baterias, câmeras e cabos</span></li>
+              <li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i><span>Atendimento corretivo rápido em todas as RAs do DF</span></li>
+            </ul>
+          </div>
+          <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20para%20Instala%C3%A7%C3%A3o%2C%20Manuten%C3%A7%C3%A3o%20ou%20Central%20de%20Alarme."
+             target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center justify-between px-4 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold">
+            <span>Solicitar Orçamento</span>
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FAIXA DE MARCAS HOMOLOGADAS & GARANTIA TÉCNICA (#marcas)              -->
+  <!-- ===================================================================== -->
+  <section id="marcas" class="py-16 md:py-24 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <!-- Vitrine Fotográfica de Equipamentos Reais -->
+        <div class="lg:col-span-6">
+          <div class="relative glass-media-frame overflow-hidden">
+            <img src="./assets/img/hardware-showcase.jpg"
+                 alt="Equipamentos de segurança eletrônica: câmeras IP Bullet e Dome, terminal de reconhecimento facial e fechadura digital"
+                 class="w-full h-[260px] sm:h-[330px] object-cover object-center">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#040A12]/80 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 glass-overlay-chip rounded-2xl px-4 py-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <i data-lucide="badge-check" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <span class="text-xs font-extrabold text-white truncate">Equipamentos Homologados &amp; Garantia Oficial</span>
+              </div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400 shrink-0">ABNT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Marcas Parceiras & Selo de Conformidade -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="space-y-2.5">
+            <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">
+              Marcas Homologadas &amp; Garantia Técnica
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+              Tecnologia homologada das maiores referências do setor
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Especificamos exclusivamente equipamentos originais com assistência técnica nacional, garantia de fábrica e alta disponibilidade operacional.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="glass-brand-tile rounded-[22px] p-5 space-y-2">
+              <div class="w-9 h-9 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400">
+                <i data-lucide="cctv" class="w-4 h-4"></i>
+              </div>
+              <strong class="block text-base font-black text-white tracking-tight">Intelbras</strong>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Câmeras IP, DVRs, interfonia, alarmes e fechaduras digitais.</p>
+            </div>
+
+            <div class="glass-brand-tile rounded-[22px] p-5 space-y-2">
+              <div class="w-9 h-9 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
+                <i data-lucide="door-open" class="w-4 h-4"></i>
+              </div>
+              <strong class="block text-base font-black text-white tracking-tight">PPA</strong>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Automatizadores rápidos, cremalheiras, centrais e CFTV.</p>
+            </div>
+
+            <div class="glass-brand-tile rounded-[22px] p-5 space-y-2">
+              <div class="w-9 h-9 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
+                <i data-lucide="scan-face" class="w-4 h-4"></i>
+              </div>
+              <strong class="block text-base font-black text-white tracking-tight">Control iD</strong>
+              <p class="text-[11px] text-slate-400 leading-relaxed">Terminais de reconhecimento facial e controle de acesso.</p>
+            </div>
+          </div>
+
+          <div class="ms-card p-4 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong class="text-white">Selo de Conformidade Técnica MS Soluções:</strong> cabeamento estruturado, proteção contra surtos, documentação da instalação e garantia assistida em todo o DF.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- LOGÍSTICA & COBERTURA NO DISTRITO FEDERAL (#regioes)                  -->
+  <!-- ===================================================================== -->
+  <section id="regioes" class="py-16 md:py-24 glass-section-band">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">
+          Logística &amp; Cobertura DF
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Atendimento técnico em Brasília, RAs do DF e Entorno
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+          Base central no Setor Comercial Sul com equipes técnicas preparadas para deslocamento rápido em todas as Regiões Administrativas.
         </p>
       </div>
 
@@ -557,36 +742,34 @@
           <div class="flex items-center justify-between mb-4">
             <h3 class="text-sm font-extrabold text-white">Mapa Operacional DF</h3>
             <span class="px-3 py-1 rounded-full glass-pill text-emerald-400 text-[10px] font-bold">
-              100% Conectado
+              Cobertura Integral
             </span>
           </div>
 
           <div class="relative rounded-[20px] border border-white/10 radar-grid h-64 flex items-center justify-center overflow-hidden bg-slate-950/60">
-            <!-- Círculos de Radar -->
             <div class="w-48 h-48 rounded-full border border-cyan-500/20 flex items-center justify-center">
               <div class="w-28 h-28 rounded-full border border-cyan-400/30 flex items-center justify-center">
-                <div class="w-3.5 h-3.5 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400"></div>
+                <div class="w-3.5 h-3.5 rounded-full bg-cyan-400 shadow-lg shadow-cyan-400/50"></div>
               </div>
             </div>
-            <!-- Pontos de Cobertura -->
-            <span class="absolute top-12 left-16 w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span class="absolute top-12 left-16 w-2 h-2 rounded-full bg-emerald-400"></span>
             <span class="absolute top-16 right-20 w-2 h-2 rounded-full bg-cyan-400"></span>
             <span class="absolute bottom-14 left-24 w-2 h-2 rounded-full bg-cyan-400"></span>
             <span class="absolute bottom-16 right-16 w-2 h-2 rounded-full bg-emerald-400"></span>
 
             <div class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 text-[10px] text-emerald-400 font-semibold glass-overlay-chip px-3 py-1 rounded-full">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <span>Central NOC • Brasília - DF</span>
+              <span>Central NOC — Setor Comercial Sul</span>
             </div>
           </div>
 
           <div class="flex items-center justify-between text-xs text-slate-400 pt-4 mt-4 border-t border-white/10">
-            <span>Base de Operações Central</span>
-            <strong class="text-white font-bold">Distrito Federal</strong>
+            <span>Base de Operações</span>
+            <strong class="text-white font-bold">Setor Comercial Sul • Brasília - DF</strong>
           </div>
         </div>
 
-        <!-- Lista de Regiões Administrativas -->
+        <!-- Lista de Regiões Administrativas Atendidas -->
         <div class="lg:col-span-7 flex flex-col justify-between gap-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="ms-card p-4 flex items-center gap-3.5">
@@ -615,7 +798,7 @@
               </div>
               <div>
                 <h4 class="text-xs font-extrabold text-white">Águas Claras &amp; Guará</h4>
-                <p class="text-[11px] text-slate-400">Condomínios verticais e empresas</p>
+                <p class="text-[11px] text-slate-400">Alta densidade residencial e comercial</p>
               </div>
             </div>
 
@@ -624,8 +807,8 @@
                 <i data-lucide="shield-check" class="w-4 h-4"></i>
               </div>
               <div>
-                <h4 class="text-xs font-extrabold text-white">Sudoeste, Noroeste &amp; Octogonal</h4>
-                <p class="text-[11px] text-slate-400">Edifícios residenciais nobres</p>
+                <h4 class="text-xs font-extrabold text-white">Sudoeste &amp; Noroeste</h4>
+                <p class="text-[11px] text-slate-400">Edifícios residenciais e corporativos</p>
               </div>
             </div>
 
@@ -635,7 +818,7 @@
               </div>
               <div>
                 <h4 class="text-xs font-extrabold text-white">Taguatinga, Ceilândia &amp; Samambaia</h4>
-                <p class="text-[11px] text-slate-400">Polos comerciais e residenciais</p>
+                <p class="text-[11px] text-slate-400">Polos empresariais e condomínios</p>
               </div>
             </div>
 
@@ -644,8 +827,8 @@
                 <i data-lucide="trees" class="w-4 h-4"></i>
               </div>
               <div>
-                <h4 class="text-xs font-extrabold text-white">Vicente Pires, Park Way &amp; Jardim Botânico</h4>
-                <p class="text-[11px] text-slate-400">Condomínios horizontais fechados</p>
+                <h4 class="text-xs font-extrabold text-white">Vicente Pires, Park Way &amp; Entorno</h4>
+                <p class="text-[11px] text-slate-400">Condomínios horizontais e casas</p>
               </div>
             </div>
           </div>
@@ -655,8 +838,8 @@
               <i data-lucide="map-pin" class="w-4 h-4"></i>
             </div>
             <div class="text-xs">
-              <strong class="text-white block">Não encontrou sua RA?</strong>
-              <span class="text-slate-400 text-[11px]">Atendemos todo o Distrito Federal e entorno! Fale pelo WhatsApp (61) 98583-3734 para confirmar disponibilidade imediata.</span>
+              <strong class="text-white block">Atendimento em todo o DF e Entorno</strong>
+              <span class="text-slate-400 text-[11px]">Consulte nossa equipe técnica pelo WhatsApp (61) 98583-3734 para agendar visita sem compromisso na sua região.</span>
             </div>
           </div>
         </div>
@@ -665,26 +848,34 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SEÇÃO: PROVA SOCIAL REAL (#depoimentos)                               -->
+  <!-- PROVA SOCIAL (DEPOIMENTOS) (#depoimentos)                             -->
   <!-- ===================================================================== -->
-  <section id="depoimentos" class="py-16 md:py-24 glass-section-band">
+  <section id="depoimentos" class="py-16 md:py-24 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-14 space-y-3">
-        <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">Prova Social Real</span>
+        <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">
+          Prova Social
+        </span>
         <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-          Aprovado por síndicos, empresários e famílias no DF
+          Aprovado por síndicos, gestores e famílias no DF
         </h2>
         <p class="text-xs sm:text-sm text-slate-400">
-          Veja a opinião de quem confiou a segurança de seus condomínios, empresas e residências à MS Soluções.
+          Confiança conquistada na prática com instalações limpas, equipamentos estáveis e suporte presente.
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">★★★★★</div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="Avaliação 5 de 5 estrelas">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+            </div>
             <p class="text-xs sm:text-sm text-slate-300 italic leading-relaxed mb-6">
-              "A transição para a portaria remota da MS Soluções reduziu nosso custo condominial em 42% na Asa Sul e aumentou o controle de acesso. Suporte técnico impecável."
+              "A implantação da portaria remota e do controle facial pela MS Soluções reduziu nosso custo condominial em 42% na Asa Sul e elevou o padrão de segurança dos moradores."
             </p>
           </div>
           <div class="flex items-center gap-3 pt-4 border-t border-white/10">
@@ -698,9 +889,15 @@
 
         <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">★★★★★</div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="Avaliação 5 de 5 estrelas">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+            </div>
             <p class="text-xs sm:text-sm text-slate-300 italic leading-relaxed mb-6">
-              "Instalamos o reconhecimento facial Control iD e câmeras Intelbras na nossa distribuidora em Taguatinga. Instalação limpa, rápida e sistema extremamente estável."
+              "Instalamos terminais faciais Control iD e câmeras Intelbras na nossa distribuidora em Taguatinga. Acabamento excelente, zero dor de cabeça e atendimento muito ágil."
             </p>
           </div>
           <div class="flex items-center gap-3 pt-4 border-t border-white/10">
@@ -714,16 +911,22 @@
 
         <div class="ms-card ms-card-lg p-6 sm:p-7 flex flex-col justify-between">
           <div>
-            <div class="flex items-center gap-1 text-amber-400 text-xs mb-4">★★★★★</div>
+            <div class="flex items-center gap-1 text-amber-400 mb-4" aria-label="Avaliação 5 de 5 estrelas">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+            </div>
             <p class="text-xs sm:text-sm text-slate-300 italic leading-relaxed mb-6">
-              "Automatizamos os portões com motores PPA e fechaduras digitais em casa no Lago Sul. A tranquilidade e agilidade no dia a dia fizeram toda a diferença."
+              "Colocamos automatizadores PPA rápidos, fechaduras digitais e câmeras com acesso no celular em nossa casa no Lago Sul. Segurança real e muita praticidade."
             </p>
           </div>
           <div class="flex items-center gap-3 pt-4 border-t border-white/10">
             <div class="w-9 h-9 rounded-full glass-icon-well flex items-center justify-center text-cyan-300 text-xs font-extrabold">RM</div>
             <div>
               <strong class="block text-xs font-extrabold text-white">Roberto Mendes</strong>
-              <span class="block text-[11px] text-slate-400">Gestor Patrimonial • Lago Sul</span>
+              <span class="block text-[11px] text-slate-400">Proprietário • Lago Sul</span>
             </div>
           </div>
         </div>
@@ -732,58 +935,65 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SEÇÃO: HISTÓRIA E COMPROMISSO (#sobre)                                -->
+  <!-- FAQ — PERGUNTAS FREQUENTES (#faq)                                     -->
   <!-- ===================================================================== -->
-  <section id="sobre" class="py-16 md:py-24 border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-6 space-y-5">
-          <span class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">História e Compromisso</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Sua segurança patrimonial tratada com rigor e tecnologia
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-            Atuando em todo o Distrito Federal, a <strong class="text-white">MS Soluções em Segurança</strong> entrega projetos sob medida de segurança integrada para condomínios verticais e horizontais, empresas e residências.
-          </p>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Nosso compromisso inegociável é com a proteção contínua e a tranquilidade das famílias e gestores brasilienses. Trabalhamos exclusivamente com marcas homologadas, acabamento técnico impecável e suporte permanente.
-          </p>
+  <section id="faq" class="py-16 md:py-24 glass-section-band">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="inline-block px-3.5 py-1 rounded-full glass-pill text-[10px] font-extrabold uppercase tracking-[0.2em] text-cyan-400">
+          Perguntas Frequentes
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Dúvidas comuns sobre implantação e suporte
+        </h2>
+      </div>
 
-          <div class="grid grid-cols-2 gap-4 pt-2">
-            <div class="ms-card p-5">
-              <span class="block text-2xl sm:text-3xl font-extrabold text-cyan-400 tabular-nums">100%</span>
-              <span class="block text-[11px] text-slate-400 mt-1">Cobertura técnica no DF</span>
-            </div>
-            <div class="ms-card p-5">
-              <span class="block text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">24/7</span>
-              <span class="block text-[11px] text-slate-400 mt-1">Central NOC e prontidão</span>
-            </div>
-          </div>
-        </div>
+      <div class="space-y-3.5">
+        <details class="faq-item ms-card p-5 sm:p-6" open>
+          <summary class="flex items-center justify-between gap-4 text-sm font-extrabold text-white">
+            <span>O que acontece se faltar energia elétrica ou internet na Portaria Remota?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-cyan-400 shrink-0"></i>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Todos os nossos projetos de Portaria Remota operam com redundância dupla: banco de baterias com nobreaks dedicados que mantêm portões, fechaduras, câmeras e leitores faciais operando durante quedas de energia, além de dois links independentes de internet (fibra principal + backup 4G/5G ou segunda operadora) com comutação automática.
+          </p>
+        </details>
 
-        <div class="lg:col-span-6 relative">
-          <div class="relative glass-media-frame overflow-hidden">
-            <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80"
-                 alt="Equipe Técnica MS Soluções em Segurança"
-                 class="w-full h-[320px] sm:h-[360px] object-cover opacity-80">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040A12] via-transparent to-transparent"></div>
-            <div class="absolute bottom-4 inset-x-4 glass-overlay-chip rounded-[22px] p-4 flex items-center gap-3.5">
-              <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-emerald-400 shrink-0">
-                <i data-lucide="shield-check" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <strong class="block text-xs font-extrabold text-white">Certificação e Garantia Técnica</strong>
-                <span class="block text-[11px] text-slate-400">Instalações em conformidade com normas ABNT e garantia oficial Intelbras, PPA e Control iD.</span>
-              </div>
-            </div>
-          </div>
-        </div>
+        <details class="faq-item ms-card p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 text-sm font-extrabold text-white">
+            <span>Quanto tempo leva a implantação de câmeras, controle facial ou portaria?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-cyan-400 shrink-0"></i>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Projetos residenciais e comerciais de CFTV, fechaduras digitais e automatizadores de portões costumam ser concluídos em 1 a 2 dias úteis após a aprovação. Projetos maiores de Controle Facial e Portaria Remota em condomínios seguem cronograma técnico organizado para não interromper o acesso dos moradores, levando em média de 5 a 15 dias úteis.
+          </p>
+        </details>
+
+        <details class="faq-item ms-card p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 text-sm font-extrabold text-white">
+            <span>Os equipamentos possuem garantia oficial e assistência técnica?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-cyan-400 shrink-0"></i>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Sim. Trabalhamos apenas com equipamentos originais e homologados das marcas Intelbras, PPA e Control iD, todos com garantia oficial de fábrica (geralmente 12 meses), além da garantia técnica sobre a instalação e opção de planos de manutenção preventiva trimestral.
+          </p>
+        </details>
+
+        <details class="faq-item ms-card p-5 sm:p-6">
+          <summary class="flex items-center justify-between gap-4 text-sm font-extrabold text-white">
+            <span>Qual o prazo de atendimento para vistoria gratuita e suporte no DF?</span>
+            <i data-lucide="chevron-down" class="faq-chevron w-4 h-4 text-cyan-400 shrink-0"></i>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-white/10 text-xs sm:text-sm text-slate-300 leading-relaxed">
+            A vistoria técnica gratuita e o orçamento detalhado são agendados em até 24 horas úteis em qualquer Região Administrativa do Distrito Federal. Para clientes com contrato ativo e chamados emergenciais, mantemos resposta imediata na Central NOC e deslocamento prioritário de equipe técnica no DF.
+          </p>
+        </details>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- SEÇÃO CTA FINAL: DIAGNÓSTICO SEM COMPROMISSO (#contato)               -->
+  <!-- CTA FINAL: DIAGNÓSTICO GRATUITO (#contato)                            -->
   <!-- ===================================================================== -->
   <section id="contato" class="py-16 md:py-24 border-t border-white/10">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -794,40 +1004,40 @@
           </span>
 
           <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-            Proteja seu condomínio, empresa ou residência agora mesmo
+            Solicite uma Vistoria Técnica Gratuita
           </h2>
 
           <p class="text-xs sm:text-sm text-slate-300/90 leading-relaxed">
-            Solicite uma visita técnica sem compromisso e receba um projeto de segurança eletrônica personalizado no Distrito Federal. <strong class="text-white">Sua tranquilidade é a nossa missão.</strong>
+            Receba uma avaliação presencial e um orçamento sob medida para seu condomínio, empresa ou residência em Brasília e DF. <strong class="text-white">Sua tranquilidade é a nossa missão.</strong>
           </p>
 
           <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20visita%20t%C3%A9cnica%20e%20or%C3%A7amento%20da%20MS%20Solu%C3%A7%C3%B5es%20em%20Seguran%C3%A7a."
+            <a href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Quero%20solicitar%20uma%20Vistoria%20T%C3%A9cnica%20Gratuita%20da%20MS%20Solu%C3%A7%C3%B5es%20em%20Seguran%C3%A7a."
                target="_blank" rel="noopener noreferrer"
                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full btn-glass-primary font-extrabold text-sm">
               <i data-lucide="message-circle" class="w-5 h-5"></i>
-              <span>Falar no WhatsApp (61) 98583-3734</span>
+              <span>WhatsApp (61) 98583-3734</span>
             </a>
 
-            <a href="mailto:mssolucoes.oficialdf@gmail.com?subject=Or%C3%A7amento%20-%20MS%20Solu%C3%A7%C3%B5es%20em%20Seguran%C3%A7a"
+            <a href="mailto:mssolucoes.oficialdf@gmail.com?subject=Vistoria%20T%C3%A9cnica%20Gratuita%20-%20MS%20Solu%C3%A7%C3%B5es"
                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full btn-glass-secondary font-bold text-xs sm:text-sm">
               <i data-lucide="mail" class="w-4 h-4"></i>
-              <span>Enviar E-mail</span>
+              <span>mssolucoes.oficialdf@gmail.com</span>
             </a>
           </div>
 
           <div class="flex flex-wrap items-center justify-center gap-6 pt-4 text-xs text-slate-300">
             <a href="https://wa.me/5561985833734" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-emerald-400 transition">
               <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
-              <span>WhatsApp: <strong>(61) 98583-3734</strong></span>
+              <span>(61) 98583-3734</span>
             </a>
             <a href="mailto:mssolucoes.oficialdf@gmail.com" class="flex items-center gap-1.5 hover:text-cyan-400 transition">
               <i data-lucide="mail" class="w-3.5 h-3.5 text-cyan-400"></i>
-              <span><strong>mssolucoes.oficialdf@gmail.com</strong></span>
+              <span>mssolucoes.oficialdf@gmail.com</span>
             </a>
             <a href="https://instagram.com/mssolucoes.oficialdf" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-cyan-400 transition">
               <i data-lucide="instagram" class="w-3.5 h-3.5 text-cyan-400"></i>
-              <span><strong>@mssolucoes.oficialdf</strong></span>
+              <span>@mssolucoes.oficialdf</span>
             </a>
           </div>
         </div>
@@ -836,24 +1046,24 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER LIQUID GLASS                                                   -->
+  <!-- RODAPÉ CORPORATIVO COMPLETO                                           -->
   <!-- ===================================================================== -->
   <footer class="glass-footer pt-14 pb-10 text-xs text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
-        <!-- Coluna 1 -->
+        <!-- Coluna 1: Marca Oficial -->
         <div class="space-y-3.5">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full glass-icon-well flex items-center justify-center text-cyan-400">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-            </div>
+          <div class="flex items-center gap-3">
+            <img src="./assets/img/logo-ms.jpg"
+                 alt="MS Soluções em Segurança"
+                 class="w-10 h-10 rounded-full object-cover ms-logo-ring shrink-0">
             <div>
               <span class="block text-sm font-extrabold text-white">MS Soluções</span>
-              <span class="block text-[9px] font-bold uppercase tracking-widest text-cyan-400">Segurança Integrada DF</span>
+              <span class="block text-[9px] font-bold uppercase tracking-widest text-cyan-400">Em Segurança • DF</span>
             </div>
           </div>
           <p class="text-[11px] leading-relaxed text-slate-400">
-            Sua segurança é o nosso compromisso. Soluções completas em portaria remota, CFTV 24h, reconhecimento facial e automação de acessos para condomínios, empresas e residências no DF.
+            Sua segurança é o nosso compromisso. Tecnologia, monitoramento e pessoas trabalhando por você em Brasília e em todo o Distrito Federal.
           </p>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill text-emerald-400 text-[10px] font-bold">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
@@ -861,25 +1071,25 @@
           </div>
         </div>
 
-        <!-- Coluna 2 -->
+        <!-- Coluna 2: Links Rápidos -->
         <div class="space-y-2.5">
-          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Navegação Rápida</h4>
+          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Links Rápidos</h4>
           <ul class="space-y-2 text-[11px]">
-            <li><a href="#servicos" class="hover:text-cyan-400 transition">Portaria Remota</a></li>
-            <li><a href="#servicos" class="hover:text-cyan-400 transition">Câmeras de Segurança CFTV 24h</a></li>
-            <li><a href="#servicos" class="hover:text-cyan-400 transition">Reconhecimento Facial &amp; Controle de Acesso</a></li>
-            <li><a href="#servicos" class="hover:text-cyan-400 transition">Automatizadores de Portões &amp; Fechaduras</a></li>
-            <li><a href="#marcas" class="hover:text-cyan-400 transition">Marcas Homologadas (Intelbras, PPA, Control iD)</a></li>
+            <li><a href="#sobre" class="hover:text-cyan-400 transition">Quem Somos</a></li>
+            <li><a href="#segmentos" class="hover:text-cyan-400 transition">Condomínios, Empresas e Residências</a></li>
+            <li><a href="#servicos" class="hover:text-cyan-400 transition">CFTV 24h, Facial, Portaria e Automação</a></li>
+            <li><a href="#marcas" class="hover:text-cyan-400 transition">Marcas Homologadas</a></li>
+            <li><a href="#faq" class="hover:text-cyan-400 transition">Perguntas Frequentes (FAQ)</a></li>
           </ul>
         </div>
 
-        <!-- Coluna 3 -->
+        <!-- Coluna 3: Canais de Atendimento -->
         <div class="space-y-2.5">
-          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Atendimento &amp; Contato</h4>
+          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Canais de Atendimento</h4>
           <ul class="space-y-2 text-[11px]">
             <li class="flex items-start gap-2">
               <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5"></i>
-              <span>Brasília e todas as Regiões Administrativas do Distrito Federal</span>
+              <span>Setor Comercial Sul — Brasília e todas as RAs do DF</span>
             </li>
             <li class="flex items-center gap-2">
               <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
@@ -902,11 +1112,11 @@
           </ul>
         </div>
 
-        <!-- Coluna 4 -->
+        <!-- Coluna 4: Redes & Vistoria -->
         <div class="space-y-3">
-          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Conectividade &amp; Redes</h4>
+          <h4 class="text-xs font-extrabold text-white uppercase tracking-wider">Instagram Oficial</h4>
           <p class="text-[11px] text-slate-400">
-            Acompanhe instalações, projetos e novidades de segurança eletrônica no Distrito Federal.
+            Acompanhe instalações reais, equipamentos e dicas de segurança patrimonial no DF.
           </p>
           <a href="https://instagram.com/mssolucoes.oficialdf"
              target="_blank" rel="noopener noreferrer"
@@ -915,33 +1125,46 @@
             <span>@mssolucoes.oficialdf</span>
           </a>
           <div class="p-3.5 rounded-2xl glass-brand-tile">
-            <strong class="block text-[11px] text-white">Visita Técnica Gratuita no DF</strong>
-            <span class="block text-[10px] text-slate-400 mt-0.5">Sua tranquilidade é a nossa missão. Agende pelo WhatsApp (61) 98583-3734.</span>
+            <strong class="block text-[11px] text-white">Vistoria Técnica Gratuita</strong>
+            <span class="block text-[10px] text-slate-400 mt-0.5">Qualidade, agilidade e confiança para o seu patrimônio.</span>
           </div>
         </div>
       </div>
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 text-center sm:text-left">
         <div class="space-y-1">
-          <p class="font-bold text-slate-300">MS Soluções em Segurança • @mssolucoes.oficialdf</p>
-          <p>
+          <p class="font-extrabold text-white">MS Soluções em Segurança</p>
+          <p class="text-[11px] text-slate-400">
             Desenvolvido por
             <a href="https://www.optimati.com.br"
                target="_blank"
                rel="noopener noreferrer"
-               class="text-cyan-400 hover:text-cyan-300 font-extrabold underline underline-offset-4 transition">
-              Óptima Tecnologia (www.optimati.com.br)
-            </a>
+               class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
           </p>
+          <p class="text-[10px] text-slate-500">v1.12.1</p>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-4">
-          <a href="#" class="hover:text-slate-300 transition">Termos de Serviço</a>
-          <a href="#" class="hover:text-slate-300 transition">Política de Privacidade</a>
-          <a href="#" class="hover:text-slate-300 transition">Compliance LGPD</a>
+          <a href="#contato" class="hover:text-slate-300 transition">Termos de Serviço</a>
+          <a href="#contato" class="hover:text-slate-300 transition">Política de Privacidade</a>
+          <a href="#contato" class="hover:text-slate-300 transition">Compliance LGPD</a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOTÃO FLUTUANTE DISCRETO DO WHATSAPP                                  -->
+  <!-- ===================================================================== -->
+  <a id="floating-whatsapp-btn"
+     href="https://wa.me/5561985833734?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20MS%20Solu%C3%A7%C3%B5es%20e%20gostaria%20de%20um%20atendimento."
+     target="_blank"
+     rel="noopener noreferrer"
+     title="Falar com a MS Soluções no WhatsApp (61) 98583-3734"
+     aria-label="Falar no WhatsApp (61) 98583-3734"
+     class="whatsapp-fab fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full font-extrabold text-xs">
+    <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
 
   <!-- ===================================================================== -->
   <!-- SCRIPTS MODULARES DA LANDING PAGE (PADRÃO ZERO-BUILD)                 -->
