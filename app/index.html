@@ -176,7 +176,7 @@
                rel="noopener noreferrer"
                class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
           </p>
-          <p class="text-[10px] text-slate-500">v1.16.0</p>
+          <p class="text-[10px] text-slate-500">v1.17.0</p>
         </div>
       </div>
     </div>
@@ -1085,7 +1085,7 @@
              class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
         </p>
         <p class="text-[10px] text-slate-500">
-          <span id="app-version-label">v1.16.0</span>
+          <span id="app-version-label">v1.17.0</span>
         </p>
       </footer>
     </div>
@@ -1563,24 +1563,30 @@
 
             <!-- Adicionar Item / Equipamento Personalizado -->
             <div class="pt-3 border-t border-slate-800/80 grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
-              <div class="sm:col-span-5">
+              <div class="sm:col-span-4">
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">Item / Equipamento Personalizado</label>
-                <input id="custom-qitem-name" type="text" placeholder="Ex: Cabo UTP Blindado Cat6 / Fechadura..."
+                <input id="custom-qitem-name" type="text" placeholder="Ex: Cabo UTP Cat6 / Fechadura..."
                        class="ms-input w-full rounded-xl px-3 py-2 text-xs">
               </div>
-              <div class="sm:col-span-2">
+              <div class="sm:col-span-1">
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">Qtd</label>
                 <input id="custom-qitem-qty" type="number" min="1" value="1"
-                       class="ms-input w-full rounded-xl px-3 py-2 text-xs">
+                       class="ms-input w-full rounded-xl px-2.5 py-2 text-xs">
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-[10px] font-bold text-slate-400 mb-1">Valor Unit. (R$)</label>
+                <label class="block text-[10px] font-bold text-slate-400 mb-1">Venda (R$)</label>
                 <input id="custom-qitem-price" type="number" min="0" step="0.01" placeholder="0,00"
-                       class="ms-input w-full rounded-xl px-3 py-2 text-xs">
+                       class="ms-input w-full rounded-xl px-2.5 py-2 text-xs">
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[10px] font-bold text-rose-300/90 mb-1">Custo Interno (R$)</label>
+                <input id="custom-qitem-cost" type="number" min="0" step="0.01" placeholder="0,00"
+                       title="Uso interno — nunca aparece no PDF ou Card do cliente"
+                       class="ms-input w-full rounded-xl px-2.5 py-2 text-xs">
               </div>
               <div class="sm:col-span-2">
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">Modalidade</label>
-                <select id="custom-qitem-type" class="ms-input w-full rounded-xl px-2.5 py-2 text-xs">
+                <select id="custom-qitem-type" class="ms-input w-full rounded-xl px-2 py-2 text-xs">
                   <option value="one_time">Implantação</option>
                   <option value="monthly">Mensal NOC</option>
                 </select>
@@ -1644,6 +1650,25 @@
               <div class="flex items-center justify-between pt-1.5 border-t border-slate-800/70 text-xs">
                 <span class="font-bold text-cyan-300">Mensalidade NOC 24h:</span>
                 <strong id="quote-summary-monthly" class="font-extrabold text-cyan-400">R$ 0,00/mês</strong>
+              </div>
+
+              <!-- Visão Interna do Gestor: Custo & Lucro Estimado (100% invisível no PDF e Card do cliente) -->
+              <div class="mt-2 pt-2.5 border-t border-dashed border-white/15 space-y-1.5">
+                <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                  <i data-lucide="eye-off" class="w-3.5 h-3.5 text-cyan-400 shrink-0"></i>
+                  <span>Visão Interna (não aparece p/ cliente)</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span>Custo dos Itens:</span>
+                  <strong id="quote-summary-cost" class="text-rose-300 tabular-nums">R$ 0,00</strong>
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-extrabold text-white">Seu Lucro Estimado:</span>
+                  <div class="text-right tabular-nums">
+                    <strong id="quote-summary-profit" class="text-sm font-black text-emerald-400">R$ 0,00</strong>
+                    <span id="quote-summary-margin" class="ml-1 text-[10px] font-bold text-cyan-400">0,0%</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

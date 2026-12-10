@@ -2,7 +2,7 @@
 > **Projeto**: MS Soluções em Segurança — Landing Page & WebApp Administrativo de Agendamentos  
 > **Padrão**: *GitHub Spec Kit (Specify)* combinado com *C4 Model* e *KISS (Keep It Simple, Stupid)*  
 > **Paradigma**: Zero-Build Static PWA, Offline-First, Pure Vanilla ES6+, Tailwind CSS & PHP 8 PDO MySQL  
-> **Versão Atual (SemVer)**: `v1.16.0` (`MAJOR: 1`, `MINOR: 16`, `PATCH: 0`)  
+> **Versão Atual (SemVer)**: `v1.17.0` (`MAJOR: 1`, `MINOR: 17`, `PATCH: 0`)  
 > **Documentação Modular Docs-as-Code (4 Diagramas Essenciais)**: [docs/arquitetura/README.md](file:///c:/Users/tiago.rodrigues/.gemini/antigravity-ide/scratch/ms_solution/docs/arquitetura/README.md)
 
 ---
@@ -43,7 +43,8 @@ flowchart LR
 ```
 
 ### Histórico de Versões (Changelog Oficial — Resumo)
-- **`v1.16.0` (Atual — `MINOR`)**: **Módulo de Faturamento & Fluxo de Caixa 360º (`finance.js` + `ms_transactions`)** (4 KPIs com sparklines animados, Curvas Duplas de Fluxo de Caixa 6 meses, Gauge Semicircular 180° de Margem + Barra Proporcional de Pagamentos, integração automática Agenda/Orçamentos, Recibo PDF, Fechamento Financeiro PDF e Cobrança WhatsApp).
+- **`v1.17.0` (Atual — `MINOR`)**: **Custo Interno & Lucro Estimado por Orçamento (100% Invisível ao Cliente) + Duplo Lançamento Automático no Faturamento** (custo unitário editável por item/kit em `DEFAULT_QUOTE_ITEMS` e `#quote-modal`, bloco interno de Custo Interno / Seu Lucro Estimado R$ / Margem Real % nos cards e no modal — oculto no PDF/PNG/WhatsApp do cliente — e criação automática de Receita + Custo Previsto em `FinanceModule.syncFromQuote` ao aprovar).
+- **`v1.16.0` (`MINOR`)**: **Módulo de Faturamento & Fluxo de Caixa 360º (`finance.js` + `ms_transactions`)** (4 KPIs com sparklines animados, Curvas Duplas de Fluxo de Caixa 6 meses, Gauge Semicircular 180° de Margem + Barra Proporcional de Pagamentos, integração automática Agenda/Orçamentos, Recibo PDF, Fechamento Financeiro PDF e Cobrança WhatsApp).
 - **`v1.15.0` (`MINOR`)**: **Sidebar Retrátil, Assistente de Rota DF, Gradientes + Animações em Todos os Gráficos, Light Glass Translúcido & Cards/Dock Mobile iOS 26** (botão de colapso da sidebar desktop, translucidez real nos cards do Modo Claro, gradientes + animações em todas as barras/donut/sparklines, mapa interativo Assistente de Rota DF com link Google Maps e Bottom Dock + cards estilo iOS 26).
 - **`v1.14.1` (`PATCH`)**: **Sparklines SVG em Todos os KPI Cards, Correção da Gaveta Mobile e Refinamento Visual Fiel às Prévias** (`#mobile-drawer-menu` fora da pílula `rounded-full`, sparklines SVG com área em degradê nos 12 cards de KPIs/Previsão, cards de agenda com faixa lateral de status, tira semanal ciano vibrante e Demanda por RA limpa).
 - **`v1.14.0` (`MINOR`)**: **Layout Desktop Sidebar Esquerda Fixa + Camada Mobile PWA Nativa** (Sidebar esquerda fixa no desktop com Top Bar limpa, Floating Bottom Dock + header pílula no mobile, safe areas iOS/Android, `100dvh`, `16px` anti-zoom touch, `theme-color` dinâmico e proteção contra hover preso).
@@ -163,5 +164,5 @@ erDiagram
 - [x] **Dual-Theme (Dark & Light Mode)**: Alternância fluida Sol/Lua na Landing Page e no WebApp.
 - [x] **Backup em PDF & JSON**: Exportação completa da agenda em PDF executivo e JSON técnico.
 - [x] **Comprovante do Cliente (Card PNG + Nota OS PDF)**: Geração instantânea em cada card de agendamento para envio no WhatsApp.
-- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.16.0` ativo no código, interface e documentação.
+- [x] **SemVer (`MAJOR.MINOR.PATCH`)**: Versionamento `v1.17.0` ativo no código, interface e documentação.
 - [x] **Testes Automatizados Verificados**: Suíte `scripts/test-suite.mjs` com 100% de aprovação reportada ao usuário.

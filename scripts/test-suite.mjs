@@ -293,16 +293,21 @@ test('4. SemVer & Módulos JS', 'Módulo QuotesModule (Orçamentos 360º, Kits R
   assert(Q && typeof Q === 'object', 'QuotesModule não exposto no window');
   assert(Array.isArray(sandbox.APP_CONSTANTS.DEFAULT_QUOTE_ITEMS) && sandbox.APP_CONSTANTS.DEFAULT_QUOTE_ITEMS.length >= 6, 'Kits pré-cadastrados DEFAULT_QUOTE_ITEMS ausentes em constants.js');
 
+  assert(typeof Q.updateDraftItemCost === 'function', 'updateDraftItemCost ausente no QuotesModule');
+
   const totals = Q.calculateTotals([
-    { name: 'Kit Portaria', qty: 1, unitPrice: 4800, billingType: 'one_time' },
-    { name: 'Leitor Facial', qty: 2, unitPrice: 1490, billingType: 'one_time' },
-    { name: 'Mensalidade NOC', qty: 1, unitPrice: 690, billingType: 'monthly' }
+    { name: 'Kit Portaria', qty: 1, unitPrice: 4800, unitCost: 2600, billingType: 'one_time' },
+    { name: 'Leitor Facial', qty: 2, unitPrice: 1490, unitCost: 820, billingType: 'one_time' },
+    { name: 'Mensalidade NOC', qty: 1, unitPrice: 690, unitCost: 140, billingType: 'monthly' }
   ], 280);
 
   assert(totals.subtotal === 7780, `Subtotal esperado 7780, obtido ${totals.subtotal}`);
   assert(totals.discount === 280, `Desconto esperado 280, obtido ${totals.discount}`);
   assert(totals.totalValue === 7500, `Total esperado 7500, obtido ${totals.totalValue}`);
   assert(totals.monthlyFee === 690, `Mensalidade esperada 690, obtida ${totals.monthlyFee}`);
+  assert(totals.costTotal === 4240, `Custo interno esperado 4240, obtido ${totals.costTotal}`);
+  assert(totals.estimatedProfit === 3260, `Lucro estimado esperado 3260, obtido ${totals.estimatedProfit}`);
+  assert(Math.abs(totals.profitMarginPct - 43.5) < 0.2, `Margem esperada ~43.5%, obtida ${totals.profitMarginPct}`);
 
   const state = sandbox.StorageManager.loadState();
   assert(Array.isArray(state.quotes) && state.quotes.length >= 3, 'Seed de orçamentos iniciais ausente no StorageManager');
@@ -344,6 +349,27 @@ test('4. SemVer & Módulos JS', 'Módulo FinanceModule (Faturamento, Lucro Líqu
 
   const state = sandbox.StorageManager.loadState();
   assert(Array.isArray(state.transactions) && state.transactions.length >= 6, 'Seed financeiro inicial ausente em StorageManager');
+
+  // Testa lançamento automático duplo (Receita + Custo Previsto) sem duplicidade ao aprovar orçamento
+  const testQuote = {
+    id: 'quo_test_profit_01',
+    code: 'PROP-2026-9999',
+    clientName: 'Condomínio Teste DF',
+    serviceType: 'Portaria Remota',
+    regionDf: 'Asa Sul',
+    totalValue: 6000,
+    costTotal: 3200,
+    items: [{ name: 'Kit Teste', qty: 1, unitPrice: 6000, unitCost: 3200, billingType: 'one_time' }]
+  };
+  const beforeLen = state.transactions.length;
+  F.syncFromQuote(state, testQuote);
+  assert(state.transactions.length === beforeLen + 2, `Esperado +2 lançamentos (Receita + Custo), obtido ${state.transactions.length - beforeLen}`);
+  const revTx = state.transactions.find(t => t.id === 'tx_quo_quo_test_profit_01');
+  const costTx = state.transactions.find(t => t.id === 'tx_quo_cost_quo_test_profit_01');
+  assert(revTx && revTx.kind === 'income' && revTx.amount === 6000, 'Receita automática do orçamento inválida');
+  assert(costTx && costTx.kind === 'expense' && costTx.amount === 3200 && costTx.category === 'Compra de Equipamentos', 'Custo previsto automático do orçamento inválido');
+  F.syncFromQuote(state, testQuote);
+  assert(state.transactions.length === beforeLen + 2, 'syncFromQuote duplicou lançamentos ao ser chamado novamente');
 });
 
 test('4. SemVer & Módulos JS', 'Módulo ReportsModule (Backup PDF + Card Visual PNG + Nota OS PDF) funcional', () => {
@@ -432,7 +458,7 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
   assert(uiJs.includes('min-w-0') && uiJs.includes('break-words') && uiJs.includes('grid-cols-2'), 'Classes de contenção responsiva mobile ausentes em ui.js');
   assert(html.includes('id="app-top-navbar"') && html.includes('id="app-mobile-bottom-nav"'), 'Navbar Desktop e Bottom Bar Mobile de módulos ausentes em app/index.html');
   assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'quotes\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 5 módulos (incluindo Orçamentos) ausentes em app/index.html');
-  assert(html.includes('id="quotes-module-section"') && html.includes('id="quote-modal"') && html.includes('id="quote-modal-body"') && html.includes('id="quote-preview-modal"'), 'Seção e modais roláveis do Módulo de Orçamentos ausentes em app/index.html');
+  assert(html.includes('id="quotes-module-section"') && html.includes('id="quote-modal"') && html.includes('id="quote-modal-body"') && html.includes('id="quote-preview-modal"') && html.includes('id="custom-qitem-cost"') && html.includes('id="quote-summary-cost"') && html.includes('id="quote-summary-profit"') && html.includes('id="quote-summary-margin"'), 'Seção, modais ou painel interno de Custo/Lucro do Módulo de Orçamentos ausentes em app/index.html');
   assert(html.includes('id="finance-module-section"') && html.includes('id="transaction-modal"') && html.includes('id="finance-cashflow-chart"') && html.includes('id="finance-margin-payment-chart"') && html.includes("window.switchAppTab('finance')"), 'Módulo de Faturamento, gráficos exclusivos ou modal financeiro ausentes em app/index.html');
   assert(html.includes('id="mobile-menu-btn"') && html.includes('id="mobile-drawer-menu"') && html.includes('← Voltar para Agenda'), 'Menu Mobile no topo e botões Voltar ausentes em app/index.html');
   assert(uiJs.includes('switchTab') && uiJs.includes('initTabs'), 'Funções de roteamento de abas switchTab/initTabs ausentes em ui.js');
@@ -468,7 +494,7 @@ test('5. PWA & Deploy Hostinger', 'Design System Apple Liquid Glass (Etapas 1 e 
 
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.16.0') && sw.includes('./assets/js/modules/finance.js'), 'CACHE_NAME ou finance.js do Service Worker não está sincronizado com SemVer v1.16.0');
+  assert(sw.includes('ms-solucoes-agenda-v1.17.0') && sw.includes('./assets/js/modules/finance.js'), 'CACHE_NAME ou finance.js do Service Worker não está sincronizado com SemVer v1.17.0');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {

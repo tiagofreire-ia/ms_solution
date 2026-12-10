@@ -200,6 +200,7 @@ const StorageManager = (function() {
             name: 'Kit Portaria Remota IP Completa (Central SIP + Interfonia + Eclusa)',
             qty: 1,
             unitPrice: 4800,
+            unitCost: 2750,
             billingType: 'one_time'
           },
           {
@@ -207,6 +208,7 @@ const StorageManager = (function() {
             name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
             qty: 2,
             unitPrice: 1490,
+            unitCost: 890,
             billingType: 'one_time'
           },
           {
@@ -214,6 +216,7 @@ const StorageManager = (function() {
             name: 'Nobreak Senoidal Tático + Banco de Baterias Autonomia 6h',
             qty: 1,
             unitPrice: 1250,
+            unitCost: 740,
             billingType: 'one_time'
           },
           {
@@ -221,6 +224,7 @@ const StorageManager = (function() {
             name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
             qty: 1,
             unitPrice: 950,
+            unitCost: 220,
             billingType: 'one_time'
           },
           {
@@ -228,6 +232,7 @@ const StorageManager = (function() {
             name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
             qty: 1,
             unitPrice: 690,
+            unitCost: 180,
             billingType: 'monthly'
           }
         ],
@@ -235,6 +240,10 @@ const StorageManager = (function() {
         discount: 480,
         totalValue: 9500,
         monthlyFee: 690,
+        costTotal: 5490,
+        monthlyCost: 180,
+        estimatedProfit: 4010,
+        profitMarginPct: 42.2,
         notes: 'Projeto completo para 2 acessos de pedestres e 1 eclusa veicular com link redundante NOC 24/7.',
         updatedAt: now - 2400000
       },
@@ -259,6 +268,7 @@ const StorageManager = (function() {
             name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
             qty: 1,
             unitPrice: 1490,
+            unitCost: 890,
             billingType: 'one_time'
           },
           {
@@ -266,6 +276,7 @@ const StorageManager = (function() {
             name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
             qty: 1,
             unitPrice: 950,
+            unitCost: 220,
             billingType: 'one_time'
           }
         ],
@@ -273,6 +284,10 @@ const StorageManager = (function() {
         discount: 40,
         totalValue: 2400,
         monthlyFee: 0,
+        costTotal: 1110,
+        monthlyCost: 0,
+        estimatedProfit: 1290,
+        profitMarginPct: 53.8,
         notes: 'Proposta aprovada pela diretoria. Instalação e homologação na doca principal.',
         updatedAt: now - 1500000
       },
@@ -297,6 +312,7 @@ const StorageManager = (function() {
             name: 'Kit CFTV 8 Câmeras IP Full HD/IA + NVR + HD Purple 2TB',
             qty: 1,
             unitPrice: 3450,
+            unitCost: 1980,
             billingType: 'one_time'
           },
           {
@@ -304,6 +320,7 @@ const StorageManager = (function() {
             name: 'Câmera Speed Dome / Leitura de Placas LPR Perimetral',
             qty: 1,
             unitPrice: 1650,
+            unitCost: 980,
             billingType: 'one_time'
           },
           {
@@ -311,6 +328,7 @@ const StorageManager = (function() {
             name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
             qty: 1,
             unitPrice: 690,
+            unitCost: 180,
             billingType: 'monthly'
           }
         ],
@@ -318,6 +336,10 @@ const StorageManager = (function() {
         discount: 250,
         totalValue: 4850,
         monthlyFee: 690,
+        costTotal: 2960,
+        monthlyCost: 180,
+        estimatedProfit: 1890,
+        profitMarginPct: 39.0,
         notes: 'Modernização do CFTV perimetral com leitura LPR na portaria de veículos.',
         updatedAt: now - 500000
       }

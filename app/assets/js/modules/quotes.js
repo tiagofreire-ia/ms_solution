@@ -23,31 +23,43 @@ const QuotesModule = (function() {
     return `PROP-${year}-${String(count).padStart(4, '0')}`;
   }
 
-  // Calcula Subtotal de Implantação (one_time), Desconto, Total Final e Mensalidade Recorrente (monthly)
+  // Calcula Subtotal de Implantação, Desconto, Total Final, Mensalidade NOC e Lucro Interno Estimado (invisível ao cliente)
   function calculateTotals(items, discountVal) {
     const list = Array.isArray(items) ? items : [];
     let subtotal = 0;
     let monthlyFee = 0;
+    let costTotal = 0;
+    let monthlyCost = 0;
 
     list.forEach(item => {
       const qty = Math.max(1, Number(item.qty) || 1);
       const price = Math.max(0, Number(item.unitPrice) || 0);
+      const cost = Math.max(0, Number(item.unitCost) || 0);
       const lineTotal = qty * price;
+      const lineCost = qty * cost;
       if (item.billingType === 'monthly') {
         monthlyFee += lineTotal;
+        monthlyCost += lineCost;
       } else {
         subtotal += lineTotal;
+        costTotal += lineCost;
       }
     });
 
     const discount = Math.min(subtotal, Math.max(0, Number(discountVal) || 0));
     const totalValue = Math.max(0, subtotal - discount);
+    const estimatedProfit = totalValue - costTotal;
+    const profitMarginPct = totalValue > 0 ? Math.round((estimatedProfit / totalValue) * 1000) / 10 : 0;
 
     return {
       subtotal,
       discount,
       totalValue,
-      monthlyFee
+      monthlyFee,
+      costTotal,
+      monthlyCost,
+      estimatedProfit,
+      profitMarginPct
     };
   }
 
@@ -63,6 +75,7 @@ const QuotesModule = (function() {
         name: found.name,
         qty,
         unitPrice: found.unitPrice,
+        unitCost: Number(found.unitCost) || 0,
         billingType: found.billingType || 'one_time'
       };
     };
@@ -330,6 +343,24 @@ const QuotesModule = (function() {
                     <strong class="font-extrabold text-cyan-400 tabular-nums">${formatCurrency(quote.monthlyFee)}/mês</strong>
                   </div>
                 ` : ''}
+                ${(() => {
+                  const calc = calculateTotals(items, quote.discount);
+                  const profitColor = calc.estimatedProfit >= 0 ? 'text-emerald-400' : 'text-rose-400';
+                  return `
+                    <div class="mt-2 pt-2 border-t border-dashed border-white/15 space-y-1 text-[11px]">
+                      <div class="flex items-center justify-between text-slate-400">
+                        <span class="inline-flex items-center gap-1"><i data-lucide="eye-off" class="w-3 h-3 text-slate-500"></i><span>Custo Interno:</span></span>
+                        <span class="font-bold text-rose-300 tabular-nums">${formatCurrency(calc.costTotal)}</span>
+                      </div>
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-slate-300">Seu Lucro Estimado:</span>
+                        <strong class="font-extrabold tabular-nums ${profitColor}">
+                          ${formatCurrency(calc.estimatedProfit)} <span class="text-[10px] opacity-80">(${calc.profitMarginPct.toFixed(1).replace('.', ',')}%)</span>
+                        </strong>
+                      </div>
+                    </div>
+                  `;
+                })()}
                 <div class="pt-1 text-[10px] text-slate-400 flex items-center gap-1.5 min-w-0" title="${quote.paymentTerms || ''}">
                   <i data-lucide="credit-card" class="w-3 h-3 text-cyan-400 shrink-0"></i>
                   <span class="truncate">${quote.paymentTerms || '50% na aprovação + 50% na entrega'}</span>
@@ -438,16 +469,27 @@ const QuotesModule = (function() {
     container.innerHTML = draftItems.map((item, idx) => {
       const lineTotal = (Number(item.qty) || 1) * (Number(item.unitPrice) || 0);
       const isMonthly = item.billingType === 'monthly';
+      const unitCostVal = Number(item.unitCost) || 0;
       return `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl glass-inset-panel">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-2xl glass-inset-panel">
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5">
               <span class="text-xs font-bold text-white break-words">${item.name}</span>
               ${isMonthly
                 ? '<span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[9px] font-extrabold uppercase">Mensal NOC</span>'
                 : '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 text-[9px] font-extrabold uppercase">Implantação</span>'}
             </div>
-            <span class="text-[11px] text-slate-400">Unitário: ${formatCurrency(item.unitPrice)}</span>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-400">
+              <span>Venda unit.: <strong class="text-slate-200 tabular-nums">${formatCurrency(item.unitPrice)}</strong></span>
+              <label class="inline-flex items-center gap-1.5 text-rose-300/90">
+                <span>Custo unit. R$</span>
+                <input type="number" min="0" step="10" value="${unitCostVal}"
+                       onchange="window.updateDraftQuoteItemCost(${idx}, this.value)"
+                       oninput="window.updateDraftQuoteItemCost(${idx}, this.value)"
+                       title="Custo interno (não aparece no PDF nem no Card do cliente)"
+                       class="ms-input w-20 rounded-lg px-2 py-0.5 text-[11px] font-bold text-rose-300 tabular-nums">
+              </label>
+            </div>
           </div>
 
           <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0">
@@ -486,11 +528,23 @@ const QuotesModule = (function() {
     const elDisc = document.getElementById('quote-summary-discount');
     const elTot = document.getElementById('quote-summary-total');
     const elMrr = document.getElementById('quote-summary-monthly');
+    const elCost = document.getElementById('quote-summary-cost');
+    const elProfit = document.getElementById('quote-summary-profit');
+    const elMargin = document.getElementById('quote-summary-margin');
 
     if (elSub) elSub.innerText = formatCurrency(totals.subtotal);
     if (elDisc) elDisc.innerText = `- ${formatCurrency(totals.discount)}`;
     if (elTot) elTot.innerText = formatCurrency(totals.totalValue);
     if (elMrr) elMrr.innerText = `${formatCurrency(totals.monthlyFee)}/mês`;
+    if (elCost) elCost.innerText = formatCurrency(totals.costTotal);
+    if (elProfit) {
+      elProfit.innerText = formatCurrency(totals.estimatedProfit);
+      elProfit.classList.toggle('text-emerald-400', totals.estimatedProfit >= 0);
+      elProfit.classList.toggle('text-rose-400', totals.estimatedProfit < 0);
+    }
+    if (elMargin) {
+      elMargin.innerText = `${totals.profitMarginPct.toFixed(1).replace('.', ',')}%`;
+    }
     return totals;
   }
 
@@ -627,6 +681,7 @@ const QuotesModule = (function() {
         name: preset.name,
         qty: 1,
         unitPrice: Number(preset.unitPrice) || 0,
+        unitCost: Number(preset.unitCost) || 0,
         billingType: preset.billingType || 'one_time'
       });
     }
@@ -638,11 +693,13 @@ const QuotesModule = (function() {
     const nameInput = document.getElementById('custom-qitem-name');
     const qtyInput = document.getElementById('custom-qitem-qty');
     const priceInput = document.getElementById('custom-qitem-price');
+    const costInput = document.getElementById('custom-qitem-cost');
     const typeSelect = document.getElementById('custom-qitem-type');
 
     const name = nameInput ? nameInput.value.trim() : '';
     const qty = Math.max(1, Number(qtyInput ? qtyInput.value : 1) || 1);
     const unitPrice = Math.max(0, Number(priceInput ? priceInput.value : 0) || 0);
+    const unitCost = Math.max(0, Number(costInput ? costInput.value : 0) || 0);
     const billingType = typeSelect ? typeSelect.value : 'one_time';
 
     if (!name) {
@@ -657,14 +714,22 @@ const QuotesModule = (function() {
       name,
       qty,
       unitPrice,
+      unitCost,
       billingType
     });
 
     if (nameInput) nameInput.value = '';
     if (qtyInput) qtyInput.value = '1';
     if (priceInput) priceInput.value = '';
+    if (costInput) costInput.value = '';
     AudioService.playClickSound();
     renderDraftItemsList();
+  }
+
+  function updateDraftItemCost(index, costVal) {
+    if (!draftItems[index]) return;
+    draftItems[index].unitCost = Math.max(0, Number(costVal) || 0);
+    recalculateDraftTotals();
   }
 
   function changeDraftItemQty(index, delta) {
@@ -744,6 +809,10 @@ const QuotesModule = (function() {
         discount: totals.discount,
         totalValue: totals.totalValue,
         monthlyFee: totals.monthlyFee,
+        costTotal: totals.costTotal,
+        monthlyCost: totals.monthlyCost,
+        estimatedProfit: totals.estimatedProfit,
+        profitMarginPct: totals.profitMarginPct,
         notes,
         updatedAt: now
       };
@@ -773,6 +842,10 @@ const QuotesModule = (function() {
         discount: totals.discount,
         totalValue: totals.totalValue,
         monthlyFee: totals.monthlyFee,
+        costTotal: totals.costTotal,
+        monthlyCost: totals.monthlyCost,
+        estimatedProfit: totals.estimatedProfit,
+        profitMarginPct: totals.profitMarginPct,
         notes,
         updatedAt: now
       };
@@ -1242,6 +1315,7 @@ const QuotesModule = (function() {
     closeQuoteModal,
     addPresetItemToDraft,
     addCustomItemToDraft,
+    updateDraftItemCost,
     changeDraftItemQty,
     removeDraftItem,
     recalculateDraftTotals,

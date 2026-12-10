@@ -520,6 +520,10 @@
     QuotesModule.changeDraftItemQty(idx, delta);
   };
 
+  window.updateDraftQuoteItemCost = function(idx, val) {
+    QuotesModule.updateDraftItemCost(idx, val);
+  };
+
   window.removeDraftQuoteItem = function(idx) {
     QuotesModule.removeDraftItem(idx);
   };

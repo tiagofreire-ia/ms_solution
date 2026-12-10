@@ -4,14 +4,25 @@ const APP_CONSTANTS = {
   APP_NAME: 'MS Soluções • Painel de Agendamentos',
   SEMVER: {
     MAJOR: 1,
-    MINOR: 16,
+    MINOR: 17,
     PATCH: 0
   },
-  VERSION: '1.16.0',
-  BUILD: '20261209.12',
-  RELEASE_DATE: '09 de Dezembro de 2026',
+  VERSION: '1.17.0',
+  BUILD: '20261210.01',
+  RELEASE_DATE: '10 de Dezembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.17.0',
+      type: 'MINOR',
+      date: '10/12/2026',
+      title: 'Custo Interno & Lucro Estimado por Orçamento (Invisível ao Cliente) + Lançamento Automático de Receita e Custo no Faturamento',
+      items: [
+        'Novo campo Custo Unitário Interno (R$) em cada kit pré-cadastrado e item personalizado do Orçamento — 100% restrito ao painel do gestor (nunca exibido no PDF ou no Card PNG do cliente).',
+        'Totalizador em tempo real no modal e nos cards de Orçamento exibindo Custo Interno, Lucro Estimado (R$) e Margem Real (%) antes mesmo de enviar a proposta.',
+        'Ao aprovar um orçamento (Aprovar & Agendar), o módulo FinanceModule lança automaticamente no Faturamento tanto a Receita total quanto o Custo Previsto de equipamentos/implantação.'
+      ]
+    },
     {
       version: 'v1.16.0',
       type: 'MINOR',
@@ -467,13 +478,14 @@ const APP_CONSTANTS = {
     'Faturamento Mensal Corporativo / Condominial (Boleto 15 DDL)'
   ],
 
-  // Kits e Itens Pré-Cadastrados de Segurança para Adição com 1 Clique no Orçamento
+  // Kits e Itens Pré-Cadastrados de Segurança para Adição com 1 Clique no Orçamento (unitCost = custo interno invisível ao cliente)
   DEFAULT_QUOTE_ITEMS: [
     {
       id: 'qitem_portaria_kit',
       name: 'Kit Portaria Remota IP Completa (Central SIP + Interfonia + Eclusa)',
       category: 'Kit Portaria',
       unitPrice: 4800,
+      unitCost: 2750,
       billingType: 'one_time',
       icon: 'monitor-speaker'
     },
@@ -482,6 +494,7 @@ const APP_CONSTANTS = {
       name: 'Kit CFTV 8 Câmeras IP Full HD/IA + NVR + HD Purple 2TB',
       category: 'Kit CFTV',
       unitPrice: 3450,
+      unitCost: 1980,
       billingType: 'one_time',
       icon: 'cctv'
     },
@@ -490,6 +503,7 @@ const APP_CONSTANTS = {
       name: 'Terminal de Reconhecimento Facial Anti-Clonagem Dupla Lente',
       category: 'Controle de Acesso',
       unitPrice: 1490,
+      unitCost: 890,
       billingType: 'one_time',
       icon: 'scan-face'
     },
@@ -498,6 +512,7 @@ const APP_CONSTANTS = {
       name: 'Câmera Speed Dome / Leitura de Placas LPR Perimetral',
       category: 'CFTV & IA',
       unitPrice: 1650,
+      unitCost: 980,
       billingType: 'one_time',
       icon: 'video'
     },
@@ -506,6 +521,7 @@ const APP_CONSTANTS = {
       name: 'Fechadura Eletromagnética 300kgf + Sensor + Fonte Carregadora',
       category: 'Automação',
       unitPrice: 680,
+      unitCost: 360,
       billingType: 'one_time',
       icon: 'lock'
     },
@@ -514,6 +530,7 @@ const APP_CONSTANTS = {
       name: 'Nobreak Senoidal Tático + Banco de Baterias Autonomia 6h',
       category: 'Energia & Backup',
       unitPrice: 1250,
+      unitCost: 740,
       billingType: 'one_time',
       icon: 'battery-charging'
     },
@@ -522,6 +539,7 @@ const APP_CONSTANTS = {
       name: 'Mão de Obra Técnica (Infraestrutura, Instalação & Homologação)',
       category: 'Mão de Obra',
       unitPrice: 950,
+      unitCost: 220,
       billingType: 'one_time',
       icon: 'wrench'
     },
@@ -530,6 +548,7 @@ const APP_CONSTANTS = {
       name: 'Monitoramento Central NOC 24/7 + Pronta Resposta (Mensalidade)',
       category: 'Mensalidade NOC',
       unitPrice: 690,
+      unitCost: 180,
       billingType: 'monthly',
       icon: 'shield-alert'
     }

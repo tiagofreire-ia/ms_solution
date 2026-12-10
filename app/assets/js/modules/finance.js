@@ -780,29 +780,65 @@ const FinanceModule = (function() {
   function syncFromQuote(state, quote) {
     if (!quote || !quote.id || Number(quote.totalValue) <= 0) return false;
     if (!Array.isArray(state.transactions)) state.transactions = [];
-    const exists = state.transactions.some(t => t.quoteId === quote.id);
-    if (exists) return false;
 
-    state.transactions.unshift({
-      id: `tx_quo_${quote.id}`,
-      kind: 'income',
-      category: String(quote.serviceType || 'Projeto de Segurança').split('—')[0].trim(),
-      title: `Proposta ${quote.code || ''} — ${quote.serviceType || 'Projeto'}`.trim(),
-      clientName: quote.clientName || 'Cliente MS Soluções',
-      phone: quote.phone || '',
-      regionDf: quote.regionDf || 'Brasília - DF',
-      appointmentId: quote.appointmentId || '',
-      quoteId: quote.id,
-      amount: Number(quote.totalValue),
-      paymentMethod: 'pix',
-      status: 'pending',
-      dueDate: getTodayKey(),
-      paidDate: '',
-      notes: `Gerado a partir da aprovação da proposta ${quote.code || ''}.`,
-      updatedAt: Date.now()
-    });
-    StorageManager.saveState(state);
-    return true;
+    let changed = false;
+    const incomeId = `tx_quo_${quote.id}`;
+    if (!state.transactions.some(t => t.id === incomeId || (t.quoteId === quote.id && t.kind === 'income'))) {
+      state.transactions.unshift({
+        id: incomeId,
+        kind: 'income',
+        category: String(quote.serviceType || 'Projeto de Segurança').split('—')[0].trim(),
+        title: `Proposta ${quote.code || ''} — ${quote.serviceType || 'Projeto'}`.trim(),
+        clientName: quote.clientName || 'Cliente MS Soluções',
+        phone: quote.phone || '',
+        regionDf: quote.regionDf || 'Brasília - DF',
+        appointmentId: quote.appointmentId || '',
+        quoteId: quote.id,
+        amount: Number(quote.totalValue),
+        paymentMethod: 'pix',
+        status: 'pending',
+        dueDate: getTodayKey(),
+        paidDate: '',
+        notes: `Gerado a partir da aprovação da proposta ${quote.code || ''}.`,
+        updatedAt: Date.now()
+      });
+      changed = true;
+    }
+
+    // Lança também o custo interno previsto dos itens/equipamentos da proposta (se > 0)
+    const computedCost = Number(quote.costTotal) > 0
+      ? Number(quote.costTotal)
+      : (Array.isArray(quote.items)
+          ? quote.items
+              .filter(it => it && it.billingType !== 'monthly')
+              .reduce((sum, it) => sum + ((Math.max(1, Number(it.qty) || 1)) * (Math.max(0, Number(it.unitCost) || 0))), 0)
+          : 0);
+
+    const costId = `tx_quo_cost_${quote.id}`;
+    if (computedCost > 0 && !state.transactions.some(t => t.id === costId || (t.quoteId === quote.id && t.kind === 'expense'))) {
+      state.transactions.unshift({
+        id: costId,
+        kind: 'expense',
+        category: 'Compra de Equipamentos',
+        title: `Custo Previsto — Proposta ${quote.code || ''}`.trim(),
+        clientName: quote.clientName || 'Projeto MS Soluções',
+        phone: '',
+        regionDf: quote.regionDf || 'Brasília - DF',
+        appointmentId: quote.appointmentId || '',
+        quoteId: quote.id,
+        amount: computedCost,
+        paymentMethod: 'pix',
+        status: 'pending',
+        dueDate: getTodayKey(),
+        paidDate: '',
+        notes: `Custo interno estimado dos equipamentos/implantação da proposta ${quote.code || ''}.`,
+        updatedAt: Date.now()
+      });
+      changed = true;
+    }
+
+    if (changed) StorageManager.saveState(state);
+    return changed;
   }
 
   // =========================================================================
