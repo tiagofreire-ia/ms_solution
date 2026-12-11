@@ -158,27 +158,30 @@ test('2. Landing Page (/landing)', 'Suporte Dual-Theme e Separação Estrita HTM
 // ============================================================================
 // 3. TESTES DO BACKEND MYSQL HOSTINGER (/app/api.php)
 // ============================================================================
-test('3. Backend MySQL (/app/api.php)', 'Auto-criação das 5 tabelas MySQL via PDO (CREATE TABLE IF NOT EXISTS)', () => {
+test('3. Backend MySQL (/app/api.php)', 'Auto-criação das 6 tabelas MySQL via PDO (CREATE TABLE IF NOT EXISTS)', () => {
   const php = readFile('app/api.php');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_appointments'), 'DDL ms_appointments ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_app_settings'), 'DDL ms_app_settings ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_push_subscriptions'), 'DDL ms_push_subscriptions ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_quotes'), 'DDL ms_quotes (Orçamentos) ausente');
   assert(php.includes('CREATE TABLE IF NOT EXISTS ms_transactions'), 'DDL ms_transactions (Faturamento) ausente');
+  assert(php.includes('CREATE TABLE IF NOT EXISTS ms_clients'), 'DDL ms_clients (Cliente/CRM) ausente');
 });
 
-test('3. Backend MySQL (/app/api.php)', 'Endpoints REST, autenticação segura (password_hash/HMAC) e criptografia WebPush VAPID RFC 8291 implementados', () => {
+test('3. Backend MySQL (/app/api.php)', 'Endpoints REST, 2FA TOTP RFC 6238, Backup Snapshot e criptografia WebPush VAPID implementados', () => {
   const php = readFile('app/api.php');
   const requiredActions = [
-    'auth_status', 'setup_admin', 'login', 'change_password',
+    'auth_status', 'setup_admin', 'login', 'verify_2fa', '2fa_setup_start', '2fa_setup_confirm',
+    '2fa_regenerate_codes', '2fa_disable', 'change_password',
     'ping', 'get_vapid_key', 'subscribe_push', 'test_push',
-    'load', 'save_state', 'upsert_appointment', 'delete_appointment', 'reset_all_data'
+    'load', 'export_backup', 'save_state', 'upsert_appointment', 'delete_appointment', 'reset_all_data'
   ];
   for (const act of requiredActions) {
     assert(php.includes(`$action === '${act}'`), `Endpoint ?action=${act} ausente em api.php`);
   }
   assert(php.includes('password_hash(') && php.includes('password_verify('), 'Autenticação segura com password_hash/password_verify ausente em api.php');
-  assert(php.includes('requireAdminAuth('), 'Proteção requireAdminAuth ausente nos endpoints privados de api.php');
+  assert(php.includes('requireAdminAuth(') && php.includes('verifyPreAuthToken(') && php.includes('verifyTotpCode('), 'Proteção requireAdminAuth / 2FA TOTP ausente em api.php');
+  assert(php.includes("unset(\n        \$settings['adminPassword']") || php.includes("totpSecret"), 'Sanitização de segredos 2FA ausente em sanitizeSettingsPayload');
   assert(php.includes('aes-128-gcm') && php.includes('prime256v1'), 'Criptografia WebPush VAPID ausente em api.php');
   assert(fs.existsSync(path.join(ROOT, 'app/config.example.php')), 'Template app/config.example.php ausente');
 });
@@ -245,11 +248,12 @@ test('4. SemVer & Módulos JS', 'Versionamento Semântico MAJOR.MINOR.PATCH vál
   assert(Array.isArray(C.DEFAULT_SERVICES) && C.DEFAULT_SERVICES.length >= 6, 'Catálogo DEFAULT_SERVICES incompleto');
 });
 
-test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os 15 arquivos JavaScript do WebApp', () => {
+test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os 17 arquivos JavaScript do WebApp', () => {
   const jsFiles = [
     'app/assets/js/constants.js',
     'app/assets/js/storage.js',
     'app/assets/js/audio.js',
+    'app/assets/js/modules/totp.js',
     'app/assets/js/modules/auth.js',
     'app/assets/js/modules/services.js',
     'app/assets/js/modules/appointments.js',
@@ -257,6 +261,7 @@ test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os
     'app/assets/js/modules/intelligence.js',
     'app/assets/js/modules/quotes.js',
     'app/assets/js/modules/finance.js',
+    'app/assets/js/modules/clients.js',
     'app/assets/js/modules/alarms.js',
     'app/assets/js/modules/push.js',
     'app/assets/js/modules/reports.js',
@@ -269,6 +274,76 @@ test('4. SemVer & Módulos JS', 'Validação sintática e estrutural de todos os
     // Verifica compilação sintática limpa na V8 engine
     new vm.Script(src, { filename: rel });
   }
+});
+
+test('4. SemVer & Módulos JS', 'Módulo TotpModule (2FA RFC 6238 vetor oficial + Base32 + QR Code local + Backup Codes) funcional', () => {
+  const totpCode = readFile('app/assets/js/modules/totp.js');
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(totpCode, sandbox);
+
+  const T = sandbox.window.TotpModule;
+  assert(T && typeof T === 'object', 'TotpModule não exposto no window');
+
+  // Vetor oficial RFC 6238 SHA-1: segredo ASCII "12345678901234567890" -> Base32 "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ"
+  const rfcSecret = T.base32Encode(Buffer.from('12345678901234567890', 'ascii'));
+  assert(rfcSecret === 'GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ', `Base32 RFC 6238 incorreto: ${rfcSecret}`);
+  assert(T.computeTotpCode(rfcSecret, 1, 8) === '94287082', 'Vetor oficial RFC 6238 (T=59s, 8 dígitos) falhou');
+  assert(T.computeTotpCode(rfcSecret, 1, 6) === '287082', 'Vetor oficial RFC 6238 (T=59s, 6 dígitos) falhou');
+  assert(T.verifyTotpCode(rfcSecret, '287082', 0, 59).valid === true, 'verifyTotpCode falhou para código válido');
+  assert(T.verifyTotpCode(rfcSecret, '000000', 0, 59).valid === false, 'verifyTotpCode aceitou código inválido');
+
+  const codes = T.generateBackupCodes(8);
+  assert(codes.length === 8 && /^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(codes[0]), 'Geração de 8 códigos de recuperação falhou');
+
+  const uri = T.buildOtpAuthUri(rfcSecret, 'Admin', 'MS Solucoes');
+  const qrMatrix = T.buildQrMatrix(uri);
+  assert(Array.isArray(qrMatrix) && qrMatrix.length >= 29 && qrMatrix.length === qrMatrix[0].length, 'Gerador local de matriz QR Code falhou');
+});
+
+test('4. SemVer & Módulos JS', 'Módulo ClientsModule (CRM WhatsApp, Follow-up, Manutenção 90d, Looker Studio) + Backup 360º funcionais', () => {
+  const constCode = readFile('app/assets/js/constants.js');
+  const storageCode = readFile('app/assets/js/storage.js');
+  const clientsCode = readFile('app/assets/js/modules/clients.js');
+  const store = {};
+  const sandbox = {
+    window: {},
+    document: { getElementById: () => null, querySelectorAll: () => [], documentElement: { classList: { add: () => {}, remove: () => {} } } },
+    localStorage: { getItem: (k) => store[k] || null, setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } },
+    AudioService: { playClickSound: () => {}, playSuccessSound: () => {} },
+    fetch: () => Promise.resolve({ ok: true, json: () => Promise.resolve({ success: true }) }),
+    URL
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(constCode, sandbox);
+  sandbox.APP_CONSTANTS = sandbox.window.APP_CONSTANTS;
+  vm.runInContext(storageCode, sandbox);
+  sandbox.StorageManager = sandbox.window.StorageManager;
+  vm.runInContext(clientsCode, sandbox);
+
+  const C = sandbox.window.ClientsModule;
+  assert(C && typeof C === 'object', 'ClientsModule não exposto no window');
+  const state = sandbox.StorageManager.loadState();
+  assert(Array.isArray(state.clients) && state.clients.length >= 5, 'Seed inicial de clientes/leads ausente no StorageManager');
+
+  const metrics = C.calculateMetrics(state.clients, sandbox.StorageManager.getTodayKey());
+  assert(metrics.totalCount >= 5 && metrics.followUpDueCount >= 1 && metrics.maintenanceDueCount >= 1, 'Cálculo de métricas de follow-up e manutenção falhou');
+
+  const sug = C.getSuggestedContactAction(state.clients[1], sandbox.StorageManager.getTodayKey());
+  assert(sug && sug.type === 'maintenance' && sug.whatsappMessage.includes('manutenção preventiva'), 'Motor de sugestão inteligente de manutenção/limpeza falhou');
+
+  const validLooker = C.sanitizeLookerUrl('https://lookerstudio.google.com/reporting/abc-123/page/p1');
+  assert(validLooker.includes('lookerstudio.google.com'), 'sanitizeLookerUrl rejeitou URL oficial do Looker Studio');
+  assert(C.toLookerEmbedUrl(validLooker).includes('/embed/reporting/'), 'Conversão para URL embed do Looker Studio falhou');
+  assert(C.sanitizeLookerUrl('javascript:alert(1)') === '', 'sanitizeLookerUrl não bloqueou URL insegura');
+
+  // Testa Backup 360º (exportação + prévia + restauração completa incluindo transactions e clients)
+  const rawBackup = sandbox.StorageManager.exportBackupJson(state);
+  const preview = sandbox.StorageManager.previewBackupJson(rawBackup);
+  assert(preview.valid && preview.counts.transactions >= 6 && preview.counts.clients >= 5, 'Backup 360º não incluiu Faturamento ou Clientes');
+  const emptyState = { appointments: [], quotes: [], transactions: [], clients: [], deletedIds: [], settings: {} };
+  const imported = sandbox.StorageManager.importBackupJson(rawBackup, emptyState);
+  assert(imported.success && emptyState.transactions.length >= 6 && emptyState.clients.length >= 5, 'Restauração de Backup 360º falhou');
 });
 
 test('4. SemVer & Módulos JS', 'Módulo QuotesModule (Orçamentos 360º, Kits Rápidos, Cálculo Implantação + Mensalidade NOC, PDF e PNG) funcional', () => {
@@ -460,6 +535,8 @@ test('5. PWA & Deploy Hostinger', 'Interface app/index.html contém Gráficos, C
   assert(html.includes('window.switchAppTab(\'agenda\')') && html.includes('window.switchAppTab(\'quotes\')') && html.includes('window.switchAppTab(\'dashboard\')') && html.includes('window.switchAppTab(\'intelligence\')') && html.includes('window.switchAppTab(\'catalog\')'), 'Abas de navegação dos 5 módulos (incluindo Orçamentos) ausentes em app/index.html');
   assert(html.includes('id="quotes-module-section"') && html.includes('id="quote-modal"') && html.includes('id="quote-modal-body"') && html.includes('id="quote-preview-modal"') && html.includes('id="custom-qitem-cost"') && html.includes('id="quote-summary-cost"') && html.includes('id="quote-summary-profit"') && html.includes('id="quote-summary-margin"'), 'Seção, modais ou painel interno de Custo/Lucro do Módulo de Orçamentos ausentes em app/index.html');
   assert(html.includes('id="finance-module-section"') && html.includes('id="transaction-modal"') && html.includes('id="finance-cashflow-chart"') && html.includes('id="finance-margin-payment-chart"') && html.includes("window.switchAppTab('finance')"), 'Módulo de Faturamento, gráficos exclusivos ou modal financeiro ausentes em app/index.html');
+  assert(html.includes('id="clients-module-section"') && html.includes('id="client-modal"') && html.includes('id="looker-studio-iframe"') && html.includes("window.switchAppTab('clients')") && html.includes('grid-cols-6'), 'Módulo Cliente, Looker Studio embutido ou Dock Mobile com 6 itens ausente em app/index.html');
+  assert(html.includes('id="login-step-2fa"') && html.includes('id="login-2fa-code"') && html.includes('id="settings-2fa-section"') && html.includes('id="twofa-qr-canvas"') && html.includes('id="settings-backup-section"') && html.includes('id="backup-restore-file-input"'), 'Interface 2FA TOTP ou Backup 360º/Restauração ausente em app/index.html');
   assert(html.includes('id="mobile-menu-btn"') && html.includes('id="mobile-drawer-menu"') && html.includes('← Voltar para Agenda'), 'Menu Mobile no topo e botões Voltar ausentes em app/index.html');
   assert(uiJs.includes('switchTab') && uiJs.includes('initTabs'), 'Funções de roteamento de abas switchTab/initTabs ausentes em ui.js');
   assert(html.includes('id="client-voucher-modal"'), 'Modal de Comprovante do Cliente ausente');
@@ -494,7 +571,7 @@ test('5. PWA & Deploy Hostinger', 'Design System Apple Liquid Glass (Etapas 1 e 
 
 test('5. PWA & Deploy Hostinger', 'Service Worker (app/sw.js) faz cache de todos os módulos locais existentes', () => {
   const sw = readFile('app/sw.js');
-  assert(sw.includes('ms-solucoes-agenda-v1.17.0') && sw.includes('./assets/js/modules/finance.js'), 'CACHE_NAME ou finance.js do Service Worker não está sincronizado com SemVer v1.17.0');
+  assert(sw.includes('ms-solucoes-agenda-v1.18.0') && sw.includes('./assets/js/modules/finance.js') && sw.includes('./assets/js/modules/clients.js') && sw.includes('./assets/js/modules/totp.js'), 'CACHE_NAME ou módulos (finance/clients/totp) do Service Worker não estão sincronizados com SemVer v1.18.0');
   const localMatches = [...sw.matchAll(/'\.\/([^']+)'/g)].map(m => m[1]);
   assert(localMatches.length >= 18, 'Lista ASSETS_TO_CACHE incompleta no sw.js');
   for (const rel of localMatches) {

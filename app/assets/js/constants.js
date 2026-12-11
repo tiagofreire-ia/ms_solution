@@ -4,14 +4,26 @@ const APP_CONSTANTS = {
   APP_NAME: 'MS Soluções • Painel de Agendamentos',
   SEMVER: {
     MAJOR: 1,
-    MINOR: 17,
+    MINOR: 18,
     PATCH: 0
   },
-  VERSION: '1.17.0',
-  BUILD: '20261210.01',
-  RELEASE_DATE: '10 de Dezembro de 2026',
+  VERSION: '1.18.0',
+  BUILD: '20261211.01',
+  RELEASE_DATE: '11 de Dezembro de 2026',
 
   CHANGELOG: [
+    {
+      version: 'v1.18.0',
+      type: 'MINOR',
+      date: '11/12/2026',
+      title: 'Módulo Cliente (CRM WhatsApp + Follow-up + Manutenção/Limpeza), Looker Studio Embutido, Backup 360º Restaurável & Login 2FA TOTP',
+      items: [
+        'Nova aba Cliente (Sidebar Desktop + Dock Mobile sem remover nenhum ícone) com tabela MySQL ms_clients, qualificação por temperatura e funil, métricas de follow-up/conversão, ciclo padrão de 90 dias para manutenção/limpeza preventiva e sugestões prontas de WhatsApp.',
+        'Sub-aba Campanha (Looker Studio) embutida dentro da área Cliente com link configurável na nuvem, iframe lazy-load, botão Tela Cheia e exportação CSV da base.',
+        'Backup 360º completo (Agenda + Orçamentos + Faturamento + Clientes + Configurações), Restauração de arquivo .JSON na interface com prévia, snapshot direto do MySQL (?action=export_backup) e indicador de saúde/lembrete de 7 dias.',
+        'Login em Duas Etapas (2FA / TOTP RFC 6238) no backend (api.php) e frontend (totp.js + auth.js), QR Code gerado 100% localmente no navegador, 8 códigos de recuperação de uso único, proteção contra força bruta e gerenciamento completo em Configurações.'
+      ]
+    },
     {
       version: 'v1.17.0',
       type: 'MINOR',
@@ -602,6 +614,75 @@ const APP_CONSTANTS = {
       dotClass: 'bg-rose-400'
     }
   },
+
+  CLIENT_PROFILES: [
+    { id: 'condominio', label: 'Condomínio' },
+    { id: 'empresa', label: 'Empresa / Comércio' },
+    { id: 'residencia', label: 'Residência' }
+  ],
+
+  CLIENT_SOURCES: [
+    { id: 'google_ads', label: 'Google Ads' },
+    { id: 'meta_ads', label: 'Instagram / Meta Ads' },
+    { id: 'whatsapp', label: 'WhatsApp Direto' },
+    { id: 'site', label: 'Site Oficial' },
+    { id: 'indicacao', label: 'Indicação' }
+  ],
+
+  CLIENT_TEMPERATURES: {
+    hot: {
+      label: 'Quente',
+      badgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+      dotClass: 'bg-rose-400'
+    },
+    warm: {
+      label: 'Morno',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35',
+      dotClass: 'bg-amber-400'
+    },
+    cold: {
+      label: 'Frio',
+      badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
+      dotClass: 'bg-sky-400'
+    }
+  },
+
+  CLIENT_STAGES: {
+    new: {
+      label: 'Novo Contato',
+      badgeClass: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/35'
+    },
+    qualifying: {
+      label: 'Qualificando',
+      badgeClass: 'bg-sky-500/15 text-sky-300 border-sky-500/35'
+    },
+    proposal: {
+      label: 'Proposta Enviada',
+      badgeClass: 'bg-amber-500/15 text-amber-300 border-amber-500/35'
+    },
+    negotiation: {
+      label: 'Negociação',
+      badgeClass: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35'
+    },
+    active: {
+      label: 'Cliente Ativo',
+      badgeClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35'
+    },
+    maintenance: {
+      label: 'Manutenção / Limpeza',
+      badgeClass: 'bg-teal-500/15 text-teal-300 border-teal-500/35'
+    },
+    lost: {
+      label: 'Perdido / Inativo',
+      badgeClass: 'bg-slate-500/15 text-slate-400 border-slate-500/30'
+    }
+  },
+
+  MAINTENANCE_CYCLES: [
+    { days: 90, label: 'Trimestral (90 dias — Recomendado)' },
+    { days: 180, label: 'Semestral (180 dias)' },
+    { days: 365, label: 'Anual (365 dias)' }
+  ],
 
   // Templates de Mensagens Rápidas para WhatsApp do Cliente / Síndico
   buildWhatsAppMessage(type, apt) {

@@ -12,10 +12,11 @@ app/config.php
 .env.*
 *-deploy.zip
 
-# Materiais locais de referência e mapeamento de telas
+# Materiais locais de referência, mapeamento de telas e planos internos
 img-ms/
 mapa-telas*
 mapa_telas*
+docs/PLANO-CLIENTES-LOOKER-BACKUP.md
 
 # Arquivos temporários do Sistema Operacional
 .DS_Store

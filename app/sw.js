@@ -1,5 +1,5 @@
 // Service Worker para funcionamento Offline e Cache no Servidor Web (Hostinger)
-const CACHE_NAME = 'ms-solucoes-agenda-v1.17.0';
+const CACHE_NAME = 'ms-solucoes-agenda-v1.18.0';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS_TO_CACHE = [
   './assets/js/constants.js',
   './assets/js/storage.js',
   './assets/js/audio.js',
+  './assets/js/modules/totp.js',
   './assets/js/modules/auth.js',
   './assets/js/modules/services.js',
   './assets/js/modules/appointments.js',
@@ -16,6 +17,7 @@ const ASSETS_TO_CACHE = [
   './assets/js/modules/intelligence.js',
   './assets/js/modules/quotes.js',
   './assets/js/modules/finance.js',
+  './assets/js/modules/clients.js',
   './assets/js/modules/alarms.js',
   './assets/js/modules/push.js',
   './assets/js/modules/reports.js',

@@ -116,7 +116,7 @@
               </p>
             </div>
 
-            <form onsubmit="window.handleAdminLogin(event)" class="space-y-4">
+            <form id="login-step-password" onsubmit="window.handleAdminLogin(event)" class="space-y-4">
               <div>
                 <label for="login-pass" class="sr-only">Senha de administrador</label>
                 <div class="relative">
@@ -151,6 +151,55 @@
               </button>
             </form>
 
+            <!-- Etapa 2: Verificação em Duas Etapas (2FA / TOTP) -->
+            <form id="login-step-2fa" onsubmit="window.handleAdminVerify2FA(event)" class="hidden space-y-4">
+              <div class="text-center space-y-1">
+                <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-cyan-400">
+                  <i data-lucide="shield-check" class="w-4 h-4"></i>
+                  <span>Verificação em Duas Etapas (2FA)</span>
+                </div>
+                <p id="login-2fa-desc" class="text-[11px] text-slate-400 leading-relaxed">
+                  Digite o código de 6 dígitos do seu aplicativo autenticador.
+                </p>
+              </div>
+
+              <div>
+                <label for="login-2fa-code" class="sr-only">Código de verificação 2FA</label>
+                <input id="login-2fa-code"
+                       type="text"
+                       inputmode="numeric"
+                       maxlength="6"
+                       autocomplete="one-time-code"
+                       placeholder="000000"
+                       class="ms-input otp-code-input w-full rounded-xl px-4 py-3 text-lg font-extrabold text-white">
+              </div>
+
+              <p id="login-2fa-error" class="hidden text-xs font-semibold text-rose-400 bg-rose-950/70 border border-rose-500/30 rounded-xl px-3.5 py-2.5">
+                Código 2FA inválido ou expirado.
+              </p>
+
+              <button type="submit"
+                      class="w-full py-3 px-6 rounded-xl btn-glass-login font-bold text-sm flex items-center justify-center gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>Confirmar Código &amp; Entrar</span>
+              </button>
+
+              <div class="flex flex-col items-center gap-1.5 pt-1 text-[11px]">
+                <button id="login-2fa-toggle-backup"
+                        type="button"
+                        onclick="window.toggleLogin2FABackupMode()"
+                        class="text-cyan-400 hover:text-cyan-300 font-semibold transition">
+                  Usar código de recuperação (XXXX-XXXX)
+                </button>
+                <button type="button"
+                        onclick="window.cancelLogin2FAStep()"
+                        class="text-slate-400 hover:text-white font-medium transition inline-flex items-center gap-1">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                  <span>Voltar para senha</span>
+                </button>
+              </div>
+            </form>
+
             <div class="mt-5 flex items-center justify-between gap-2 text-[11px] text-slate-400">
               <a id="login-terms-link"
                  href="../landing/termos.html"
@@ -176,7 +225,7 @@
                rel="noopener noreferrer"
                class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
           </p>
-          <p class="text-[10px] text-slate-500">v1.17.0</p>
+          <p class="text-[10px] text-slate-500">v1.18.0</p>
         </div>
       </div>
     </div>
@@ -219,6 +268,15 @@
                 class="app-nav-tab sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-[13px] font-bold text-slate-300 transition">
           <i data-lucide="calendar-check-2" class="w-4 h-4 shrink-0"></i>
           <span class="sidebar-label truncate">Agenda</span>
+        </button>
+
+        <button type="button"
+                data-app-tab="clients"
+                title="Cliente"
+                onclick="window.switchAppTab('clients')"
+                class="app-nav-tab sidebar-nav-item w-full flex items-center gap-3 px-3.5 py-2.5 text-[13px] font-bold text-slate-300 transition">
+          <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+          <span class="sidebar-label truncate">Cliente</span>
         </button>
 
         <button type="button"
@@ -386,6 +444,14 @@
                     class="app-nav-tab flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-white/10 text-xs font-extrabold transition">
               <i data-lucide="calendar-check-2" class="w-4 h-4 shrink-0"></i>
               <span>Agenda</span>
+            </button>
+
+            <button type="button"
+                    data-app-tab="clients"
+                    onclick="window.switchAppTab('clients')"
+                    class="app-nav-tab flex items-center gap-2 px-3.5 py-2.5 rounded-2xl border border-white/10 text-xs font-extrabold transition">
+              <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+              <span>Cliente</span>
             </button>
 
             <button type="button"
@@ -1072,6 +1138,237 @@
       <div id="finance-transactions-list" class="space-y-3"></div>
     </section>
 
+    <!-- ===================================================================== -->
+    <!-- MÓDULO CLIENTE: CRM WHATSAPP, FOLLOW-UP, MANUTENÇÃO & LOOKER STUDIO   -->
+    <!-- ===================================================================== -->
+    <section id="clients-module-section" data-tab-panel="clients" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="space-y-2">
+          <button type="button"
+                  onclick="window.switchAppTab('agenda')"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-glass-secondary text-xs font-extrabold">
+            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+            <span>← Voltar para Agenda</span>
+          </button>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight">Cliente &amp; Base de Relacionamento</h2>
+            <p class="text-xs text-slate-400">Salve leads do WhatsApp, acompanhe follow-ups, manutenções preventivas e a campanha do Looker Studio.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button"
+                  onclick="window.exportClientsCsv()"
+                  class="px-4 py-2.5 rounded-full btn-glass-neutral text-slate-200 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-cyan-400"></i>
+            <span>Exportar .CSV</span>
+          </button>
+          <button type="button"
+                  onclick="window.openNewClientModal()"
+                  class="px-5 py-2.5 rounded-full btn-glass-primary font-extrabold text-xs flex items-center gap-1.5">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Novo Cliente / Lead</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Alternador Interno: Base & Follow-up | Campanha (Looker Studio) -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button"
+                data-client-subtab="base"
+                onclick="window.setClientSubTab('base')"
+                class="px-4 py-2 rounded-full border border-white/10 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>Base &amp; Follow-up</span>
+        </button>
+        <button type="button"
+                data-client-subtab="campaign"
+                onclick="window.setClientSubTab('campaign')"
+                class="px-4 py-2 rounded-full border border-white/10 text-xs font-extrabold inline-flex items-center gap-1.5 transition">
+          <i data-lucide="line-chart" class="w-3.5 h-3.5"></i>
+          <span>Campanha (Looker Studio)</span>
+        </button>
+      </div>
+
+      <!-- SUB-VISÃO 1: BASE & FOLLOW-UP + MANUTENÇÃO -->
+      <div id="clients-base-panel" class="space-y-5">
+        <!-- 4 KPIs de Follow-up & Base de Manutenção -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Base de Clientes</span>
+              <div class="w-8 h-8 rounded-xl glass-icon-well flex items-center justify-center text-cyan-400 shrink-0">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <strong id="client-kpi-total" class="block text-2xl sm:text-3xl font-extrabold text-white tabular-nums">0</strong>
+                <span id="client-kpi-hot-sub" class="text-[11px] text-rose-400 font-semibold">0 quentes</span>
+              </div>
+              <div id="client-spark-total" class="w-20 h-9 shrink-0"></div>
+            </div>
+          </div>
+
+          <button type="button" onclick="window.setClientFocusFilter('followup')"
+                  class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2 text-left hover:border-amber-400/35">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Follow-up Hoje</span>
+              <div class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+                <i data-lucide="clock-alert" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <strong id="client-kpi-followup" class="block text-2xl sm:text-3xl font-extrabold text-amber-400 tabular-nums">0</strong>
+                <span class="text-[11px] text-slate-400 font-semibold">Retornos pendentes</span>
+              </div>
+              <div id="client-spark-followup" class="w-20 h-9 shrink-0"></div>
+            </div>
+          </button>
+
+          <button type="button" onclick="window.setClientFocusFilter('maintenance')"
+                  class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2 text-left hover:border-teal-400/35">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Manutenção / Limpeza</span>
+              <div class="w-8 h-8 rounded-xl bg-teal-500/15 border border-teal-400/30 flex items-center justify-center text-teal-400 shrink-0">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+              <div>
+                <strong id="client-kpi-maintenance" class="block text-2xl sm:text-3xl font-extrabold text-teal-400 tabular-nums">0</strong>
+                <span class="text-[11px] text-slate-400 font-semibold">Ciclo 90d / preventivo</span>
+              </div>
+              <div id="client-spark-maintenance" class="w-20 h-9 shrink-0"></div>
+            </div>
+          </button>
+
+          <div class="ms-card p-4 sm:p-5 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Conversão</span>
+              <div class="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+                <i data-lucide="trending-up" class="w-4 h-4"></i>
+              </div>
+            </div>
+            <div class="flex items-end justify-between gap-2">
+              <div class="min-w-0">
+                <strong id="client-kpi-conversion" class="block text-2xl sm:text-3xl font-extrabold text-emerald-400 tabular-nums">0%</strong>
+                <span id="client-kpi-pipe-sub" class="block text-[10px] text-slate-400 font-semibold truncate">0 ativos</span>
+              </div>
+              <div id="client-spark-conversion" class="w-20 h-9 shrink-0"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Busca e Filtros de Qualificação / Follow-up -->
+        <div class="ms-card p-4 space-y-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input type="text"
+                   oninput="window.handleSearchClients(this.value)"
+                   placeholder="Buscar cliente, síndico, WhatsApp, RA ou equipamento instalado..."
+                   class="ms-input w-full rounded-2xl pl-10 pr-4 py-2.5 text-xs font-medium">
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-client-filter="focus:all" onclick="window.setClientFocusFilter('all')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Todos
+            </button>
+            <button type="button" data-client-filter="focus:followup" onclick="window.setClientFocusFilter('followup')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Follow-up Hoje/Atrasado
+            </button>
+            <button type="button" data-client-filter="focus:maintenance" onclick="window.setClientFocusFilter('maintenance')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Manutenção &amp; Limpeza
+            </button>
+            <button type="button" data-client-filter="focus:negotiation" onclick="window.setClientFocusFilter('negotiation')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Em Negociação
+            </button>
+            <button type="button" data-client-filter="focus:active" onclick="window.setClientFocusFilter('active')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Clientes Ativos
+            </button>
+            <span class="mx-1 text-white/15">|</span>
+            <button type="button" data-client-filter="temp:all" onclick="window.setClientTempFilter('all')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Todas Temp.
+            </button>
+            <button type="button" data-client-filter="temp:hot" onclick="window.setClientTempFilter('hot')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Quentes
+            </button>
+            <button type="button" data-client-filter="temp:warm" onclick="window.setClientTempFilter('warm')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Mornos
+            </button>
+            <button type="button" data-client-filter="temp:cold" onclick="window.setClientTempFilter('cold')"
+                    class="px-3 py-1.5 rounded-xl border border-white/10 text-[11px] font-extrabold transition">
+              Frios
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Clientes / Leads -->
+        <div id="clients-list-container" class="space-y-3.5"></div>
+      </div>
+
+      <!-- SUB-VISÃO 2: PAINEL EMBUTIDO DO LOOKER STUDIO (CAMPANHA) -->
+      <div id="clients-campaign-panel" class="hidden space-y-4">
+        <div class="ms-card p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-extrabold text-white">Painel da Campanha (Google Looker Studio)</h3>
+              <p class="text-[11px] text-slate-400">Visualize resultados de anúncios e campanhas sem sair do aplicativo.</p>
+            </div>
+            <a id="looker-open-external-btn"
+               href="#"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="hidden inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full btn-glass-primary text-xs font-extrabold shrink-0">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>Abrir em Tela Cheia</span>
+            </a>
+          </div>
+
+          <form onsubmit="window.saveLookerInlineUrl(event)" class="flex flex-col sm:flex-row gap-2">
+            <input id="looker-inline-url"
+                   type="url"
+                   placeholder="Cole aqui o link de incorporação (https://lookerstudio.google.com/embed/reporting/...)"
+                   class="ms-input flex-1 rounded-full px-4 py-2.5 text-xs font-medium">
+            <button type="submit"
+                    class="px-5 py-2.5 rounded-full btn-glass-secondary text-xs font-extrabold shrink-0">
+              Salvar Link da Campanha
+            </button>
+          </form>
+        </div>
+
+        <!-- Estado Vazio Didático -->
+        <div id="looker-empty-state" class="ms-card ms-card-lg p-8 sm:p-10 text-center space-y-3">
+          <div class="w-12 h-12 rounded-2xl glass-icon-well mx-auto flex items-center justify-center text-cyan-400">
+            <i data-lucide="line-chart" class="w-6 h-6"></i>
+          </div>
+          <h4 class="text-sm sm:text-base font-extrabold text-white">Nenhum painel do Looker Studio vinculado ainda</h4>
+          <p class="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
+            No Google Looker Studio, abra o relatório da campanha, clique em <strong class="text-white">Arquivo &rarr; Incorporar relatório &rarr; Ativar incorporação</strong>, copie o URL e cole no campo acima.
+          </p>
+        </div>
+
+        <!-- Container Embutido Responsivo -->
+        <div id="looker-embed-container" class="hidden ms-card ms-card-lg p-2 sm:p-3 overflow-hidden">
+          <iframe id="looker-studio-iframe"
+                  title="Painel de Campanha — Google Looker Studio"
+                  class="looker-iframe-shell w-full rounded-[20px] border border-white/10"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
       </main>
 
       <!-- FOOTER PADRÃO -->
@@ -1085,7 +1382,7 @@
              class="font-semibold text-inherit hover:opacity-80 transition">Óptima Tecnologia</a>
         </p>
         <p class="text-[10px] text-slate-500">
-          <span id="app-version-label">v1.17.0</span>
+          <span id="app-version-label">v1.18.0</span>
         </p>
       </footer>
     </div>
@@ -1101,48 +1398,56 @@
   </button>
 
   <!-- ===================================================================== -->
-  <!-- FLOATING BOTTOM DOCK LIQUID GLASS (MOBILE & TABLET < lg)              -->
+  <!-- FLOATING BOTTOM DOCK LIQUID GLASS (MOBILE & TABLET < lg — 6 ITENS)    -->
   <!-- ===================================================================== -->
-  <nav id="app-mobile-bottom-nav" aria-label="Menu Mobile" class="lg:hidden fixed inset-x-3 z-40 mobile-glass-dock rounded-full px-1.5 py-1.5">
-    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+  <nav id="app-mobile-bottom-nav" aria-label="Menu Mobile" class="lg:hidden fixed inset-x-2.5 z-40 mobile-glass-dock rounded-full px-1 py-1.5">
+    <div class="grid grid-cols-6 gap-0.5 max-w-md mx-auto">
       <button type="button"
               data-app-tab="agenda"
               onclick="window.switchAppTab('agenda')"
-              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
-        <i data-lucide="calendar-check-2" class="w-[18px] h-[18px] mb-0.5"></i>
-        <span>Agenda</span>
+              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[46px] py-1 px-0.5 rounded-full text-[9px] font-bold transition">
+        <i data-lucide="calendar-check-2" class="w-[17px] h-[17px] mb-0.5"></i>
+        <span class="truncate max-w-full">Agenda</span>
+      </button>
+
+      <button type="button"
+              data-app-tab="clients"
+              onclick="window.switchAppTab('clients')"
+              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[46px] py-1 px-0.5 rounded-full text-[9px] font-bold transition">
+        <i data-lucide="users" class="w-[17px] h-[17px] mb-0.5"></i>
+        <span class="truncate max-w-full">Cliente</span>
       </button>
 
       <button type="button"
               data-app-tab="quotes"
               onclick="window.switchAppTab('quotes')"
-              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
-        <i data-lucide="file-spreadsheet" class="w-[18px] h-[18px] mb-0.5"></i>
-        <span>Orçamentos</span>
+              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[46px] py-1 px-0.5 rounded-full text-[9px] font-bold transition">
+        <i data-lucide="file-spreadsheet" class="w-[17px] h-[17px] mb-0.5"></i>
+        <span class="truncate max-w-full">Orçam.</span>
       </button>
 
       <button type="button"
               data-app-tab="finance"
               onclick="window.switchAppTab('finance')"
-              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
-        <i data-lucide="wallet" class="w-[18px] h-[18px] mb-0.5"></i>
-        <span>Caixa</span>
+              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[46px] py-1 px-0.5 rounded-full text-[9px] font-bold transition">
+        <i data-lucide="wallet" class="w-[17px] h-[17px] mb-0.5"></i>
+        <span class="truncate max-w-full">Caixa</span>
       </button>
 
       <button type="button"
               data-app-tab="dashboard"
               onclick="window.switchAppTab('dashboard')"
-              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
-        <i data-lucide="bar-chart-3" class="w-[18px] h-[18px] mb-0.5"></i>
-        <span>Gráficos</span>
+              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[46px] py-1 px-0.5 rounded-full text-[9px] font-bold transition">
+        <i data-lucide="bar-chart-3" class="w-[17px] h-[17px] mb-0.5"></i>
+        <span class="truncate max-w-full">Gráficos</span>
       </button>
 
       <button type="button"
               data-app-tab="intelligence"
               onclick="window.switchAppTab('intelligence')"
-              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[48px] py-1.5 px-1 rounded-full text-[10px] font-bold transition">
-        <i data-lucide="brain-circuit" class="w-[18px] h-[18px] mb-0.5"></i>
-        <span>Previsão</span>
+              class="app-nav-tab dock-nav-item flex flex-col items-center justify-center min-h-[46px] py-1 px-0.5 rounded-full text-[9px] font-bold transition">
+        <i data-lucide="brain-circuit" class="w-[17px] h-[17px] mb-0.5"></i>
+        <span class="truncate max-w-full">Previsão</span>
       </button>
     </div>
   </nav>
@@ -1317,11 +1622,158 @@
               <input id="cfg-alarm-lead" type="number" min="5" max="120" value="15" class="ms-input w-full rounded-2xl px-3.5 py-2.5 text-xs font-semibold">
             </div>
           </div>
+          <div>
+            <label for="cfg-looker-url" class="block text-[11px] font-bold text-slate-300 mb-1">Link da Campanha — Google Looker Studio (opcional)</label>
+            <input id="cfg-looker-url" type="url" placeholder="https://lookerstudio.google.com/embed/reporting/..." class="ms-input w-full rounded-2xl px-3.5 py-2.5 text-xs font-semibold">
+          </div>
           <button type="submit"
                   class="w-full py-2.5 rounded-full btn-glass-secondary font-extrabold text-xs">
             Salvar Credenciais e Preferências
           </button>
         </form>
+
+        <!-- Segurança & Verificação em Duas Etapas (2FA / TOTP RFC 6238) -->
+        <div id="settings-2fa-section" class="pt-5 border-t border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-cyan-400"></i>
+              <span>Verificação em Duas Etapas (2FA)</span>
+            </h4>
+            <span id="twofa-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border bg-slate-500/15 text-slate-400 border-slate-500/30">
+              Desativado
+            </span>
+          </div>
+
+          <p id="twofa-backup-count" class="text-[11px] text-slate-400 leading-relaxed">
+            Proteja o painel com Google Authenticator, Authy ou Apple Senhas.
+          </p>
+
+          <!-- Botão Ativar 2FA (quando desativado) -->
+          <div id="twofa-inactive-actions">
+            <button type="button"
+                    onclick="window.start2FASetup()"
+                    class="w-full py-2.5 px-4 rounded-full btn-glass-primary font-extrabold text-xs flex items-center justify-center gap-2">
+              <i data-lucide="qr-code" class="w-4 h-4"></i>
+              <span>Ativar Verificação em Duas Etapas (2FA)</span>
+            </button>
+          </div>
+
+          <!-- Fluxo Guiado de Ativação (QR Code Local + Confirmação 6 dígitos) -->
+          <div id="twofa-setup-wizard" class="hidden glass-inset-panel rounded-2xl p-4 space-y-3.5">
+            <p class="text-[11px] font-bold text-cyan-300">
+              Passo 1: Escaneie o QR Code abaixo no Google Authenticator, Microsoft Authenticator ou Apple Senhas:
+            </p>
+            <div class="flex flex-col items-center gap-2.5">
+              <div id="twofa-qr-box" class="twofa-qr-frame p-3 rounded-2xl inline-flex items-center justify-center">
+                <canvas id="twofa-qr-canvas" width="200" height="200"></canvas>
+              </div>
+              <div class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/60 border border-white/10">
+                <code id="twofa-secret-display" class="text-[11px] font-mono text-cyan-300 tracking-wider break-all"></code>
+                <button type="button" onclick="window.copy2FASecret()"
+                        class="px-2.5 py-1 rounded-lg btn-glass-neutral text-[10px] font-bold text-slate-200 shrink-0">
+                  Copiar
+                </button>
+              </div>
+            </div>
+
+            <div class="space-y-2 pt-2 border-t border-white/10">
+              <label for="twofa-confirm-code" class="block text-[11px] font-bold text-slate-300">
+                Passo 2: Digite o código de 6 dígitos gerado no aplicativo para confirmar:
+              </label>
+              <div class="flex items-center gap-2">
+                <input id="twofa-confirm-code" type="text" inputmode="numeric" maxlength="6" placeholder="000000"
+                       class="ms-input otp-code-input flex-1 rounded-xl px-3 py-2 text-sm font-extrabold">
+                <button type="button" onclick="window.confirm2FASetup()"
+                        class="px-4 py-2.5 rounded-full btn-glass-primary font-extrabold text-xs shrink-0">
+                  Confirmar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Painel de Gerenciamento (quando 2FA já está ativo) -->
+          <div id="twofa-active-actions" class="hidden glass-inset-panel rounded-2xl p-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="twofa-manage-code" type="text" maxlength="9" placeholder="Código 6 dígitos ou recuperação"
+                     class="ms-input rounded-xl px-3 py-2 text-xs font-bold">
+              <input id="twofa-disable-pass" type="password" placeholder="Senha atual (p/ desativar)"
+                     class="ms-input rounded-xl px-3 py-2 text-xs font-semibold">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button type="button" onclick="window.regenerate2FABackupCodes()"
+                      class="py-2 px-3 rounded-full btn-glass-secondary text-[11px] font-extrabold">
+                Regenerar 8 Códigos
+              </button>
+              <button type="button" onclick="window.disable2FA()"
+                      class="py-2 px-3 rounded-full btn-glass-danger text-rose-300 text-[11px] font-extrabold">
+                Desativar 2FA
+              </button>
+            </div>
+          </div>
+
+          <!-- Exibição Única dos 8 Códigos de Recuperação -->
+          <div id="twofa-backup-codes-box" class="hidden glass-inset-panel rounded-2xl p-4 space-y-3 border border-amber-400/30">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-extrabold">
+              <i data-lucide="key-round" class="w-4 h-4 shrink-0"></i>
+              <span>Guarde seus 8 Códigos de Recuperação (uso único)</span>
+            </div>
+            <div id="twofa-backup-codes-grid" class="grid grid-cols-2 gap-2"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="window.copy2FABackupCodes()"
+                      class="py-2 px-3 rounded-full btn-glass-neutral text-slate-200 text-[11px] font-bold">
+                Copiar Códigos
+              </button>
+              <button type="button" onclick="window.download2FABackupCodes()"
+                      class="py-2 px-3 rounded-full btn-glass-secondary text-[11px] font-extrabold">
+                Baixar .TXT
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup 360º & Restauração -->
+        <div id="settings-backup-section" class="pt-5 border-t border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="database-backup" class="w-4 h-4 text-emerald-400"></i>
+              <span>Backup 360º &amp; Restauração</span>
+            </h4>
+            <span id="backup-last-date-label" class="text-[10px] font-semibold text-slate-400"></span>
+          </div>
+
+          <p id="backup-reminder-banner" class="hidden text-[11px] text-amber-300 bg-amber-500/10 border border-amber-400/25 rounded-xl px-3 py-2">
+            Recomendação: baixe uma cópia completa (.JSON) semanalmente para manter seus dados protegidos fora da nuvem.
+          </p>
+
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Inclui 100% da base: Agenda, Orçamentos, Faturamento, Clientes/Leads e Configurações (sem expor senhas).
+          </p>
+
+          <input id="backup-restore-file-input" type="file" accept=".json,application/json" onchange="window.handleImportBackupFile(event)" class="hidden">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="window.exportAgendaBackup()"
+                    class="py-2.5 px-3.5 rounded-full btn-glass-primary text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Baixar Backup 360º (.JSON)</span>
+            </button>
+            <button type="button" onclick="window.triggerImportBackupFile()"
+                    class="py-2.5 px-3.5 rounded-full btn-glass-secondary text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Restaurar Backup (.JSON)</span>
+            </button>
+            <button type="button" onclick="window.downloadServerBackupSnapshot()"
+                    class="py-2 px-3.5 rounded-full btn-glass-neutral text-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5">
+              <i data-lucide="server" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Cópia Direta MySQL</span>
+            </button>
+            <button type="button" onclick="window.exportAgendaBackupPdf()"
+                    class="py-2 px-3.5 rounded-full btn-glass-neutral text-slate-200 text-[11px] font-bold flex items-center justify-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span>Relatório Agenda (.PDF)</span>
+            </button>
+          </div>
+        </div>
 
         <!-- Aplicativo (PWA), Notificações Push & Status da Nuvem -->
         <div class="pt-5 border-t border-white/10 space-y-3">
@@ -1870,6 +2322,164 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL: CRIAR / EDITAR CLIENTE & LEAD WHATSAPP (#client-modal)         -->
+  <!-- ===================================================================== -->
+  <div id="client-modal" class="hidden fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 sm:p-4 backdrop-blur-xl overflow-y-auto">
+    <div class="ms-card ms-card-lg w-full max-w-2xl max-h-[92dvh] flex flex-col my-auto overflow-hidden">
+      <div class="shrink-0 glass-modal-bar flex items-center justify-between gap-2 px-5 sm:px-7 pt-4 sm:pt-5 pb-3.5 border-b">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button"
+                  onclick="window.closeClientModal()"
+                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full btn-glass-secondary text-xs font-extrabold shrink-0">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Voltar</span>
+          </button>
+          <h3 id="client-modal-title" class="text-sm sm:text-base font-extrabold text-white truncate">Novo Cliente / Lead WhatsApp</h3>
+        </div>
+        <button type="button" onclick="window.closeClientModal()" class="w-9 h-9 rounded-full btn-glass-neutral text-slate-300 hover:text-white flex items-center justify-center shrink-0">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="window.saveClientForm(event)" class="flex-1 flex flex-col min-h-0">
+        <div class="flex-1 overflow-y-auto overscroll-contain px-5 sm:px-7 py-5 space-y-4">
+          <input type="hidden" id="client-id">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="client-name" class="block text-[11px] font-bold text-slate-300 mb-1">Condomínio / Empresa / Cliente *</label>
+              <input id="client-name" type="text" required placeholder="Ex: Condomínio Residencial Alvorada"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="client-contact-name" class="block text-[11px] font-bold text-slate-300 mb-1">Responsável / Síndico</label>
+              <input id="client-contact-name" type="text" placeholder="Ex: Dr. Carlos Eduardo"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="client-phone" class="block text-[11px] font-bold text-slate-300 mb-1">WhatsApp (com DDD)</label>
+              <input id="client-phone" type="tel" placeholder="(61) 99999-0000"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="client-profile-type" class="block text-[11px] font-bold text-slate-300 mb-1">Perfil</label>
+              <select id="client-profile-type" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="condominio">Condomínio</option>
+                <option value="empresa">Empresa / Comércio</option>
+                <option value="residencia">Residência</option>
+              </select>
+            </div>
+            <div>
+              <label for="client-region-df" class="block text-[11px] font-bold text-slate-300 mb-1">Região (RA / DF)</label>
+              <select id="client-region-df" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="client-address" class="block text-[11px] font-bold text-slate-300 mb-1">Endereço / Quadra / Bloco</label>
+              <input id="client-address" type="text" placeholder="Ex: SQS 308 Bloco D"
+                     class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="client-service-interest" class="block text-[11px] font-bold text-slate-300 mb-1">Serviço de Interesse</label>
+              <select id="client-service-interest" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="client-source" class="block text-[11px] font-bold text-slate-300 mb-1">Origem</label>
+              <select id="client-source" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="whatsapp">WhatsApp Direto</option>
+                <option value="google_ads">Google Ads</option>
+                <option value="meta_ads">Instagram / Meta Ads</option>
+                <option value="site">Site Oficial</option>
+                <option value="indicacao">Indicação</option>
+              </select>
+            </div>
+            <div>
+              <label for="client-temperature" class="block text-[11px] font-bold text-slate-300 mb-1">Temperatura</label>
+              <select id="client-temperature" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="hot">Quente</option>
+                <option value="warm">Morno</option>
+                <option value="cold">Frio</option>
+              </select>
+            </div>
+            <div>
+              <label for="client-stage" class="block text-[11px] font-bold text-slate-300 mb-1">Etapa do Funil</label>
+              <select id="client-stage" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="new">Novo Contato</option>
+                <option value="qualifying">Qualificando</option>
+                <option value="proposal">Proposta Enviada</option>
+                <option value="negotiation">Negociação</option>
+                <option value="active">Cliente Ativo</option>
+                <option value="maintenance">Manutenção / Limpeza</option>
+                <option value="lost">Perdido / Inativo</option>
+              </select>
+            </div>
+            <div>
+              <label for="client-estimated-value" class="block text-[11px] font-bold text-slate-300 mb-1">Valor Estimado (R$)</label>
+              <input id="client-estimated-value" type="number" step="0.01" min="0" placeholder="0,00"
+                     class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-bold">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <div>
+              <label for="client-last-contact" class="block text-[11px] font-bold text-slate-300 mb-1">Último Contato</label>
+              <input id="client-last-contact" type="date" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="client-next-followup" class="block text-[11px] font-bold text-slate-300 mb-1">Próximo Follow-up</label>
+              <input id="client-next-followup" type="date" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+            </div>
+            <div>
+              <label for="client-maint-cycle" class="block text-[11px] font-bold text-slate-300 mb-1">Ciclo Manutenção</label>
+              <select id="client-maint-cycle" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+                <option value="90">90 dias (Padrão)</option>
+                <option value="180">180 dias</option>
+                <option value="365">365 dias</option>
+              </select>
+            </div>
+            <div>
+              <label for="client-next-maint" class="block text-[11px] font-bold text-slate-300 mb-1">Próx. Manutenção</label>
+              <input id="client-next-maint" type="date" class="ms-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold">
+            </div>
+          </div>
+
+          <div>
+            <label for="client-equipment" class="block text-[11px] font-bold text-slate-300 mb-1">Equipamentos Instalados / Escopo (Base p/ Manutenção &amp; Limpeza)</label>
+            <input id="client-equipment" type="text" placeholder="Ex: 8 câmeras Intelbras + Nobreak + Motor PPA + Fechadura Digital"
+                   class="ms-input w-full rounded-xl px-3.5 py-2.5 text-xs font-semibold">
+          </div>
+
+          <div>
+            <label for="client-notes" class="block text-[11px] font-bold text-slate-300 mb-1">Observações &amp; Histórico de Conversa</label>
+            <textarea id="client-notes" rows="2" placeholder="Anote objeções, preferências de horário ou detalhes do atendimento..."
+                      class="ms-input w-full rounded-xl px-3.5 py-2 text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="shrink-0 glass-modal-bar px-5 sm:px-7 py-3.5 border-t flex items-center justify-end gap-2.5">
+          <button type="button" onclick="window.closeClientModal()"
+                  class="px-4 py-2.5 rounded-full btn-glass-neutral text-xs font-bold text-slate-300">
+            Cancelar
+          </button>
+          <button type="submit"
+                  class="px-6 py-2.5 rounded-full btn-glass-primary text-xs font-extrabold flex items-center gap-2">
+            <i data-lucide="check" class="w-4 h-4"></i>
+            <span>Salvar Cliente</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- TOAST GLOBAL (#app-toast) -->
   <div id="app-toast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm text-white px-4 py-3 rounded-2xl flex items-center gap-2.5 text-xs font-bold">
     <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
@@ -1882,6 +2492,7 @@
   <script src="./assets/js/constants.js"></script>
   <script src="./assets/js/storage.js"></script>
   <script src="./assets/js/audio.js"></script>
+  <script src="./assets/js/modules/totp.js"></script>
   <script src="./assets/js/modules/auth.js"></script>
   <script src="./assets/js/modules/services.js"></script>
   <script src="./assets/js/modules/appointments.js"></script>
@@ -1889,6 +2500,7 @@
   <script src="./assets/js/modules/intelligence.js"></script>
   <script src="./assets/js/modules/quotes.js"></script>
   <script src="./assets/js/modules/finance.js"></script>
+  <script src="./assets/js/modules/clients.js"></script>
   <script src="./assets/js/modules/alarms.js"></script>
   <script src="./assets/js/modules/push.js"></script>
   <script src="./assets/js/modules/reports.js"></script>

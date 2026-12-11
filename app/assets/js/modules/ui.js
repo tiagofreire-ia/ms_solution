@@ -10,7 +10,7 @@ const UIModule = (function() {
   }
 
   function switchTab(tabKey) {
-    const validTabs = ['agenda', 'quotes', 'finance', 'dashboard', 'intelligence', 'catalog'];
+    const validTabs = ['agenda', 'clients', 'quotes', 'finance', 'dashboard', 'intelligence', 'catalog'];
     activeTab = validTabs.includes(tabKey) ? tabKey : 'agenda';
 
     try {
@@ -70,6 +70,7 @@ const UIModule = (function() {
     const dateKey = activeDateKey || (typeof StorageManager !== 'undefined' ? StorageManager.getTodayKey() : '');
     const tabTitles = {
       agenda: dateKey === (typeof StorageManager !== 'undefined' ? StorageManager.getTodayKey() : '') ? 'Agenda • Hoje' : `Agenda • ${formatDateHeading(dateKey)}`,
+      clients: 'Cliente • Base, Follow-up & Campanha',
       quotes: 'Orçamentos & Propostas',
       finance: 'Faturamento & Fluxo de Caixa',
       dashboard: 'Gráficos Operacionais',
@@ -317,6 +318,9 @@ const UIModule = (function() {
     }
     if (window.FinanceModule) {
       FinanceModule.renderFinanceSection(state);
+    }
+    if (window.ClientsModule) {
+      ClientsModule.renderClientsSection(state);
     }
     DashboardModule.renderWeekStrip(state);
     DashboardModule.renderRegionSummary(state);

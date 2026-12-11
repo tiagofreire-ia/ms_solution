@@ -372,8 +372,37 @@
     document.getElementById('cfg-owner-name').value = state.settings?.ownerName || APP_CONSTANTS.OWNER_NAME;
     document.getElementById('cfg-admin-pass').value = '';
     document.getElementById('cfg-alarm-lead').value = state.settings?.alarmLeadMinutes || 15;
+    const lookerInput = document.getElementById('cfg-looker-url');
+    if (lookerInput) lookerInput.value = state.settings?.lookerStudioUrl || '';
+    updateBackupHealthUI();
+    if (window.AuthModule && typeof AuthModule.refresh2FAStatusUI === 'function') {
+      AuthModule.refresh2FAStatusUI();
+    }
     modal.classList.remove('hidden');
+    UIModule.refreshIcons();
   };
+
+  function updateBackupHealthUI() {
+    const labelEl = document.getElementById('backup-last-date-label');
+    const reminderEl = document.getElementById('backup-reminder-banner');
+    const lastIso = state.settings?.lastBackupAt || '';
+
+    if (!lastIso) {
+      if (labelEl) labelEl.textContent = 'Nenhum backup manual baixado ainda';
+      if (reminderEl) reminderEl.classList.remove('hidden');
+      return;
+    }
+
+    const d = new Date(lastIso);
+    if (isNaN(d.getTime())) return;
+    if (labelEl) {
+      labelEl.textContent = `Último backup: ${d.toLocaleDateString('pt-BR')} às ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+    }
+    const diffDays = (Date.now() - d.getTime()) / 86400000;
+    if (reminderEl) {
+      reminderEl.classList.toggle('hidden', diffDays < 7);
+    }
+  }
 
   window.closeSettingsModal = function() {
     const modal = document.getElementById('settings-modal');
@@ -385,6 +414,13 @@
     const ownerName = document.getElementById('cfg-owner-name').value.trim() || APP_CONSTANTS.OWNER_NAME;
     const newPassword = document.getElementById('cfg-admin-pass').value.trim();
     const alarmLeadMinutes = Math.max(5, Number(document.getElementById('cfg-alarm-lead').value) || 15);
+    const lookerInput = document.getElementById('cfg-looker-url');
+    const rawLookerUrl = lookerInput ? lookerInput.value.trim() : (state.settings?.lookerStudioUrl || '');
+
+    if (rawLookerUrl && window.ClientsModule && !ClientsModule.sanitizeLookerUrl(rawLookerUrl)) {
+      window.showToast('Informe um link HTTPS válido do Google Looker Studio (https://lookerstudio.google.com/...).');
+      return;
+    }
 
     if (newPassword) {
       const pwdRes = await AuthModule.changePassword(newPassword);
@@ -397,11 +433,13 @@
     state.settings = {
       ...state.settings,
       ownerName,
-      alarmLeadMinutes
+      alarmLeadMinutes,
+      lookerStudioUrl: rawLookerUrl
     };
     delete state.settings.adminPassword;
     StorageManager.saveState(state);
     AuthModule.applyOwnerHeader(state);
+    if (window.ClientsModule) ClientsModule.renderLookerCampaignPanel(state);
     window.closeSettingsModal();
     AudioService.playSuccessSound();
     window.showToast(
@@ -433,10 +471,82 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ms-solucoes-backup-${StorageManager.getTodayKey()}.json`;
+    a.download = `ms-solucoes-backup-360-${StorageManager.getTodayKey()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    window.showToast('Backup JSON exportado com sucesso.');
+    updateBackupHealthUI();
+    window.showToast('Backup Completo 360º (.JSON) exportado com sucesso.');
+  };
+
+  window.downloadServerBackupSnapshot = async function() {
+    try {
+      const res = await fetch(`api.php?action=export_backup&_t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: StorageManager.getAuthHeaders()
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!res.ok || !contentType.includes('application/json')) {
+        throw new Error('Servidor MySQL indisponível no modo local');
+      }
+      const text = await res.text();
+      const blob = new Blob([text], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ms-solucoes-mysql-snapshot-${StorageManager.getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      if (state.settings) {
+        state.settings.lastBackupAt = new Date().toISOString();
+        StorageManager.saveState(state, { skipRemote: true });
+      }
+      updateBackupHealthUI();
+      window.showToast('Snapshot direto do MySQL baixado com sucesso.');
+    } catch (e) {
+      window.showToast('Modo local ativo: baixando Backup Completo 360º local.');
+      window.exportAgendaBackup();
+    }
+  };
+
+  window.triggerImportBackupFile = function() {
+    const input = document.getElementById('backup-restore-file-input');
+    if (input) {
+      input.value = '';
+      input.click();
+    }
+  };
+
+  window.handleImportBackupFile = function(event) {
+    const file = event && event.target && event.target.files ? event.target.files[0] : null;
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const raw = String(ev.target.result || '');
+      const preview = StorageManager.previewBackupJson(raw);
+      if (!preview.valid) {
+        window.showToast(preview.error || 'Arquivo de backup inválido.');
+        return;
+      }
+      const msg = `Restaurar Backup (v${preview.version})?\n\n` +
+        `• Agendamentos: ${preview.counts.appointments}\n` +
+        `• Orçamentos: ${preview.counts.quotes}\n` +
+        `• Faturamento: ${preview.counts.transactions}\n` +
+        `• Clientes / Leads: ${preview.counts.clients}\n\n` +
+        `Os dados atuais serão substituídos e sincronizados.`;
+      if (!window.confirm(msg)) return;
+
+      const res = StorageManager.importBackupJson(raw, state);
+      if (res.success) {
+        UIModule.renderAll(state);
+        AuthModule.applyOwnerHeader(state);
+        updateBackupHealthUI();
+        AudioService.playSuccessSound();
+        window.showToast('Backup 360º restaurado e sincronizado com sucesso.');
+      } else {
+        window.showToast(res.error || 'Falha ao restaurar backup.');
+      }
+    };
+    reader.readAsText(file);
   };
 
   window.exportAgendaBackupPdf = function() {
@@ -662,5 +772,138 @@
     state.financeSearchQuery = query || '';
     if (window.FinanceModule) FinanceModule.renderFinanceSection(state);
     UIModule.refreshIcons();
+  };
+
+  // Handlers Globais do Módulo Cliente (CRM WhatsApp + Follow-up + Manutenção + Looker Studio)
+  window.setClientSubTab = function(subTab) {
+    state.clientSubTab = subTab === 'campaign' ? 'campaign' : 'base';
+    AudioService.playClickSound();
+    if (window.ClientsModule) ClientsModule.renderClientsSection(state);
+    UIModule.refreshIcons();
+  };
+
+  window.setClientTempFilter = function(temp) {
+    state.clientTempFilter = temp || 'all';
+    AudioService.playClickSound();
+    if (window.ClientsModule) ClientsModule.renderClientsSection(state);
+    UIModule.refreshIcons();
+  };
+
+  window.setClientFocusFilter = function(focus) {
+    state.clientFocusFilter = focus || 'all';
+    AudioService.playClickSound();
+    if (window.ClientsModule) ClientsModule.renderClientsSection(state);
+    UIModule.refreshIcons();
+  };
+
+  window.handleSearchClients = function(query) {
+    state.clientSearchQuery = query || '';
+    if (window.ClientsModule) ClientsModule.renderClientsSection(state);
+    UIModule.refreshIcons();
+  };
+
+  window.openNewClientModal = function() {
+    if (window.ClientsModule) ClientsModule.openCreateModal(state);
+    UIModule.refreshIcons();
+  };
+
+  window.editClient = function(clientId) {
+    if (window.ClientsModule) ClientsModule.openEditModal(state, clientId);
+    UIModule.refreshIcons();
+  };
+
+  window.closeClientModal = function() {
+    if (window.ClientsModule) ClientsModule.closeModal();
+  };
+
+  window.saveClientForm = function(e) {
+    if (window.ClientsModule) {
+      ClientsModule.saveClientFromForm(e, state, () => {
+        UIModule.renderAll(state);
+      });
+    }
+  };
+
+  window.removeClient = function(clientId) {
+    if (window.ClientsModule) {
+      ClientsModule.deleteClient(state, clientId, () => {
+        UIModule.renderAll(state);
+      });
+    }
+  };
+
+  window.registerClientFollowUp = function(clientId, plusDays, isMaintReset) {
+    if (window.ClientsModule) {
+      ClientsModule.registerQuickFollowUp(state, clientId, plusDays, Boolean(isMaintReset), () => {
+        UIModule.renderAll(state);
+      });
+    }
+  };
+
+  window.sendClientSuggestedWhatsApp = function(clientId) {
+    if (window.ClientsModule) ClientsModule.openWhatsAppWithSuggestion(state, clientId);
+  };
+
+  window.createQuoteFromClient = function(clientId) {
+    if (window.ClientsModule) ClientsModule.openQuoteFromClient(state, clientId);
+  };
+
+  window.scheduleFromClient = function(clientId, isMaint) {
+    if (window.ClientsModule) ClientsModule.scheduleFromClient(state, clientId, Boolean(isMaint));
+  };
+
+  window.saveLookerInlineUrl = function(e) {
+    if (e) e.preventDefault();
+    const input = document.getElementById('looker-inline-url');
+    if (window.ClientsModule && input) {
+      ClientsModule.saveLookerUrlFromPanel(state, input.value);
+    }
+  };
+
+  window.exportClientsCsv = function() {
+    if (window.ClientsModule) ClientsModule.exportClientsCsv(state);
+  };
+
+  // Handlers Globais 2FA (Login Etapa 2 & Configurações)
+  window.handleAdminVerify2FA = function(e) {
+    AuthModule.handleVerify2FA(e, state, () => {
+      onAuthenticatedBoot();
+    });
+  };
+
+  window.toggleLogin2FABackupMode = function() {
+    AuthModule.toggle2FABackupMode();
+  };
+
+  window.cancelLogin2FAStep = function() {
+    AuthModule.cancel2FAStep();
+  };
+
+  window.start2FASetup = function() {
+    AuthModule.start2FASetup();
+  };
+
+  window.confirm2FASetup = function() {
+    AuthModule.confirm2FASetup();
+  };
+
+  window.regenerate2FABackupCodes = function() {
+    AuthModule.regenerate2FABackupCodes();
+  };
+
+  window.disable2FA = function() {
+    AuthModule.disable2FA();
+  };
+
+  window.copy2FASecret = function() {
+    AuthModule.copy2FASecret();
+  };
+
+  window.copy2FABackupCodes = function() {
+    AuthModule.copy2FABackupCodes();
+  };
+
+  window.download2FABackupCodes = function() {
+    AuthModule.download2FABackupCodes();
   };
 })();

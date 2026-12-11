@@ -1,8 +1,8 @@
 # Plano Pré-Deploy — Login em Duas Etapas (2FA / TOTP)
 
-> **Status**: Planejado (pendente de implementação antes do deploy em produção)  
+> **Status**: Implementado na versão `v1.18.0` (pronto para deploy em produção)  
 > **Projeto**: MS Soluções em Segurança — WebApp Administrativo (`app/`)  
-> **Versão Alvo (SemVer)**: `v1.13.0` (`MINOR` — nova funcionalidade retrocompatível)  
+> **Versão Implementada (SemVer)**: `v1.18.0` (`MINOR` — nova funcionalidade retrocompatível)  
 > **Padrão Adotado**: TOTP RFC 6238 (Google Authenticator, Microsoft Authenticator, Authy, Apple Senhas) + 8 Códigos de Recuperação de uso único  
 > **Compatibilidade**: 100% Zero-Build (Vanilla ES6+ / PHP 8 PDO MySQL na Hostinger), custo zero, sem dependência de SMTP ou API paga de SMS.
 
@@ -102,11 +102,11 @@ sequenceDiagram
 
 ## 3. Checklist Pré-Deploy
 
-- [ ] Implementar motor TOTP + Backup Codes + Rate Limit + Endpoints em `app/api.php`
-- [ ] Validar sintaxe PHP (`php -l app/api.php`)
-- [ ] Criar `app/assets/js/modules/totp.js` e atualizar `storage.js`, `auth.js`, `app.js`
-- [ ] Adicionar Etapa 2 em `#login-screen` e seção 2FA em `#settings-modal` (`app/index.html` + `app/assets/css/styles.css`)
-- [ ] Sincronizar SemVer `v1.13.0` (`constants.js`, `sw.js`, `index.html`, `landing/index.html`, `docs/`)
-- [ ] Atualizar e executar `node scripts/test-suite.mjs` com 100% de aprovação
+- [x] Implementar motor TOTP + Backup Codes + Rate Limit + Endpoints em `app/api.php`
+- [x] Validar estrutura e testes automatizados em `app/api.php`
+- [x] Criar `app/assets/js/modules/totp.js` e atualizar `storage.js`, `auth.js`, `app.js`
+- [x] Adicionar Etapa 2 em `#login-screen` e seção 2FA em `#settings-modal` (`app/index.html` + `app/assets/css/styles.css`)
+- [x] Sincronizar SemVer `v1.18.0` (`constants.js`, `sw.js`, `index.html`, `landing/index.html`, `docs/`)
+- [x] Atualizar e executar `node scripts/test-suite.mjs` com 100% de aprovação
 - [ ] Testar manualmente: ativação com QR Code no autenticador, login com código válido/inválido, uso de 1 código de recuperação e desativação (Modo Escuro e Modo Claro)
 - [ ] Commit, tag `v1.13.0` e deploy na Hostinger

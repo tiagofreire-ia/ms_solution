@@ -1300,3 +1300,36 @@ html:not(.dark) ::-webkit-scrollbar-thumb {
     border-color: rgba(15, 23, 42, 0.30) !important;
   }
 }
+
+/* ========================================================================= */
+/* 2FA TOTP (OTP INPUT & MOLDURA QR CODE DE ALTO CONTRASTE) + LOOKER STUDIO  */
+/* ========================================================================= */
+.otp-code-input {
+  letter-spacing: 0.32em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.twofa-qr-frame {
+  background: #ffffff !important;
+  border: 2px solid rgba(0, 180, 216, 0.35);
+  box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
+}
+
+.looker-iframe-shell {
+  min-height: 540px;
+  height: 70vh;
+  max-height: 820px;
+  background: rgba(4, 10, 18, 0.45);
+}
+
+html:not(.dark) .looker-iframe-shell {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+@media (max-width: 640px) {
+  .looker-iframe-shell {
+    min-height: 420px;
+    height: 62vh;
+  }
+}

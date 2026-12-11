@@ -191,6 +191,39 @@ try {
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     ");
 
+    // 6. Auto-criação da tabela de Clientes, Leads WhatsApp, Follow-up & Manutenção (ms_clients)
+    $pdo->exec("
+    CREATE TABLE IF NOT EXISTS ms_clients (
+        id VARCHAR(64) NOT NULL PRIMARY KEY,
+        name VARCHAR(180) NOT NULL,
+        contact_name VARCHAR(150) DEFAULT '',
+        phone VARCHAR(40) DEFAULT '',
+        profile_type VARCHAR(40) NOT NULL DEFAULT 'condominio',
+        region_df VARCHAR(120) DEFAULT '',
+        address VARCHAR(255) DEFAULT '',
+        source VARCHAR(60) NOT NULL DEFAULT 'whatsapp',
+        service_interest VARCHAR(140) DEFAULT '',
+        stage VARCHAR(40) NOT NULL DEFAULT 'new',
+        temperature VARCHAR(20) NOT NULL DEFAULT 'warm',
+        estimated_value DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+        last_contact_date VARCHAR(10) DEFAULT '',
+        next_followup_date VARCHAR(10) DEFAULT '',
+        maintenance_cycle_days INT NOT NULL DEFAULT 90,
+        next_maintenance_date VARCHAR(10) DEFAULT '',
+        installed_equipment VARCHAR(255) DEFAULT '',
+        notes TEXT,
+        payload_json LONGTEXT NOT NULL,
+        updated_at_ms BIGINT NOT NULL DEFAULT 0,
+        is_deleted TINYINT(1) NOT NULL DEFAULT 0,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        INDEX idx_client_stage (stage, temperature, is_deleted),
+        INDEX idx_client_followup (next_followup_date),
+        INDEX idx_client_maint (next_maintenance_date),
+        INDEX idx_client_updated (updated_at_ms)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    ");
+
 } catch (Exception $e) {
     error_log('[MS Soluções API] Erro de conexão MySQL: ' . $e->getMessage());
     http_response_code(500);
@@ -251,14 +284,168 @@ function saveAdminAuthRecord($pdo, $record) {
 
 function issueAuthToken($authSecret, $ttlSeconds = 2592000) {
     $payload = [
-        'role' => 'admin',
-        'iat'  => time(),
-        'exp'  => time() + $ttlSeconds,
-        'jti'  => bin2hex(random_bytes(8))
+        'role'  => 'admin',
+        'scope' => 'admin_full',
+        'iat'   => time(),
+        'exp'   => time() + $ttlSeconds,
+        'jti'   => bin2hex(random_bytes(8))
     ];
     $encoded = base64url_encode(json_encode($payload));
     $sig = base64url_encode(hash_hmac('sha256', $encoded, $authSecret, true));
     return $encoded . '.' . $sig;
+}
+
+function issuePreAuthToken($authSecret, $ttlSeconds = 300) {
+    $payload = [
+        'role'  => 'admin_preauth',
+        'scope' => '2fa_pending',
+        'iat'   => time(),
+        'exp'   => time() + $ttlSeconds,
+        'jti'   => bin2hex(random_bytes(8))
+    ];
+    $encoded = base64url_encode(json_encode($payload));
+    $sig = base64url_encode(hash_hmac('sha256', $encoded, $authSecret, true));
+    return $encoded . '.' . $sig;
+}
+
+function verifyPreAuthToken($token, $authSecret) {
+    if ($token === '' || $authSecret === '' || strpos($token, '.') === false) {
+        return false;
+    }
+    $parts = explode('.', $token, 2);
+    if (count($parts) !== 2) return false;
+    [$encoded, $sig] = $parts;
+
+    $expectedSig = base64url_encode(hash_hmac('sha256', $encoded, $authSecret, true));
+    if (!hash_equals($expectedSig, $sig)) {
+        return false;
+    }
+
+    $payload = json_decode(base64url_decode($encoded), true);
+    if (!is_array($payload) || ($payload['scope'] ?? '') !== '2fa_pending') {
+        return false;
+    }
+    if (empty($payload['exp']) || time() > (int)$payload['exp']) {
+        return false;
+    }
+    return true;
+}
+
+// ============================================================================
+// MOTOR 2FA TOTP RFC 6238 (PHP PURO — SEM COMPOSER) + BACKUP CODES
+// ============================================================================
+function base32Encode($bytes) {
+    $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    $bits = '';
+    $len = strlen($bytes);
+    for ($i = 0; $i < $len; $i++) {
+        $bits .= str_pad(decbin(ord($bytes[$i])), 8, '0', STR_PAD_LEFT);
+    }
+    $out = '';
+    $bitLen = strlen($bits);
+    for ($i = 0; $i < $bitLen; $i += 5) {
+        $chunk = substr($bits, $i, 5);
+        if (strlen($chunk) < 5) {
+            $chunk = str_pad($chunk, 5, '0', STR_PAD_RIGHT);
+        }
+        $out .= $alphabet[bindec($chunk)];
+    }
+    return $out;
+}
+
+function base32Decode($b32) {
+    $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+    $clean = strtoupper(preg_replace('/[^A-Z2-7]/', '', (string)$b32));
+    $bits = '';
+    $len = strlen($clean);
+    for ($i = 0; $i < $len; $i++) {
+        $pos = strpos($alphabet, $clean[$i]);
+        if ($pos === false) continue;
+        $bits .= str_pad(decbin($pos), 5, '0', STR_PAD_LEFT);
+    }
+    $out = '';
+    $bitLen = strlen($bits);
+    for ($i = 0; $i + 8 <= $bitLen; $i += 8) {
+        $out .= chr(bindec(substr($bits, $i, 8)));
+    }
+    return $out;
+}
+
+function generateTotpSecret($byteLength = 20) {
+    return base32Encode(random_bytes($byteLength));
+}
+
+function computeTotpCode($secret, $timeSlice = null) {
+    if ($timeSlice === null) {
+        $timeSlice = (int)floor(time() / 30);
+    }
+    $key = base32Decode($secret);
+    if ($key === '') return '';
+    $high = ($timeSlice >> 32) & 0xFFFFFFFF;
+    $low = $timeSlice & 0xFFFFFFFF;
+    $timeBytes = pack('N2', $high, $low);
+    $hmac = hash_hmac('sha1', $timeBytes, $key, true);
+    $offset = ord($hmac[19]) & 0x0F;
+    $binary = ((ord($hmac[$offset]) & 0x7F) << 24)
+        | ((ord($hmac[$offset + 1]) & 0xFF) << 16)
+        | ((ord($hmac[$offset + 2]) & 0xFF) << 8)
+        | (ord($hmac[$offset + 3]) & 0xFF);
+    return str_pad((string)($binary % 1000000), 6, '0', STR_PAD_LEFT);
+}
+
+function verifyTotpCode($secret, $code, $window = 1, $lastUsedSlice = null) {
+    $cleanCode = preg_replace('/\D/', '', (string)$code);
+    if (strlen($cleanCode) !== 6 || $secret === '') {
+        return ['valid' => false, 'slice' => null];
+    }
+    $currentSlice = (int)floor(time() / 30);
+    for ($offset = -$window; $offset <= $window; $offset++) {
+        $slice = $currentSlice + $offset;
+        if ($lastUsedSlice !== null && $slice <= (int)$lastUsedSlice) {
+            continue;
+        }
+        $expected = computeTotpCode($secret, $slice);
+        if ($expected !== '' && hash_equals($expected, $cleanCode)) {
+            return ['valid' => true, 'slice' => $slice];
+        }
+    }
+    return ['valid' => false, 'slice' => null];
+}
+
+function generateBackupCodes($count = 8) {
+    $chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    $maxIdx = strlen($chars) - 1;
+    $plainCodes = [];
+    $hashes = [];
+    for ($i = 0; $i < $count; $i++) {
+        $part1 = '';
+        $part2 = '';
+        for ($j = 0; $j < 4; $j++) {
+            $part1 .= $chars[random_int(0, $maxIdx)];
+            $part2 .= $chars[random_int(0, $maxIdx)];
+        }
+        $code = $part1 . '-' . $part2;
+        $plainCodes[] = $code;
+        $hashes[] = password_hash($code, PASSWORD_DEFAULT);
+    }
+    return ['plain' => $plainCodes, 'hashes' => $hashes];
+}
+
+function consumeBackupCode(&$authRecord, $enteredCode) {
+    $normalized = strtoupper(preg_replace('/[^A-Z0-9]/i', '', (string)$enteredCode));
+    if (strlen($normalized) !== 8) return false;
+    $formatted = substr($normalized, 0, 4) . '-' . substr($normalized, 4, 4);
+    $hashes = isset($authRecord['backupCodeHashes']) && is_array($authRecord['backupCodeHashes'])
+        ? $authRecord['backupCodeHashes']
+        : [];
+    foreach ($hashes as $idx => $hash) {
+        if (is_string($hash) && password_verify($formatted, $hash)) {
+            array_splice($hashes, $idx, 1);
+            $authRecord['backupCodeHashes'] = array_values($hashes);
+            return true;
+        }
+    }
+    return false;
 }
 
 function extractRequestToken() {
@@ -298,7 +485,7 @@ function verifyAuthToken($token, $authSecret) {
     }
 
     $payload = json_decode(base64url_decode($encoded), true);
-    if (!is_array($payload) || ($payload['role'] ?? '') !== 'admin') {
+    if (!is_array($payload) || ($payload['role'] ?? '') !== 'admin' || (($payload['scope'] ?? 'admin_full') !== 'admin_full')) {
         return false;
     }
     if (empty($payload['exp']) || time() > (int)$payload['exp']) {
@@ -321,7 +508,16 @@ function requireAdminAuth($authRecord) {
 
 function sanitizeSettingsPayload($settings) {
     if (!is_array($settings)) return null;
-    unset($settings['adminPassword'], $settings['adminPasswordHash'], $settings['authSecret']);
+    unset(
+        $settings['adminPassword'],
+        $settings['adminPasswordHash'],
+        $settings['authSecret'],
+        $settings['totpSecret'],
+        $settings['pendingTotpSecret'],
+        $settings['backupCodeHashes'],
+        $settings['failed2faAttempts'],
+        $settings['lockedUntil']
+    );
     return $settings;
 }
 
@@ -669,6 +865,79 @@ function persistTransactionRow($pdo, $tx, $nowMs) {
     ]);
 }
 
+function persistClientRow($pdo, $client, $nowMs) {
+    if (empty($client['id'])) return;
+    $id = (string)$client['id'];
+    $updatedAtMs = isset($client['updatedAt']) ? (int)$client['updatedAt'] : $nowMs;
+
+    $chk = $pdo->prepare("SELECT updated_at_ms FROM ms_clients WHERE id = ? LIMIT 1");
+    $chk->execute([$id]);
+    $existing = $chk->fetch();
+
+    if ($existing && (int)$existing['updated_at_ms'] > $updatedAtMs) {
+        return;
+    }
+
+    $name               = trim((string)($client['name'] ?? 'Cliente MS Soluções'));
+    $contactName        = trim((string)($client['contactName'] ?? ''));
+    $phone              = trim((string)($client['phone'] ?? ''));
+    $profileType        = in_array(($client['profileType'] ?? 'condominio'), ['condominio', 'empresa', 'residencia']) ? $client['profileType'] : 'condominio';
+    $regionDf           = trim((string)($client['regionDf'] ?? 'Asa Sul'));
+    $address            = trim((string)($client['address'] ?? ''));
+    $source             = trim((string)($client['source'] ?? 'whatsapp'));
+    $serviceInterest    = trim((string)($client['serviceInterest'] ?? ''));
+    $stage              = in_array(($client['stage'] ?? 'new'), ['new', 'qualifying', 'proposal', 'negotiation', 'active', 'maintenance', 'lost']) ? $client['stage'] : 'new';
+    $temperature        = in_array(($client['temperature'] ?? 'warm'), ['hot', 'warm', 'cold']) ? $client['temperature'] : 'warm';
+    $estimatedValue     = (float)($client['estimatedValue'] ?? 0);
+    $lastContactDate    = trim((string)($client['lastContactDate'] ?? ''));
+    $nextFollowUpDate   = trim((string)($client['nextFollowUpDate'] ?? ''));
+    $maintCycleDays     = max(30, (int)($client['maintenanceCycleDays'] ?? 90));
+    $nextMaintDate      = trim((string)($client['nextMaintenanceDate'] ?? ''));
+    $installedEquipment = trim((string)($client['installedEquipment'] ?? ''));
+    $notes              = trim((string)($client['notes'] ?? ''));
+    $isDeleted          = !empty($client['isDeleted']) ? 1 : 0;
+
+    $client['updatedAt'] = $updatedAtMs;
+    $payloadJson = json_encode($client, JSON_UNESCAPED_UNICODE);
+
+    $stmt = $pdo->prepare("
+        INSERT INTO ms_clients (
+            id, name, contact_name, phone, profile_type, region_df, address,
+            source, service_interest, stage, temperature, estimated_value,
+            last_contact_date, next_followup_date, maintenance_cycle_days, next_maintenance_date,
+            installed_equipment, notes, payload_json, updated_at_ms, is_deleted
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON DUPLICATE KEY UPDATE
+            name                   = VALUES(name),
+            contact_name           = VALUES(contact_name),
+            phone                  = VALUES(phone),
+            profile_type           = VALUES(profile_type),
+            region_df              = VALUES(region_df),
+            address                = VALUES(address),
+            source                 = VALUES(source),
+            service_interest       = VALUES(service_interest),
+            stage                  = VALUES(stage),
+            temperature            = VALUES(temperature),
+            estimated_value        = VALUES(estimated_value),
+            last_contact_date      = VALUES(last_contact_date),
+            next_followup_date     = VALUES(next_followup_date),
+            maintenance_cycle_days = VALUES(maintenance_cycle_days),
+            next_maintenance_date  = VALUES(next_maintenance_date),
+            installed_equipment    = VALUES(installed_equipment),
+            notes                  = VALUES(notes),
+            payload_json           = VALUES(payload_json),
+            updated_at_ms          = VALUES(updated_at_ms),
+            is_deleted             = VALUES(is_deleted)
+    ");
+
+    $stmt->execute([
+        $id, $name, $contactName, $phone, $profileType, $regionDf, $address,
+        $source, $serviceInterest, $stage, $temperature, $estimatedValue,
+        $lastContactDate, $nextFollowUpDate, $maintCycleDays, $nextMaintDate,
+        $installedEquipment, $notes, $payloadJson, $updatedAtMs, $isDeleted
+    ]);
+}
+
 function loadFullDatabaseState($pdo) {
     $stmt = $pdo->query("
         SELECT id, payload_json, updated_at_ms, is_deleted
@@ -741,6 +1010,29 @@ function loadFullDatabaseState($pdo) {
         }
     }
 
+    // Carrega base de Clientes / Leads / Follow-up & Manutenção (ms_clients)
+    $clients = [];
+    $stmtClients = $pdo->query("
+        SELECT id, payload_json, updated_at_ms, is_deleted
+        FROM ms_clients
+        ORDER BY updated_at_ms DESC
+    ");
+    $cRows = $stmtClients->fetchAll();
+
+    foreach ($cRows as $cr) {
+        $cu = (int)$cr['updated_at_ms'];
+        if ($cu > $lastUpdated) $lastUpdated = $cu;
+
+        if ((int)$cr['is_deleted'] === 1) {
+            $deletedIds[] = $cr['id'];
+            continue;
+        }
+        $cDecoded = json_decode($cr['payload_json'], true);
+        if (is_array($cDecoded)) {
+            $clients[] = $cDecoded;
+        }
+    }
+
     // Carrega configurações salvas pelo Dono (sempre sanitizadas — nunca expõe senhas/hashes)
     $settings = null;
     $stmtCfg = $pdo->prepare("SELECT setting_json, updated_at_ms FROM ms_app_settings WHERE setting_key = 'ADMIN_SETTINGS' LIMIT 1");
@@ -757,6 +1049,7 @@ function loadFullDatabaseState($pdo) {
         'appointments' => $appointments,
         'quotes'       => $quotes,
         'transactions' => $transactions,
+        'clients'      => $clients,
         'deletedIds'   => $deletedIds,
         'settings'     => $settings,
         'lastUpdated'  => $lastUpdated
@@ -774,14 +1067,20 @@ if (empty($action) && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $today = date('Y-m-d');
 
-// 0. Autenticação Administrativa (auth_status, setup_admin, login, change_password)
+// 0. Autenticação Administrativa + 2FA TOTP (auth_status, setup_admin, login, verify_2fa, 2fa_*, change_password)
 if ($action === 'auth_status') {
     $configured = !empty($authRecord['passwordHash']);
     $authenticated = $configured && verifyAuthToken(extractRequestToken(), $authRecord['authSecret'] ?? '');
+    $twoFactorEnabled = !empty($authRecord['twoFactorEnabled']) && !empty($authRecord['totpSecret']);
+    $backupRemaining = (isset($authRecord['backupCodeHashes']) && is_array($authRecord['backupCodeHashes']))
+        ? count($authRecord['backupCodeHashes'])
+        : 0;
     echo json_encode([
-        'success'       => true,
-        'configured'    => $configured,
-        'authenticated' => $authenticated
+        'success'              => true,
+        'configured'           => $configured,
+        'authenticated'        => $authenticated,
+        'twoFactorEnabled'     => $twoFactorEnabled,
+        'backupCodesRemaining' => $authenticated ? $backupRemaining : 0
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -844,9 +1143,217 @@ if ($action === 'login') {
         exit;
     }
 
+    // Se 2FA TOTP estiver ativo, exige Etapa 2 com token temporário (5 min)
+    if (!empty($authRecord['twoFactorEnabled']) && !empty($authRecord['totpSecret'])) {
+        echo json_encode([
+            'success'      => true,
+            'requires2fa'  => true,
+            'preAuthToken' => issuePreAuthToken($authRecord['authSecret'], 300),
+            'message'      => 'Informe o código de 6 dígitos do aplicativo autenticador.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
     echo json_encode([
         'success' => true,
         'token'   => issueAuthToken($authRecord['authSecret'])
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($action === 'verify_2fa') {
+    $raw = file_get_contents('php://input');
+    $payload = json_decode($raw, true);
+    $preAuthToken = trim((string)($payload['preAuthToken'] ?? ''));
+    $code = trim((string)($payload['code'] ?? ''));
+
+    if (!verifyPreAuthToken($preAuthToken, $authRecord['authSecret'] ?? '')) {
+        http_response_code(401);
+        echo json_encode([
+            'success' => false,
+            'error'   => 'Sessão da Etapa 1 expirada. Informe sua senha novamente.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $now = time();
+    $lockedUntil = (int)($authRecord['lockedUntil'] ?? 0);
+    if ($lockedUntil > $now) {
+        $waitMin = (int)ceil(($lockedUntil - $now) / 60);
+        http_response_code(429);
+        echo json_encode([
+            'success' => false,
+            'error'   => "Muitas tentativas inválidas. Aguarde {$waitMin} min antes de tentar novamente."
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $secret = (string)($authRecord['totpSecret'] ?? '');
+    $lastSlice = isset($authRecord['lastTotpSlice']) ? (int)$authRecord['lastTotpSlice'] : null;
+    $totpCheck = verifyTotpCode($secret, $code, 1, $lastSlice);
+    $usedBackup = false;
+
+    if ($totpCheck['valid']) {
+        $authRecord['lastTotpSlice'] = $totpCheck['slice'];
+    } else if (consumeBackupCode($authRecord, $code)) {
+        $usedBackup = true;
+    } else {
+        $fails = (int)($authRecord['failed2faAttempts'] ?? 0) + 1;
+        $authRecord['failed2faAttempts'] = $fails;
+        if ($fails >= 5) {
+            $authRecord['lockedUntil'] = $now + 900; // 15 minutos
+            $authRecord['failed2faAttempts'] = 0;
+        }
+        saveAdminAuthRecord($pdo, $authRecord);
+        http_response_code(401);
+        echo json_encode([
+            'success' => false,
+            'error'   => 'Código 2FA inválido ou expirado. Verifique o aplicativo autenticador ou use um código de recuperação.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $authRecord['failed2faAttempts'] = 0;
+    $authRecord['lockedUntil'] = 0;
+    saveAdminAuthRecord($pdo, $authRecord);
+
+    echo json_encode([
+        'success'              => true,
+        'token'                => issueAuthToken($authRecord['authSecret']),
+        'usedBackupCode'       => $usedBackup,
+        'backupCodesRemaining' => isset($authRecord['backupCodeHashes']) ? count($authRecord['backupCodeHashes']) : 0
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($action === '2fa_setup_start') {
+    requireAdminAuth($authRecord);
+    $pendingSecret = generateTotpSecret(20);
+    $authRecord['pendingTotpSecret'] = $pendingSecret;
+    saveAdminAuthRecord($pdo, $authRecord);
+
+    $issuer = 'MS Solucoes';
+    $label = rawurlencode($issuer . ':Admin');
+    $otpauthUri = "otpauth://totp/{$label}?secret={$pendingSecret}&issuer=" . rawurlencode($issuer) . '&algorithm=SHA1&digits=6&period=30';
+
+    echo json_encode([
+        'success'         => true,
+        'secret'          => $pendingSecret,
+        'formattedSecret' => trim(chunk_split($pendingSecret, 4, ' ')),
+        'otpauthUri'      => $otpauthUri
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($action === '2fa_setup_confirm') {
+    requireAdminAuth($authRecord);
+    $raw = file_get_contents('php://input');
+    $payload = json_decode($raw, true);
+    $code = trim((string)($payload['code'] ?? ''));
+
+    $pendingSecret = (string)($authRecord['pendingTotpSecret'] ?? '');
+    if ($pendingSecret === '') {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'error'   => 'Nenhuma configuração 2FA em andamento. Clique em Ativar 2FA novamente.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $check = verifyTotpCode($pendingSecret, $code, 1, null);
+    if (!$check['valid']) {
+        http_response_code(400);
+        echo json_encode([
+            'success' => false,
+            'error'   => 'Código de 6 dígitos incorreto. Confirme o horário do celular e tente novamente.'
+        ], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $codes = generateBackupCodes(8);
+    $authRecord['totpSecret'] = $pendingSecret;
+    unset($authRecord['pendingTotpSecret']);
+    $authRecord['twoFactorEnabled'] = true;
+    $authRecord['lastTotpSlice'] = $check['slice'];
+    $authRecord['backupCodeHashes'] = $codes['hashes'];
+    $authRecord['failed2faAttempts'] = 0;
+    $authRecord['lockedUntil'] = 0;
+    saveAdminAuthRecord($pdo, $authRecord);
+
+    echo json_encode([
+        'success'              => true,
+        'twoFactorEnabled'     => true,
+        'backupCodes'          => $codes['plain'],
+        'backupCodesRemaining' => count($codes['plain']),
+        'message'              => 'Verificação em Duas Etapas (2FA) ativada com sucesso!'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($action === '2fa_regenerate_codes') {
+    requireAdminAuth($authRecord);
+    if (empty($authRecord['twoFactorEnabled']) || empty($authRecord['totpSecret'])) {
+        http_response_code(400);
+        echo json_encode(['success' => false, 'error' => '2FA não está ativo.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+    $raw = file_get_contents('php://input');
+    $payload = json_decode($raw, true);
+    $code = trim((string)($payload['code'] ?? ''));
+
+    $check = verifyTotpCode($authRecord['totpSecret'], $code, 1, null);
+    if (!$check['valid']) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'error' => 'Informe um código TOTP atual de 6 dígitos para regenerar os códigos.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $codes = generateBackupCodes(8);
+    $authRecord['backupCodeHashes'] = $codes['hashes'];
+    saveAdminAuthRecord($pdo, $authRecord);
+
+    echo json_encode([
+        'success'              => true,
+        'backupCodes'          => $codes['plain'],
+        'backupCodesRemaining' => count($codes['plain']),
+        'message'              => 'Novos códigos de recuperação gerados. Os anteriores foram invalidados.'
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if ($action === '2fa_disable') {
+    requireAdminAuth($authRecord);
+    $raw = file_get_contents('php://input');
+    $payload = json_decode($raw, true);
+    $password = trim((string)($payload['password'] ?? ''));
+    $code = trim((string)($payload['code'] ?? ''));
+
+    if ($password === '' || !password_verify($password, $authRecord['passwordHash'] ?? '')) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'error' => 'Senha atual incorreta.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $secret = (string)($authRecord['totpSecret'] ?? '');
+    $totpOk = verifyTotpCode($secret, $code, 1, null)['valid'];
+    $backupOk = !$totpOk && consumeBackupCode($authRecord, $code);
+    if (!$totpOk && !$backupOk) {
+        http_response_code(401);
+        echo json_encode(['success' => false, 'error' => 'Código TOTP ou código de recuperação inválido.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+
+    $authRecord['twoFactorEnabled'] = false;
+    unset($authRecord['totpSecret'], $authRecord['pendingTotpSecret'], $authRecord['backupCodeHashes'], $authRecord['lastTotpSlice']);
+    $authRecord['failed2faAttempts'] = 0;
+    $authRecord['lockedUntil'] = 0;
+    saveAdminAuthRecord($pdo, $authRecord);
+
+    echo json_encode([
+        'success'          => true,
+        'twoFactorEnabled' => false,
+        'message'          => 'Verificação em Duas Etapas (2FA) desativada com segurança.'
     ], JSON_UNESCAPED_UNICODE);
     exit;
 }
@@ -985,6 +1492,7 @@ if ($action === 'load') {
             'appointments' => $dbState['appointments'],
             'quotes'       => $dbState['quotes'],
             'transactions' => $dbState['transactions'],
+            'clients'      => $dbState['clients'],
             'deletedIds'   => $dbState['deletedIds'],
             'settings'     => $dbState['settings'],
             'lastUpdated'  => $dbState['lastUpdated']
@@ -994,6 +1502,39 @@ if ($action === 'load') {
         error_log('[MS Soluções API] load: ' . $e->getMessage());
         http_response_code(500);
         echo json_encode(['success' => false, 'error' => 'Erro interno ao carregar dados.'], JSON_UNESCAPED_UNICODE);
+        exit;
+    }
+}
+
+// 5B. Snapshot Completo do Banco MySQL para Backup 360º (export_backup)
+if ($action === 'export_backup') {
+    requireAdminAuth($authRecord);
+    try {
+        $dbState = loadFullDatabaseState($pdo);
+        echo json_encode([
+            'success'      => true,
+            'app'          => 'MS Soluções • Painel de Agendamentos',
+            'version'      => '1.18.0',
+            'source'       => 'mysql_server_snapshot',
+            'exportedAt'   => date('c'),
+            'counts'       => [
+                'appointments' => count($dbState['appointments']),
+                'quotes'       => count($dbState['quotes']),
+                'transactions' => count($dbState['transactions']),
+                'clients'      => count($dbState['clients'])
+            ],
+            'appointments' => $dbState['appointments'],
+            'quotes'       => $dbState['quotes'],
+            'transactions' => $dbState['transactions'],
+            'clients'      => $dbState['clients'],
+            'deletedIds'   => $dbState['deletedIds'],
+            'settings'     => $dbState['settings']
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        exit;
+    } catch (Exception $e) {
+        error_log('[MS Soluções API] export_backup: ' . $e->getMessage());
+        http_response_code(500);
+        echo json_encode(['success' => false, 'error' => 'Erro interno ao gerar snapshot do banco MySQL.'], JSON_UNESCAPED_UNICODE);
         exit;
     }
 }
@@ -1014,16 +1555,18 @@ if ($action === 'save_state') {
         $nowMs = (int)(microtime(true) * 1000);
         $pdo->beginTransaction();
 
-        // Processa exclusões enviadas pelo cliente (agendamentos, orçamentos e financeiro)
+        // Processa exclusões enviadas pelo cliente (agendamentos, orçamentos, financeiro e clientes)
         if (!empty($payload['deletedIds']) && is_array($payload['deletedIds'])) {
             $delStmt = $pdo->prepare("UPDATE ms_appointments SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
             $delQuoteStmt = $pdo->prepare("UPDATE ms_quotes SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
             $delTxStmt = $pdo->prepare("UPDATE ms_transactions SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
+            $delClientStmt = $pdo->prepare("UPDATE ms_clients SET is_deleted = 1, updated_at_ms = ? WHERE id = ?");
             foreach ($payload['deletedIds'] as $delId) {
                 if (!empty($delId)) {
                     $delStmt->execute([$nowMs, (string)$delId]);
                     $delQuoteStmt->execute([$nowMs, (string)$delId]);
                     $delTxStmt->execute([$nowMs, (string)$delId]);
+                    $delClientStmt->execute([$nowMs, (string)$delId]);
                 }
             }
         }
@@ -1055,6 +1598,15 @@ if ($action === 'save_state') {
             }
         }
 
+        // Processa clientes / leads enviados pelo cliente
+        if (!empty($payload['clients']) && is_array($payload['clients'])) {
+            foreach ($payload['clients'] as $client) {
+                if (is_array($client) && !empty($client['id'])) {
+                    persistClientRow($pdo, $client, $nowMs);
+                }
+            }
+        }
+
         // Processa configurações personalizadas do Dono (sanitizadas — credenciais ficam em ADMIN_AUTH)
         if (!empty($payload['settings']) && is_array($payload['settings'])) {
             $sanitizedSettings = sanitizeSettingsPayload($payload['settings']);
@@ -1079,6 +1631,7 @@ if ($action === 'save_state') {
             'appointments' => $dbState['appointments'],
             'quotes'       => $dbState['quotes'],
             'transactions' => $dbState['transactions'],
+            'clients'      => $dbState['clients'],
             'deletedIds'   => $dbState['deletedIds'],
             'settings'     => $dbState['settings'],
             'lastUpdated'  => $dbState['lastUpdated']
@@ -1194,6 +1747,7 @@ if ($action === 'reset_all_data') {
         $pdo->exec("TRUNCATE TABLE ms_appointments");
         $pdo->exec("TRUNCATE TABLE ms_quotes");
         $pdo->exec("TRUNCATE TABLE ms_transactions");
+        $pdo->exec("TRUNCATE TABLE ms_clients");
         echo json_encode([
             'success' => true,
             'message' => 'Todos os agendamentos foram zerados no banco MySQL com sucesso!',
